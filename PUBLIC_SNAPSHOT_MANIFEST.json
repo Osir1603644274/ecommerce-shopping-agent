@@ -13874,18 +13874,18 @@
     },
     {
       "path": "docs/demo/agent/README.md",
-      "bytes": 2340,
-      "sha256": "4a8201d7b8ad9bef22684d782dee63576902a0fa6b6a083bd6f2bc2ee40aac3f"
+      "bytes": 2369,
+      "sha256": "64d346bc64a6fe9a4be2cc031999fb54b7899278872069396cc0eefa6d1f0694"
     },
     {
       "path": "docs/demo/backend/README.md",
-      "bytes": 2108,
-      "sha256": "d40bfdbc91030b8b4d71e1c0c0f61a824112e46c7f07a546404493c1324f6b91"
+      "bytes": 2116,
+      "sha256": "d5acc07c0e9625f7d0c0bca7d89bd00002ed2e9f92fe88665a7daa602662a489"
     },
     {
       "path": "docs/demo/frontend/README.md",
-      "bytes": 1882,
-      "sha256": "be1bc2ee9a1d85d4a3b46a6ea598cc94c85e04bc856ae682a551ceebb8baf2fb"
+      "bytes": 1936,
+      "sha256": "e352a0519a9ce7652a7b4f7865e9130f92fa7cb94334e6830a353048de08de07"
     },
     {
       "path": "docs/diagrams/current-architecture/README.md",

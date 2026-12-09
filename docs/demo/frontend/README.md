@@ -2,11 +2,24 @@
 
 [项目首页](../../../README.md) · [后端](../backend/README.md) · **前端** · [Agent](../agent/README.md)
 
-用 React、TypeScript 和 Vite 构建购物页面。用户可以在对话中查看商品，打开交易抽屉确认订单，再回到原对话查看生成进度。
+用户可以边读回答边浏览商品，在同一页面确认订单、查看支付结果。
+
+**技术栈**　React · TypeScript · Vite · SSE
+
+> **主流程**　发送需求 → 流式回答 → 浏览商品 → 确认订单 → 查看结果
+
+| 模块 | 核心实现 | 源码 |
+| --- | --- | --- |
+| **流式回答** | 按事件序号合并正文，断线后重新订阅原任务。 | [SSE 处理](../../../frontend/src/lib/workspaceStream.ts) |
+| **会话控制** | 区分断线、暂停和继续，恢复时保留已有回答。 | [页面状态](../../../frontend/src/App.tsx) |
+| **交易交互** | 在抽屉中确认交易，保留原对话。 | [购物抽屉](../../../frontend/src/ShopDrawer.tsx) |
+
+[查看验收记录](../../architecture/chat-streaming-20260915/ACCEPTANCE.md)　流式输出、暂停续写与断线重连
 
 ![导购对话中的正文流式输出](../../assets/demo/chat-streaming-20260916.png)
 
-## 生成到一半断网，如何接上原来的回答？
+<details>
+<summary>生成到一半断网，如何接上原来的回答？</summary>
 
 ```mermaid
 flowchart LR
@@ -21,14 +34,8 @@ flowchart LR
 - **断线重连**沿用原任务标识，恢复已收到的正文，按序号去重，避免重新发送购物请求。
 - **主动暂停后继续**沿用已核验的证据和正文前缀，发起只读续写。已经提交的交易不会因暂停而撤销。
 
-## 源码与验证
+[对应测试](../../../frontend/src/lib/workspaceStream.test.ts) · [前端使用说明](../../../frontend/README.md)
 
-从 [SSE 处理](../../../frontend/src/lib/workspaceStream.ts) 和 [对应测试](../../../frontend/src/lib/workspaceStream.test.ts) 看事件处理，再看 [页面状态](../../../frontend/src/App.tsx) 和 [购物抽屉](../../../frontend/src/ShopDrawer.tsx)。
+</details>
 
-[浏览器验收记录](../../architecture/chat-streaming-20260915/ACCEPTANCE.md)中，两次真实请求分别收到 19 和 73 个非空正文帧，展示 6 和 3 张商品卡。帧数表示网络交付批次。
-
-在前端目录安装依赖后可运行 `npm test`。详见[前端使用说明](../../../frontend/README.md)。
-
-## 本地体验
-
-按[根目录的小规模 Demo 说明](../../../README.md#小规模兼容-demo-启动)配置 Docker、PowerShell 7 和模型密钥，在仓库根目录执行 `pwsh -File ./scripts/commerce-demo.ps1 start`，再用 `health` 和 `smoke` 检查服务。演示使用模拟支付。
+[本地演示指南](../../../README.md#小规模兼容-demo-启动) · [完整架构](../../diagrams/current-architecture/README.md)

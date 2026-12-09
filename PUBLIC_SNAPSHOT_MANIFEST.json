@@ -1,6 +1,6 @@
 {
   "schemaVersion": "public-snapshot-manifest-v1",
-  "fileCount": 3456,
+  "fileCount": 3459,
   "files": [
     {
       "path": ".env.example",
@@ -29,8 +29,8 @@
     },
     {
       "path": "README.md",
-      "bytes": 7718,
-      "sha256": "d7a431f4b3ff108535d4c1d5107aa32c65f27e7aad97186f26b44eb2a0c842de"
+      "bytes": 8253,
+      "sha256": "d99c8ea28b2a1a6d097edd591dd21d3dcf373ead7e3e4bbd80b790716a2330fa"
     },
     {
       "path": "agent/.dockerignore",
@@ -13871,6 +13871,21 @@
       "path": "docs/demo/README.md",
       "bytes": 3036,
       "sha256": "2849f04c413c604278f44ef80835dca39a023f8416472143825b7db371743970"
+    },
+    {
+      "path": "docs/demo/agent/README.md",
+      "bytes": 2340,
+      "sha256": "4a8201d7b8ad9bef22684d782dee63576902a0fa6b6a083bd6f2bc2ee40aac3f"
+    },
+    {
+      "path": "docs/demo/backend/README.md",
+      "bytes": 2108,
+      "sha256": "d40bfdbc91030b8b4d71e1c0c0f61a824112e46c7f07a546404493c1324f6b91"
+    },
+    {
+      "path": "docs/demo/frontend/README.md",
+      "bytes": 1882,
+      "sha256": "be1bc2ee9a1d85d4a3b46a6ea598cc94c85e04bc856ae682a551ceebb8baf2fb"
     },
     {
       "path": "docs/diagrams/current-architecture/README.md",

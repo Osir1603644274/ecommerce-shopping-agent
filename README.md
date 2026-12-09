@@ -1,5 +1,13 @@
 # 电商导购 Agent 与 Java 交易后端
 
+## 拾物商城 · 模块导航
+
+| 模块 | 从这里开始 | 关键问题 |
+| --- | --- | --- |
+| 后端 | [高并发交易与订单履约系统](docs/demo/backend/README.md) | 库存预占成功，回执丢失，如何避免重复扣减？ |
+| 前端 | [电商前端与实时交互系统](docs/demo/frontend/README.md) | 回答生成时断网，如何继续显示同一轮内容？ |
+| Agent | [智能导购 Agent 与任务执行框架](docs/demo/agent/README.md) | 用户追问“第二款”，如何找到他看到的商品？ |
+
 **数据与评测入口：[我的数据集与 Benchmark](datasets/README.md)** — [完整资产总账](datasets/ASSETS.md)含商品、单轮、多轮 Agent、跨会话记忆和外部历史材料；[全部位置](datasets/ALL_LOCATIONS.md)可查跨盘来源与候选。
 
 这是一个可运行的全栈电商 Agent 工程：Python/FastAPI 负责多轮导购、上下文与受约束 ReAct，Java/Spring Boot 负责身份、商品、库存、订单、支付和事件一致性。高风险写操作不交给模型自由决定，而是经过服务端候选范围校验、JWT 身份校验、精确二次确认与幂等交易接口。

@@ -1,4 +1,4 @@
-# 拾物商城｜高并发交易与订单履约系统
+![拾物 · 高并发交易与订单履约系统](../art/backend.png)
 
 [项目首页](../../../README.md) · **后端** · [前端](../frontend/README.md) · [Agent](../agent/README.md)
 
@@ -7,6 +7,12 @@
 **技术栈**　Java · Spring Boot · Spring Cloud Gateway · MySQL · Redis · RocketMQ
 
 > **主流程**　确认下单 → 预占库存 → 创建订单 → 支付成功 → 异步履约
+
+[![秒杀建单流程](https://raw.githubusercontent.com/Osir1603644274/Osir1603644274/main/shiwu/diagrams/flash-sale.svg)](https://github.com/Osir1603644274/Osir1603644274/blob/main/shiwu/diagrams/flash-sale.svg)
+
+[秒杀建单](https://github.com/Osir1603644274/Osir1603644274/blob/main/shiwu/notes/01-flash-sale.md)　 ·　 [支付恢复](https://github.com/Osir1603644274/Osir1603644274/blob/main/shiwu/notes/02-payment-recovery.md)　 ·　 [缓存竞态](https://github.com/Osir1603644274/Osir1603644274/blob/main/shiwu/notes/03-cache.md)　 ·　 [目录筛选 SQL](https://github.com/Osir1603644274/Osir1603644274/blob/main/shiwu/notes/04-sql.md)
+
+## 源码导航
 
 | 模块 | 核心实现 | 源码 |
 | --- | --- | --- |

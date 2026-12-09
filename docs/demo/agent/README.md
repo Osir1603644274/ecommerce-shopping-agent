@@ -1,4 +1,4 @@
-# 拾物商城｜智能导购 Agent 与任务执行框架
+![拾物 · 智能导购 Agent 与任务执行框架](../art/agent.png)
 
 [项目首页](../../../README.md) · [后端](../backend/README.md) · [前端](../frontend/README.md) · **Agent**
 
@@ -7,6 +7,12 @@
 **技术栈**　Python · FastAPI · MCP · Qwen3-4B
 
 > **主流程**　构建上下文 → 模型选择动作 → 校验与执行 → 根据证据继续检索或回答
+
+[![模型输入、工具调用和证据轨迹](https://raw.githubusercontent.com/Osir1603644274/Osir1603644274/main/shiwu/media/loop.gif)](https://github.com/Osir1603644274/Osir1603644274/blob/main/shiwu/media/loop.gif)
+
+[工具选择](https://github.com/Osir1603644274/Osir1603644274/blob/main/shiwu/notes/05-agent-loop.md)　 ·　 [检索与 MCP](https://github.com/Osir1603644274/Osir1603644274/blob/main/shiwu/notes/06-retrieval-mcp.md)　 ·　 [记忆与指代](https://github.com/Osir1603644274/Osir1603644274/blob/main/shiwu/notes/07-memory.md)　 ·　 [检查点恢复](https://github.com/Osir1603644274/Osir1603644274/blob/main/shiwu/notes/08-recovery.md)
+
+## 源码导航
 
 | 模块 | 核心实现 | 源码 |
 | --- | --- | --- |

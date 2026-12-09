@@ -1,6 +1,6 @@
 {
   "schemaVersion": "public-snapshot-manifest-v1",
-  "fileCount": 3730,
+  "fileCount": 3734,
   "files": [
     {
       "path": ".env.example",
@@ -29,8 +29,8 @@
     },
     {
       "path": "README.md",
-      "bytes": 3587,
-      "sha256": "dcbc51c148faea1f9e4fdb915740cf63db8fdd34e94cbb159a8af3d4af06f023"
+      "bytes": 4882,
+      "sha256": "32bac9a3a9a90dc5b972ab291c921e192c1049c3184dc70ba018a61979523621"
     },
     {
       "path": "agent/.dockerignore",
@@ -14804,18 +14804,38 @@
     },
     {
       "path": "docs/demo/agent/README.md",
-      "bytes": 2757,
-      "sha256": "3d2a3acd238369f5f4928e6bafdbb0dc30bb4e71b461c056e925fdbbaa57ff20"
+      "bytes": 3457,
+      "sha256": "d4ad77fcbebac130c041b19e6168b7a2b890dd5a31da53ca01a7a25a99b5dc3a"
+    },
+    {
+      "path": "docs/demo/art/agent.png",
+      "bytes": 258062,
+      "sha256": "4b20b628b8b67e6234aaca14b203add582877265e878784dd7457a3c44ef1de3"
+    },
+    {
+      "path": "docs/demo/art/backend.png",
+      "bytes": 246003,
+      "sha256": "4b1791da27e958c7c47f4bb78520ee4e4080d06ee0df9f77784a176fee68bfd0"
+    },
+    {
+      "path": "docs/demo/art/frontend.png",
+      "bytes": 221383,
+      "sha256": "2bf456545803eabf0af5a233812d1daeff777908a6b36bb81a8642c89563db13"
+    },
+    {
+      "path": "docs/demo/art/home.png",
+      "bytes": 265198,
+      "sha256": "5e268b008b85db7297f755602c39adc170600115fd955b7e52be63bddbb80a51"
     },
     {
       "path": "docs/demo/backend/README.md",
-      "bytes": 2716,
-      "sha256": "163a2f526038e6ff6487efe6899a4fa727851afe344411ea5168d891b6b88d52"
+      "bytes": 3406,
+      "sha256": "ac038f0a4ea814677f8d5b4c15114b2fa29d8a9d637c2faf232b3141b99a22f1"
     },
     {
       "path": "docs/demo/frontend/README.md",
-      "bytes": 2351,
-      "sha256": "10be5d15d742b8cf50d83e50cb87155420f44d4499dc6a07ff62432268159b63"
+      "bytes": 3012,
+      "sha256": "51618c4accf2e97b3e065193c5784e45bc34b74f2746abfe55b5ed201df324aa"
     },
     {
       "path": "docs/diagrams/current-architecture/README.md",

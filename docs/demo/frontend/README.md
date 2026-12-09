@@ -1,4 +1,4 @@
-# 拾物商城｜电商前端与实时交互系统
+![拾物 · 电商前端与实时交互系统](../art/frontend.png)
 
 [项目首页](../../../README.md) · [后端](../backend/README.md) · **前端** · [Agent](../agent/README.md)
 
@@ -7,6 +7,12 @@
 **技术栈**　React · TypeScript · Vite · SSE · Playwright
 
 > **主流程**　发送需求 → 接收进度 → 查看商品与依据 → 预览并确认交易
+
+[![多轮商品对比](https://raw.githubusercontent.com/Osir1603644274/Osir1603644274/main/shiwu/media/compare.gif)](https://github.com/Osir1603644274/Osir1603644274/blob/main/shiwu/media/compare.gif)
+
+[首页](https://github.com/Osir1603644274/Osir1603644274/blob/main/shiwu/media/welcome.png)　 ·　 [本地商品](https://github.com/Osir1603644274/Osir1603644274/blob/main/shiwu/media/local-search.png)　 ·　 [依据展开](https://github.com/Osir1603644274/Osir1603644274/blob/main/shiwu/media/evidence.png)　 ·　 [商品对比](https://github.com/Osir1603644274/Osir1603644274/blob/main/shiwu/media/compare.png)
+
+## 源码导航
 
 | 模块 | 核心实现 | 源码 |
 | --- | --- | --- |

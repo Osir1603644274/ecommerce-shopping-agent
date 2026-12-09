@@ -1,16 +1,18 @@
-# 电商导购 Agent 与 Java 交易后端
+![拾物商城 · 从多轮选购到订单履约](docs/demo/art/home.png)
 
-## 拾物商城 · 模块导航
+[项目图册](https://github.com/Osir1603644274/Osir1603644274/blob/main/shiwu/overview.pdf)　 ·　 [无声演示](https://github.com/Osir1603644274/Osir1603644274/blob/main/shiwu/media/demo.mp4)　 ·　 [工程实录](https://github.com/Osir1603644274/Osir1603644274/blob/main/shiwu/notes/README.md)
 
-| 模块 | 从这里开始 | 关键问题 |
+**拾物** 是我独立开发的电商项目。用户可以在对话里补充预算、比较商品、追问推荐依据。对可购买的本地商品，用户确认后才进入交易流程。京东手机目录只用于选购对比，价格为历史采集价。
+
+| 从这里进入 | 一个值得追踪的问题 | 对应实现 |
 | --- | --- | --- |
-| 后端 | [高并发交易与订单履约系统](docs/demo/backend/README.md) | 库存预占成功，回执丢失，如何避免重复扣减？ |
-| 前端 | [电商前端与实时交互系统](docs/demo/frontend/README.md) | 回答生成时断网，如何继续显示同一轮内容？ |
-| Agent | [智能导购 Agent 与任务执行框架](docs/demo/agent/README.md) | 用户追问“第二款”，如何找到他看到的商品？ |
+| **[交易后端](docs/demo/backend/README.md)** | 库存已预占，回执却丢了，怎样避免再扣一次？ | 原命令回查、事务消息、履约去重 |
+| **[导购 Agent](docs/demo/agent/README.md)** | 用户说“前三款”，如何还原他看到的顺序？ | 购物状态、工具选择、证据校验 |
+| **[商城前端](docs/demo/frontend/README.md)** | 对话流中断后，怎样接回原任务？ | SSE、任务回查、执行轨迹 |
 
-拾物商城把多轮选购和订单履约放在同一个购物页面。用户可以补充预算、比较刚才看到的商品，再从商品卡片进入结算。导购工具只读，提交订单和支付需要用户确认。
+[![京东手机选购演示，查看商品与实测来源](https://raw.githubusercontent.com/Osir1603644274/Osir1603644274/main/shiwu/media/guide.gif)](https://github.com/Osir1603644274/Osir1603644274/blob/main/shiwu/media/guide.png)
 
-## 一次选购如何完成
+## 从一条需求读源码
 
 以“京东 3000 元以内适合打游戏的手机”为例。
 
@@ -21,6 +23,11 @@
 京东目录仅供查询。选择商城内可购买的商品时，[Java 商品服务](backend/src/main/java/com/example/locallife/product/ProductSourceResolutionController.java) 批量核对报价，用户在页面确认交易。
 
 [导购 V2 接入与复验](docs/GUIDE_AGENT.md) · [执行轨迹](frontend/src/AgentInspector.tsx) · [恢复测试](tests/test_search_agent_v2_recovery.py) · [公开仓库](https://github.com/Osir1603644274/ecommerce-shopping-agent)
+
+## 设计与实验
+
+- [系统架构](https://github.com/Osir1603644274/Osir1603644274/blob/main/shiwu/diagrams/system.svg) · [秒杀建单与到期积压](https://github.com/Osir1603644274/Osir1603644274/blob/main/shiwu/notes/01-flash-sale.md) · [缓存竞态](https://github.com/Osir1603644274/Osir1603644274/blob/main/shiwu/notes/03-cache.md)
+- [工具决策](https://github.com/Osir1603644274/Osir1603644274/blob/main/shiwu/notes/05-agent-loop.md) · [混合检索与 MCP](https://github.com/Osir1603644274/Osir1603644274/blob/main/shiwu/notes/06-retrieval-mcp.md) · [中断恢复](https://github.com/Osir1603644274/Osir1603644274/blob/main/shiwu/notes/08-recovery.md)
 
 ## 验证
 

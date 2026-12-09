@@ -78,9 +78,9 @@ CREATE TABLE IF NOT EXISTS product (
     category_l1 VARCHAR(128) NOT NULL,
     category_l2 VARCHAR(128) NOT NULL,
     category_l3 VARCHAR(128) NOT NULL,
-    snapshot_price_minor BIGINT,
+    price_minor BIGINT,
     currency VARCHAR(16),
-    price_status VARCHAR(32) NOT NULL,
+    
     lifecycle_status VARCHAR(32) NOT NULL DEFAULT 'ACTIVE',
     entity_version BIGINT NOT NULL DEFAULT 1,
     attribute_text CLOB,
@@ -96,7 +96,7 @@ CREATE TABLE IF NOT EXISTS product (
 
 CREATE INDEX IF NOT EXISTS idx_product_category_l3 ON product(category_l3);
 CREATE INDEX IF NOT EXISTS idx_product_brand ON product(brand);
-CREATE INDEX IF NOT EXISTS idx_product_price ON product(price_status, snapshot_price_minor);
+CREATE INDEX IF NOT EXISTS idx_product_price ON product(price_minor);
 CREATE INDEX IF NOT EXISTS idx_product_search_lifecycle ON product(lifecycle_status, entity_version);
 
 CREATE TABLE IF NOT EXISTS product_attribute (
@@ -250,7 +250,9 @@ CREATE TABLE IF NOT EXISTS order_item (
 CREATE TABLE IF NOT EXISTS payment_record (
     id VARCHAR(36) PRIMARY KEY,
     payment_no VARCHAR(32) NOT NULL UNIQUE,
-    order_id VARCHAR(36) NOT NULL UNIQUE,
+    order_id VARCHAR(36) UNIQUE,
+    flash_order_id VARCHAR(36) UNIQUE,
+    CHECK ((order_id IS NULL) <> (flash_order_id IS NULL)),
     user_id VARCHAR(36) NOT NULL,
     provider VARCHAR(32) NOT NULL,
     status VARCHAR(32) NOT NULL,
@@ -277,7 +279,9 @@ CREATE TABLE IF NOT EXISTS refund_record (
     id VARCHAR(36) PRIMARY KEY,
     refund_no VARCHAR(32) NOT NULL UNIQUE,
     payment_id VARCHAR(36) NOT NULL,
-    order_id VARCHAR(36) NOT NULL UNIQUE,
+    order_id VARCHAR(36) UNIQUE,
+    flash_order_id VARCHAR(36) UNIQUE,
+    CHECK ((order_id IS NULL) <> (flash_order_id IS NULL)),
     user_id VARCHAR(36) NOT NULL,
     amount_minor BIGINT NOT NULL,
     reason VARCHAR(255) NOT NULL,
@@ -478,6 +482,13 @@ CREATE TABLE IF NOT EXISTS flash_sale_request (
     campaign_id BIGINT NOT NULL,
     user_id VARCHAR(36) NOT NULL,
     amount_minor BIGINT NOT NULL,
+    inventory_managed BOOLEAN NOT NULL DEFAULT FALSE,
+    inventory_expires_at TIMESTAMP NULL,
+    inventory_reserve_state VARCHAR(16),
+    inventory_reserve_hash CHAR(64),
+    inventory_reserve_command TEXT,
+    inventory_reserve_next_send_at TIMESTAMP NULL,
+    redis_refresh_needed BOOLEAN NOT NULL DEFAULT FALSE,
     status VARCHAR(16) NOT NULL DEFAULT 'PENDING',
     completed_order_id VARCHAR(36),
     attempts INT NOT NULL DEFAULT 0,
@@ -743,3 +754,11 @@ CREATE TABLE IF NOT EXISTS support_ticket_event (
 ALTER TABLE support_order_receipt ADD COLUMN IF NOT EXISTS attempts INT NOT NULL DEFAULT 0;
 ALTER TABLE support_order_receipt ADD COLUMN IF NOT EXISTS next_attempt_at TIMESTAMP(6) NULL;
 ALTER TABLE support_order_receipt ADD COLUMN IF NOT EXISTS last_error VARCHAR(512) NULL;
+CREATE TABLE IF NOT EXISTS payment_channel_check (
+    payment_id VARCHAR(36) PRIMARY KEY,
+    next_check_at TIMESTAMP(3) NULL,
+    close_after TIMESTAMP(3) NULL
+);
+CREATE TABLE IF NOT EXISTS payment_channel_refund (
+    refund_id VARCHAR(36) PRIMARY KEY, late_payment BOOLEAN NOT NULL, next_check_at TIMESTAMP(3) NULL
+);

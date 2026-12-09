@@ -454,6 +454,8 @@ app.add_middleware(BackendObserverMiddleware)
 app.include_router(backend_observer_router)
 from .api.commerce_capabilities import router as commerce_capabilities_router
 app.include_router(commerce_capabilities_router)
+from .api.search_agent_v2 import router as search_agent_v2_router
+app.include_router(search_agent_v2_router)
 
 
 def _new_request_id() -> str:

@@ -1,3 +1,4 @@
+import axios from 'axios'
 import { startObservation } from './backendObserver'
 import type { ObservationCause } from './backendObserver'
 export class ApiError extends Error {
@@ -32,32 +33,46 @@ const errors: Record<string, string> = {
   'csrf validation failed': '会话已更新，请重新登录后再操作',
   'same-origin request required': '请求来源校验未通过，请通过同源页面访问',
 }
+// Ordinary business requests terminate at Java. Agent/dialogue APIs stay in Python.
+export function browserBusinessPath(path: string): boolean {
+  return /^\/(login|register|me|logout|capability)(\?|$)/.test(path)
+    || path.startsWith('/orders/') || path.startsWith('/payments/') || path.startsWith('/transactions/')
+    || path.startsWith('/backend-traces/j-')
+    || /^\/workspace\/(favorites|benefits)(\/|\?|$)/.test(path)
+    || /^\/workspace\/(orders\/[^/]+\/after-sales|refunds\/[^/]+\/simulate-success)(\?|$)/.test(path)
+    || (path.startsWith('/workspace/support/') && !/\/(conversation|handoff)(\?|$)/.test(path))
+}
 export async function api(path: string, options: RequestInit & { observation?: ObservationCause; timeoutMs?: number } = {}): Promise<unknown> {
-  const { observation, timeoutMs = 12000, ...fetchOptions } = options
-  const observed = startObservation(path, options.method ?? 'GET', observation)
+  const { observation, timeoutMs = 12000, method = 'GET', headers, body: data, signal, credentials = 'same-origin', ...transportOptions } = options
+  const observed = startObservation(path, method, observation)
   let observedStatus = 0, ticket: string | null = null
-  const timeout = new AbortController()
-  const timer = setTimeout(() => timeout.abort(), Math.max(1000, Math.min(90000, timeoutMs)))
-  const signal = options.signal ? AbortSignal.any([options.signal, timeout.signal]) : timeout.signal
   try {
-    const response = await fetch(`/api/commerce-demo${path}`, {
-      ...fetchOptions,
-      signal,
-      credentials: 'same-origin',
-      cache: 'no-store',
+    const response = await axios.request<string>({
+      url: `${browserBusinessPath(path) ? '/api/browser' : '/api/commerce-demo'}${path}`,
+      adapter: 'fetch',
+      method,
+      data,
+      signal: signal ?? undefined,
+      timeout: Math.max(1000, Math.min(90000, timeoutMs)),
+      fetchOptions: { ...transportOptions, cache: 'no-store' },
+      withCredentials: credentials === 'same-origin' ? undefined : credentials === 'include',
+      withXSRFToken: false, // The Java session supplies the application's CSRF header.
+      responseType: 'text',
+      validateStatus: () => true, // Map HTTP statuses to the UI's ApiError below.
       headers: {
         Accept: 'application/json',
         ...(observed ? { 'X-Backend-Observe': '1' } : {}),
-        ...(options.body ? { 'Content-Type': 'application/json' } : {}),
-        ...options.headers,
+        'Content-Type': data ? 'application/json' : false,
+        ...Object.fromEntries(new Headers(headers)),
       },
     })
     observedStatus = response.status
-    ticket = response.headers.get('X-Backend-Trace-Ticket')
-    const body: unknown = await response.json().catch(() => null)
-    if (!response.ok) {
-      const retry = retrySeconds(response.headers.get('Retry-After'))
-      const detail = body && typeof body === 'object' && 'detail' in body ? body.detail : null
+    ticket = response.headers['x-backend-trace-ticket'] ?? null
+    let body: unknown = null
+    try { body = JSON.parse(response.data) } catch { /* Empty or malformed response. */ }
+    if (response.status < 200 || response.status >= 300) {
+      const retry = retrySeconds(response.headers['retry-after'] ?? null)
+      const detail = body && typeof body === 'object' ? ('detail' in body ? body.detail : 'message' in body ? body.message : null) : null
       let message = typeof detail === 'string' ? (errors[detail] ?? detail) : '请求失败，请稍后重试'
       if (response.status === 429)
         message = retry === null ? '操作太频繁，请稍后重试' : `操作太频繁，请在 ${retry} 秒后重试`
@@ -73,13 +88,13 @@ export async function api(path: string, options: RequestInit & { observation?: O
     if (body === null) throw new ApiError('服务返回了无效的数据', 502)
     return body
   } catch (error) {
-    if (options.signal?.aborted) throw error
+    signal?.throwIfAborted()
     if (error instanceof ApiError) throw error
+    const timedOut = axios.isAxiosError(error) && (error.code === 'ETIMEDOUT' || error.code === 'ECONNABORTED')
     throw new ApiError(
-      timeout.signal.aborted ? '请求超时，请稍后重试' : '无法连接服务，请检查网络或本机后端',
+      timedOut ? '请求超时，请稍后重试' : '无法连接服务，请检查网络或本机后端',
     )
   } finally {
-    clearTimeout(timer)
     observed?.(observedStatus, ticket)
   }
 }

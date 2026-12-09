@@ -1,3 +1,24 @@
+seata:
+  enabled: ${ORDINARY_XA_ENABLED:false}
+  application-id: ${SERVICE_INSTANCE_ID:ordinary-inventory}
+  tx-service-group: ordinary_xa
+  enable-auto-data-source-proxy: false
+  data-source-proxy-mode: XA
+  service:
+    vgroup-mapping:
+      ordinary_xa: default
+    grouplist:
+      default: ${SEATA_SERVER:shop-seata:8091}
+  registry:
+    type: file
+  config:
+    type: file
+  client:
+    http:
+      interceptor-enabled: false
+    rm:
+      xa:
+        branch-execution-timeout: 10000
 server:
   port: ${SERVER_PORT:8083}
   tomcat:
@@ -29,3 +50,11 @@ management:
 inventory:
   write-token: ${INVENTORY_WRITE_TOKEN}
   read-token: ${INVENTORY_READ_TOKEN}
+local-life:
+  flash-sale:
+    inventory-transport: ${LOCAL_LIFE_FLASH_SALE_INVENTORY_TRANSPORT:http}
+    inventory-command-topic: ${LOCAL_LIFE_FLASH_SALE_INVENTORY_COMMAND_TOPIC:flash-stock-reserve-v1}
+    inventory-command-group: ${LOCAL_LIFE_FLASH_SALE_INVENTORY_COMMAND_GROUP:flash-stock-reserve-group-v1}
+    inventory-receipt-topic: ${LOCAL_LIFE_FLASH_SALE_INVENTORY_RECEIPT_TOPIC:flash-stock-receipts-v1}
+    rocketmq:
+      nameserver: ${LOCAL_LIFE_FLASH_SALE_ROCKETMQ_NAMESERVER:localhost:9876}

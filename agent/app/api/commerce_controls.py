@@ -477,8 +477,7 @@ async def start(body: Start, request: Request, response: Response):
         state = await ws._load(key)
         if any(m.get('requestId') == body.request_id for m in state['messages']):
             raise HTTPException(409, '该请求已受理，请恢复页面查看结果')
-        if state.get('checkout') and state['checkout'].get('pending'):
-            raise HTTPException(409, '请先回查未决交易')
+        await ws._require_settled_checkout(request)
         from .. import main
         from ..task_state import get_or_create_session_task_state, get_session_task_state
         from ..graph import read_task_cursor

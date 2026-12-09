@@ -81,6 +81,15 @@ interface OrderMapper {
             """)
     int insertItem(@Param("item") OrderItem item);
 
+    @Insert("""
+        INSERT INTO order_line_allocation
+            (order_id,item_type,item_id,stock_id,quantity,subtotal_minor,discount_minor,paid_minor)
+        VALUES (#{order},#{type},#{item},#{stock},#{quantity},#{subtotal},#{discount},#{paid})
+        """)
+    void insertSingleLineAllocation(@Param("order") String order, @Param("type") String type,
+            @Param("item") long item, @Param("stock") long stock, @Param("quantity") int quantity,
+            @Param("subtotal") long subtotal, @Param("discount") long discount, @Param("paid") long paid);
+
     @Select("""
             SELECT id, order_id, item_type, item_id, title_snapshot, unit_price_minor,
                    quantity, subtotal_minor, evidence_json
@@ -112,4 +121,10 @@ interface OrderMapper {
             ORDER BY expires_at LIMIT #{limit}
             """)
     List<String> findExpiredIds(@Param("now") LocalDateTime now, @Param("limit") int limit);
+
+    @Update("""
+            UPDATE customer_order SET status='EXPIRED', version=version+1, cancelled_at=#{now}
+            WHERE id=#{orderId} AND status='PENDING_PAYMENT' AND expires_at<=#{now}
+            """)
+    int expireIfDue(@Param("orderId") String orderId,@Param("now") LocalDateTime now);
 }

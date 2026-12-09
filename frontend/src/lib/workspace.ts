@@ -1,4 +1,5 @@
 import { api, ApiError } from './api'
+import { withEventStream, type EventStreamResponse } from './eventStreamRequest'
 import { isProductId } from './identity'
 import type { ProductId } from './identity'
 import type { ExecutionMetadata } from '../ExecutionDetail'
@@ -50,6 +51,8 @@ export interface Checkout {
     action: 'create_order' | 'create_payment' | 'cancel_order' | 'create_refund'
     expiresAt: string
     preview: {
+      itemId?: ProductId
+      userCouponId?: string | null
       title?: string
       quantity?: number
       unitPriceMinor?: number
@@ -153,10 +156,32 @@ export function parseWorkspace(value: unknown): Workspace {
     throw new Error('购物空间数据格式不正确')
   return value as unknown as Workspace
 }
+// A refresh keeps this tab's checkout. A different login cannot adopt it.
+const tabOrderKey = 'shop.ordinary-order.v1'
+export function saveTabOrder(token: string, checkout: Checkout | null) {
+  if (checkout) sessionStorage.setItem(tabOrderKey, JSON.stringify({ token, checkout }))
+  else sessionStorage.removeItem(tabOrderKey)
+}
+function readTabOrder(token: string): Checkout | null {
+  try {
+    const entry = JSON.parse(sessionStorage.getItem(tabOrderKey) || 'null')
+    if (entry?.token === token && checkout(entry.checkout) &&
+        entry.checkout.proposal.action === 'create_order' &&
+        entry.checkout.proposal.confirmationId.startsWith('cfm-web-')) return entry.checkout
+  } catch { /* Discard an obsolete tab snapshot. */ }
+  return null
+}
 let loading: { token: string; promise: Promise<Workspace> } | null = null
 export function loadWorkspace(token: string) {
   if (!loading || loading.token !== token) {
-    const promise = api('/workspace', { headers: { 'X-CSRF-Token': token } }).then(parseWorkspace)
+    const promise = api('/workspace', { headers: { 'X-CSRF-Token': token } }).then(parseWorkspace).then(async workspace => {
+      if (!token) return workspace
+      const tabOrder = readTabOrder(token)
+      if (tabOrder) return { ...workspace, checkout: tabOrder }
+      // Java owns pending commands and receipts. Python snapshots are dialogue views only.
+      const current = await api('/transactions/current', { headers: { 'X-CSRF-Token': token } })
+      return parseWorkspace({ ...workspace, checkout: (current as { checkout: unknown }).checkout })
+    })
     loading = { token, promise }
     void promise
       .finally(() => {
@@ -174,19 +199,17 @@ export async function streamChat(
   signal: AbortSignal,
   onText: (text: string) => void,
 ): Promise<Workspace> {
-  const response = await fetch('/api/commerce-demo/workspace/chat', {
-    method: 'POST',
-    credentials: 'same-origin',
-    signal,
-    headers: { 'Content-Type': 'application/json', 'X-CSRF-Token': csrf },
-    body: JSON.stringify({ message, requestId }),
-  })
-  if (!response.ok || !response.body) {
-    const body = await response.json().catch(() => null)
+  return withEventStream('/api/commerce-demo/workspace/chat', csrf, signal,
+    response => readChat(response, onText), { message, requestId })
+}
+
+async function readChat(response: EventStreamResponse, onText: (text: string) => void): Promise<Workspace> {
+  if (response.status < 200 || response.status >= 300 || !response.data) {
+    const body = await new Response(response.data).json().catch(() => null)
     throw new ApiError(typeof body?.detail === 'string' ? body.detail : '对话服务暂时不可用',
       response.status, null, typeof body?.detail === 'string' ? body.detail : null)
   }
-  const reader = response.body.getReader(),
+  const reader = response.data.getReader(),
     decoder = new TextDecoder()
   let buffer = '',
     text = '',

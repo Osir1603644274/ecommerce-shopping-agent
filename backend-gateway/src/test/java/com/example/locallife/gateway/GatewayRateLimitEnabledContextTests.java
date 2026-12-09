@@ -2,8 +2,11 @@ package com.example.locallife.gateway;
 
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.beans.factory.ObjectProvider;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.data.redis.core.ReactiveStringRedisTemplate;
+import org.springframework.security.web.server.WebFilterChainProxy;
+import org.springframework.web.server.WebFilter;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
@@ -22,5 +25,12 @@ class GatewayRateLimitEnabledContextTests {
     void rateLimitBeansStartWithRedisClientEnabled() {
         assertThat(filter).isNotNull();
         assertThat(redis).isNotNull();
+    }
+
+    @Test
+    void resolvesTheAuthenticatedUserBeforeApplyingTheWriteLimit(
+            @Autowired ObjectProvider<WebFilter> webFilters,
+            @Autowired WebFilterChainProxy security) {
+        assertThat(webFilters.orderedStream().toList()).containsSubsequence(security, filter);
     }
 }

@@ -136,11 +136,11 @@ class RealInfrastructureContainerIT {
                 INSERT INTO product(
                     id, source, source_item_id, title, brand, seller,
                     category_l1, category_l2, category_l3,
-                    snapshot_price_minor, currency, price_status, attribute_text,
+                    price_minor, currency, attribute_text,
                     data_nature, dataset_revision, source_license, provenance_url
                 ) VALUES (?, 'fixture', ?, 'Container Phone', 'Fixture', 'Fixture Seller',
                     'digital', 'phone', 'smartphone',
-                    199900, 'CNY', 'verified', '12GB+256GB',
+                    199900, 'CNY', '12GB+256GB',
                     'deterministic_fixture', 'container-v1', 'test-only', 'fixture://product')
                 """, productId, "container-" + productId);
         inventoryService.createStock("PRODUCT", productId, 3);

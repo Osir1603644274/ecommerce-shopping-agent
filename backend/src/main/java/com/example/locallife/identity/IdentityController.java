@@ -9,6 +9,7 @@ import org.springframework.web.bind.annotation.RestController;
 import java.util.List;
 
 @RestController
+@org.springframework.boot.autoconfigure.condition.ConditionalOnProperty(name="local-life.identity.mode", havingValue="local", matchIfMissing=true)
 @RequestMapping("/api/identity")
 public class IdentityController {
 

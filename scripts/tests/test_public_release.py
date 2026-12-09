@@ -16,6 +16,43 @@ release = importlib.util.module_from_spec(SPEC)
 SPEC.loader.exec_module(release)
 
 
+def test_bulk_tree_requires_complete_verified_blobs_and_removals():
+    import pytest
+    from unittest.mock import Mock
+    gh = Mock()
+    tree = {"sha":"root", "truncated":False, "tree":[{"path":"module","type":"blob","sha":"good"}]}
+    gh.api.return_value = tree
+    release.verify_tree(gh, "root", {"module":"good"}, ["old"])
+    for expected, removed in [("bad", []), ("good", ["module"])]:
+        with pytest.raises(RuntimeError):
+            release.verify_tree(gh, "root", {"module":expected}, removed)
+    gh.api.return_value = dict(tree,truncated=True)
+    with pytest.raises(RuntimeError):
+        release.verify_tree(gh, "root", {"module":"good"}, [])
+
+
+def test_module_publication_preserves_navigation_and_infrastructure(tmp_path, monkeypatch):
+    import pytest
+    base, stage = tmp_path/"base", tmp_path/"stage"
+    base.mkdir()
+    (base/"README.md").write_text("published")
+    (tmp_path/"db").mkdir()
+    (tmp_path/"db"/"local.sql").write_text("local")
+    source = "docs/demo/module-guides/agent/README.md"
+    (tmp_path/source).parent.mkdir(parents=True)
+    (tmp_path/source).write_text("guide")
+    monkeypatch.setattr(release, "ROOT", tmp_path)
+    monkeypatch.setattr(release, "local_secret_values", lambda: [])
+    scope = dict(syncTrees=[], codeOverlays=[], topLevelOverlays=[], requiredFiles=[],
+                 includeInfrastructure=False, moduleDocs={"docs/demo/agent/README.md": source})
+    release.build_stage(base, stage, scope)
+    assert (stage/"README.md").read_text() == "published"
+    assert (stage/"docs/demo/agent/README.md").read_text() == "guide"
+    assert not (stage/"db").exists()
+    with pytest.raises(RuntimeError, match="unapproved"):
+        release.build_stage(base, tmp_path/"invalid", dict(scope, moduleDocs={"README.md":source}))
+
+
 def test_diff_tracks_changes_and_deletions_without_touching_base():
     old = {"keep.txt": "same", "replace.txt": "old", "removed.txt": "old"}
     new = {"keep.txt": "same", "replace.txt": "new", "added.txt": "new"}
@@ -35,6 +72,9 @@ def test_sync_tree_preserves_jsonl_fixture_and_prunes_cache():
         (stage / "agent" / "tests").mkdir(parents=True)
         (stage / "agent" / "tests" / "stale.py").write_text("old", encoding="utf-8")
         with patch.object(release, "ROOT", root):
+            release.sync_tree("agent/tests", stage, merge=True)
+            assert (stage / "agent" / "tests" / "stale.py").exists()
+            assert (stage / "agent" / "tests" / "test_case.py").exists()
             release.sync_tree("agent/tests", stage)
         assert (stage / "agent" / "tests" / "fixture.jsonl").is_file()
         assert (stage / "agent" / "tests" / "test_case.py").is_file()

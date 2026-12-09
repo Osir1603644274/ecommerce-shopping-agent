@@ -51,7 +51,7 @@ def create_system_router(static_dir: Path) -> APIRouter:
         # credentials / private paths / env).  `service/status` stays for
         # backward compatibility.
         return HealthResponse(
-            service="本地生活智能体服务",
+            service="拾物购物 Agent 服务",
             status="运行中",
             backend_base_url=settings.backend_base_url,
             product_retrieval_mode=settings.product_retrieval_mode,

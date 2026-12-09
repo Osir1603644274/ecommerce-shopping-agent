@@ -55,7 +55,8 @@ class RateLimitFilter extends OncePerRequestFilter {
             HttpServletResponse response,
             FilterChain filterChain
     ) throws ServletException, IOException {
-        boolean authEndpoint = request.getRequestURI().startsWith("/api/auth/");
+        boolean authEndpoint = request.getRequestURI().startsWith("/api/auth/")
+                || Set.of("/api/browser/login", "/api/browser/register", "/api/browser/logout").contains(request.getRequestURI());
         int limit = authEndpoint ? properties.authLimit() : properties.writeLimit();
         Set<String> dimensions = dimensions(request, authEndpoint);
         long retryAfterSeconds = 0;

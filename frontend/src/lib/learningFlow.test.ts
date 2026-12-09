@@ -27,6 +27,15 @@ describe('learning explanations stay evidence bounded', () => {
     expect(learningFlow([local]).steps).toHaveLength(1)
     expect(explainObserved(remote).join('')).toContain('不能把缓存未命中解释成商品不存在')
   })
+  it('shows actual batched source hits without promoting hints to purchase authorization', () => {
+    const local = event('商品来源批量 l1', { kind: 'cache', outcome: 'hit', input: { operation: 'lookup', tier: 'l1', count: 3 } })
+    const remote = event('商品来源批量 l2', { kind: 'cache', outcome: 'miss', input: { operation: 'lookup', tier: 'l2', count: 2 } })
+    expect(describeEvent(local).title).toContain('Java 内存')
+    expect(describeEvent(remote).description).toContain('一次 Redis MGET')
+    expect(explainObserved(local).join('')).toContain('3 个来源定位')
+    expect(explainObserved(local).join('')).toContain('仍须通过当前 SQL')
+    expect(describeEvent(event('商品来源批量 l2', { kind: 'cache', outcome: 'evicted', input: { operation: 'write' } })).title).toContain('清除Redis')
+  })
   it('interprets product wrappers without irrelevant payment language', () => {
     const text=explainObserved(event('ProductController.get',{input:{id:'2277072270369927985'},output:{type:'ResponseEntity'}})).join('')
     expect(text).toContain('2277072270369927985')

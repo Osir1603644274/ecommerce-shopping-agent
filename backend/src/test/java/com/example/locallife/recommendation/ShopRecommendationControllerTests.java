@@ -20,6 +20,7 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 @AutoConfigureMockMvc
 @Transactional
 @WithMockUser(roles = "SERVICE")
+@org.springframework.test.context.ActiveProfiles("legacy-local-life")
 class ShopRecommendationControllerTests {
 
     @Autowired

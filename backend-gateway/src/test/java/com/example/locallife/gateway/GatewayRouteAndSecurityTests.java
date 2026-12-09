@@ -38,10 +38,13 @@ class GatewayRouteAndSecurityTests {
                 "catalog-search-service", "http://catalog-search-service:8081");
         assertThat(definitions).containsEntry(
                 "trade-service", "http://trade-service:8082");
+        assertThat(definitions).containsEntry("browser-service", "http://trade-service:8082");
+        assertThat(definitions).containsEntry("user-service", "http://user-service:8080");
         var trade=routes.getRouteDefinitions().filter(route->route.getId().equals("trade-service"))
                 .blockFirst(Duration.ofSeconds(5));
         assertThat(trade.getPredicates().stream().flatMap(predicate->predicate.getArgs().values().stream()).toList())
-                .contains("/api/after-sales/**","/api/support/**","/api/admin/support-simulator/**");
+                .contains("/api/after-sales/**","/api/support/**","/api/admin/support-simulator/**")
+                .doesNotContain("/api/auth/**", "/api/identity/**");
     }
 
     @Test
@@ -55,6 +58,14 @@ class GatewayRouteAndSecurityTests {
                 .expectStatus().isUnauthorized()
                 .expectBody()
                 .jsonPath("$.success").isEqualTo(false);
+    }
+
+    @Test
+    void internalSessionResolverIsNotPublicAndCommandsStillRequireBearer() {
+        var client=WebTestClient.bindToServer().baseUrl("http://127.0.0.1:"+port)
+                .responseTimeout(Duration.ofSeconds(3)).build();
+        client.post().uri("/internal/browser-session/resolve").exchange().expectStatus().isUnauthorized();
+        client.post().uri("/api/transaction-commands/preview").exchange().expectStatus().isUnauthorized();
     }
 
     @Test

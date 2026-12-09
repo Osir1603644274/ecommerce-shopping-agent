@@ -8,6 +8,14 @@ import java.util.Optional;
 import java.util.Map;
 import java.util.Set;
 import java.util.Objects;
+import java.util.concurrent.CompletableFuture;
+import java.util.concurrent.CompletionException;
+import java.util.concurrent.ConcurrentHashMap;
+import java.util.concurrent.Semaphore;
+import java.util.concurrent.TimeUnit;
+import org.springframework.beans.factory.annotation.Value;
+import org.springframework.http.HttpStatus;
+import org.springframework.web.server.ResponseStatusException;
 import java.util.function.Function;
 import java.util.stream.Collectors;
 
@@ -20,12 +28,16 @@ public class ProductService {
     private final ProductRepository repository;
     private final Optional<ProductCache> cache;
     private final Optional<ProductSearchPort> search;
-    private LocalOfferService localOffers;
+    private Semaphore originSlots;
+    private long originWaitMillis;
+    private final ConcurrentHashMap<Long, CompletableFuture<Optional<ProductDetailResponse>>> rebuilding =
+            new ConcurrentHashMap<>();
 
     public ProductService(ProductRepository repository, Optional<ProductCache> cache) {
         this(repository, cache, Optional.empty());
     }
 
+    @Autowired
     public ProductService(
             ProductRepository repository,
             Optional<ProductCache> cache,
@@ -37,10 +49,13 @@ public class ProductService {
     }
 
     @Autowired
-    public ProductService(ProductRepository repository,Optional<ProductCache> cache,
-            Optional<ProductSearchPort> search,LocalOfferService localOffers) {
-        this(repository,cache,search); this.localOffers=localOffers;
+    void configureOriginLimit(@Value("${spring.datasource.hikari.maximum-pool-size:10}") int poolSize,
+            @Value("${local-life.cache.product.origin-wait-ms:1000}") long waitMillis) {
+        if (waitMillis < 0) throw new IllegalArgumentException("Negative product origin wait");
+        originSlots = new Semaphore(Math.max(1, poolSize - 2), true);
+        originWaitMillis = waitMillis;
     }
+
 
     public List<ProductSummaryResponse> list(
             String query,
@@ -145,6 +160,36 @@ public class ProductService {
             return Optional.empty();
         }
 
+        var result = new CompletableFuture<Optional<ProductDetailResponse>>();
+        var ongoing = rebuilding.putIfAbsent(id, result);
+        if (ongoing != null) {
+            try {
+                return ongoing.join();
+            } catch (CompletionException failure) {
+                if (failure.getCause() instanceof RuntimeException cause) throw cause;
+                if (failure.getCause() instanceof Error cause) throw cause;
+                throw failure;
+            }
+        }
+        try {
+            var detail = rebuildDetail(id, productCache);
+            result.complete(detail);
+            return detail;
+        } catch (RuntimeException | Error failure) {
+            result.completeExceptionally(failure);
+            throw failure;
+        } finally {
+            rebuilding.remove(id, result);
+        }
+    }
+
+    private Optional<ProductDetailResponse> rebuildDetail(Long id, ProductCache productCache) {
+        long generation = productCache.generation(id);
+        if (productCache.bypassRedis()) {
+            var fresh = queryProduct(id);
+            fresh.ifPresent(value -> productCache.rememberFallback(id, generation, value));
+            return fresh;
+        }
         Optional<String> lockToken = productCache.tryLockDetail(id);
         if (lockToken.isEmpty()) {
             return waitForCacheRebuild(id, productCache);
@@ -158,11 +203,7 @@ public class ProductService {
                 return Optional.empty();
             }
             Optional<ProductDetailResponse> result = queryProduct(id);
-            if (result.isPresent()) {
-                productCache.putDetail(id, result.get());
-            } else {
-                productCache.putEmpty(id);
-            }
+            productCache.finishRebuild(id, lockToken.get(), generation, result);
             return result;
         } finally {
             productCache.unlockDetail(id, lockToken.get());
@@ -202,6 +243,22 @@ public class ProductService {
     }
 
     private Optional<ProductDetailResponse> queryProduct(Long id) {
+        if (originSlots == null) return loadDetail(id);
+        try {
+            if (!originSlots.tryAcquire(originWaitMillis, TimeUnit.MILLISECONDS))
+                throw new ResponseStatusException(HttpStatus.SERVICE_UNAVAILABLE, "商品详情回源繁忙");
+        } catch (InterruptedException interrupted) {
+            Thread.currentThread().interrupt();
+            throw new ResponseStatusException(HttpStatus.SERVICE_UNAVAILABLE, "商品详情回源已中断", interrupted);
+        }
+        try {
+            return loadDetail(id);
+        } finally {
+            originSlots.release();
+        }
+    }
+
+    private Optional<ProductDetailResponse> loadDetail(Long id) {
         return repository.findById(id)
                 .filter(product -> !"DELETED".equalsIgnoreCase(product.lifecycleStatus()))
                 .map(this::toDetail);
@@ -221,7 +278,7 @@ public class ProductService {
         return new ProductSummaryResponse(
                 product.id(), product.source(), product.sourceItemId(), product.title(), product.brand(),
                 product.seller(), product.categoryL1(), product.categoryL2(), product.categoryL3(),
-                product.snapshotPriceMinor(), product.currency(), product.priceStatus(),
+                product.priceMinor(), product.currency(),
                 product.lifecycleStatus(), product.entityVersion(), product.attributeText(),
                 product.dataNature(), product.datasetRevision(), product.sourceLicense(),
                 product.provenanceUrl(), product.importedAt());
@@ -242,7 +299,7 @@ public class ProductService {
         return new ProductDetailResponse(
                 product.id(), product.source(), product.sourceItemId(), product.title(), product.brand(),
                 product.seller(), product.categoryL1(), product.categoryL2(), product.categoryL3(),
-                product.snapshotPriceMinor(), product.currency(), product.priceStatus(),
+                product.priceMinor(), product.currency(),
                 product.lifecycleStatus(), product.entityVersion(),
                 commerce == null ? null : commerce.availableQuantity(),
                 commerce == null ? null : commerce.inventoryVersion(),
@@ -279,34 +336,24 @@ public class ProductService {
         if (minPriceMinor == null && maxPriceMinor == null) {
             return true;
         }
-        if (!"verified".equalsIgnoreCase(product.priceStatus())
-                || product.snapshotPriceMinor() == null) {
+        if (product.priceMinor() == null || product.priceMinor() <= 0) {
             return false;
         }
-        return (minPriceMinor == null || product.snapshotPriceMinor() >= minPriceMinor)
-                && (maxPriceMinor == null || product.snapshotPriceMinor() <= maxPriceMinor);
+        return (minPriceMinor == null || product.priceMinor() >= minPriceMinor)
+                && (maxPriceMinor == null || product.priceMinor() <= maxPriceMinor);
     }
 
     private List<Product> authoritativeProducts(List<Product> products) {
         if (products.isEmpty()) return List.of();
         List<Long> activeIds = products.stream().filter(p -> "ACTIVE".equals(p.lifecycleStatus()))
                 .map(Product::id).distinct().toList();
-        Set<Long> offered = localOffers == null || activeIds.isEmpty()
-                ? Set.of() : localOffers.findProductIds(activeIds);
-        List<Long> remaining = products.stream()
-                .filter(p -> !("ACTIVE".equals(p.lifecycleStatus()) && offered.contains(p.id())))
-                .map(Product::id).distinct().toList();
-        Map<Long, ProductCommerceFacts> factsById = remaining.isEmpty() ? Map.of()
-                : repository.findCommerceFactsByIds(remaining).stream()
-                    .collect(Collectors.toMap(ProductCommerceFacts::productId, Function.identity()));
+        Map<Long, ProductCommerceFacts> factsById = repository.findCommerceFactsByIds(activeIds).stream()
+                .collect(Collectors.toMap(ProductCommerceFacts::productId, Function.identity()));
         return products.stream().filter(product -> {
-            // Sold-out local offers stay searchable; checkout checks current stock.
-            if ("ACTIVE".equals(product.lifecycleStatus()) && offered.contains(product.id())) return true;
             return Optional.ofNullable(factsById.get(product.id()))
                 .filter(facts -> facts.entityVersion().equals(product.entityVersion()))
                 .filter(facts -> "ACTIVE".equalsIgnoreCase(facts.lifecycleStatus()))
-                .filter(facts -> "verified".equalsIgnoreCase(facts.priceStatus()))
-                .filter(facts -> facts.snapshotPriceMinor() != null)
+                .filter(facts -> facts.priceMinor() != null)
                 .filter(facts -> facts.availableQuantity() != null && facts.availableQuantity() > 0)
                 .isPresent();
         }).toList();

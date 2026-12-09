@@ -1,104 +1,50 @@
-import asyncio
-import uuid
-
+"""Legacy->Java recovery compatibility. Real Redis claim tests now live in Java
+TransactionCommandStoreRedisIT and run against two independent Redis clients.
+"""
+import importlib.util
+import json
+from pathlib import Path
 import pytest
-import redis.asyncio as redis
+from app.domains.ecommerce.transactions import TransactionProposal
 
-from app.domains.ecommerce import transactions
-from app.domains.ecommerce.transactions import (
-    TransactionContext,
-    _bind_authenticated_transaction_context,
-    execute_confirmed_transaction,
-    preview_order_tool,
-)
-from app.settings import settings
-from app.transaction_agent.capabilities import _issue_transaction_capability
+path=Path(__file__).resolve().parents[2]/'scripts/migrations/import_java_confirmation.py'
+spec=importlib.util.spec_from_file_location('confirmation_migration',path)
+migration=importlib.util.module_from_spec(spec)
+spec.loader.exec_module(migration)
 
 
-def _context(session_id: str, message: str) -> TransactionContext:
-    return TransactionContext(
-        access_token="signed-access-token",
-        owner_user_id="user-redis-recovery",
-        session_id=session_id,
-        task_id="task-redis-recovery",
-        task_revision=7,
-        candidate_scope_id="scope-redis-recovery",
-        user_message=message,
-    )
+def legacy():
+    proposal=TransactionProposal(confirmationId='cfm-original12345',action='create_order',ownerUserId='u1',
+        sessionId='engine1',taskId='t1',taskRevision=0,candidateScopeId='scope1',credentialFingerprint='fp',
+        payload={'itemType':'PRODUCT','itemId':42,'quantity':1,'expectedUnitPriceMinor':199,'expectedPayableMinor':199},
+        preview={'itemId':42,'title':'商品','unitPriceMinor':199,'payableMinor':199},idempotencyKey='same-original-key',commandDigest='',
+        createdAt='2026-11-15T00:00:00Z',expiresAt='2026-11-15T00:10:00Z',confirmedAt='2026-11-15T00:01:00Z',executionExpiresAt='2026-11-16T00:01:00Z')
+    signed=proposal.model_dump(by_alias=True,mode='json',exclude={'command_digest','confirmed_at','execution_expires_at'})
+    proposal.command_digest=migration.sha(json.dumps(signed,ensure_ascii=True,sort_keys=True,separators=(',',':'),allow_nan=False))
+    state={'engine':'engine1','checkout':{'taskId':'t1','revision':0,'scopeId':'scope1','pending':True,'outcome':None,
+           'proposal':{'confirmationId':proposal.confirmation_id,'action':proposal.action,'preview':proposal.preview,'expiresAt':'2026-11-15T00:10:00Z'}}}
+    return state,proposal
 
 
-def test_confirmed_command_survives_process_restart_on_real_redis(monkeypatch):
-    async def scenario() -> None:
-        session_id = "transaction-recovery-" + uuid.uuid4().hex
-        first_client = redis.from_url(settings.redis_url, decode_responses=True)
-        try:
-            try:
-                await first_client.ping()
-            except Exception as exc:
-                pytest.skip(f"real Redis unavailable: {type(exc).__name__}")
-            monkeypatch.setattr(settings, "agent_transaction_enabled", True)
-            monkeypatch.setattr(transactions, "_redis_client", first_client)
+def test_pending_legacy_command_retains_key_parameters_and_becomes_readonly_recovery():
+    state,p=legacy();converted=migration.convert('u1',state,p.model_dump_json(by_alias=True))
+    assert converted['state']=='unknown'
+    assert converted['idempotencyKey']==p.idempotency_key and converted['payload']==p.payload
+    assert converted['scope']==migration.sha('u1\nbrowser-workspace')
+    assert converted['digest']==migration.sha(migration.compact({k:v for k,v in converted.items() if k not in {'digest','state','outcome'}}))
 
-            async def preview_backend(
-                _context, method, path, *, json_body=None, idempotency_key=None
-            ):
-                assert path == "/api/orders/preview"
-                return {"itemType": "PRODUCT", "itemId": 1001, "quantity": 1}
 
-            monkeypatch.setattr(transactions, "_request_backend", preview_backend)
-            with _bind_authenticated_transaction_context(
-                _context(session_id, "订单预览"),
-                _issue_transaction_capability(),
-            ):
-                assert (await preview_order_tool(1001, 1)).ok is True
+@pytest.mark.parametrize('tamper',['owner','digest','missing'])
+def test_migration_never_discards_uncertain_or_tampered_command(tamper):
+    state,p=legacy()
+    if tamper=='owner':p.owner_user_id='someone-else'
+    if tamper=='digest':p.payload['quantity']=9
+    raw=None if tamper=='missing' else p.model_dump_json(by_alias=True)
+    with pytest.raises(AssertionError):migration.convert('u1',state,raw)
 
-            confirmed_context = _context(session_id, "确认下单")
-            with _bind_authenticated_transaction_context(
-                confirmed_context,
-                _issue_transaction_capability(),
-            ):
-                proposal = await transactions._consume_proposal(
-                    confirmed_context, "create_order"
-                )
-            assert proposal is not None and proposal.confirmed_at is not None
-            key = transactions._proposal_key(confirmed_context, "create_order")
-            assert await first_client.get(key) is not None
 
-            # Simulate a new process: a new Redis client observes the confirmed
-            # command and safely replays the same backend idempotency key.
-            await first_client.aclose()
-            restarted_client = redis.from_url(
-                settings.redis_url, decode_responses=True
-            )
-            monkeypatch.setattr(transactions, "_redis_client", restarted_client)
-            seen_keys = []
-
-            async def restarted_backend(
-                _context, method, path, *, json_body=None, idempotency_key=None
-            ):
-                seen_keys.append(idempotency_key)
-                return {
-                    "id": "order-redis-1",
-                    "orderNo": "ORDER-REDIS-1",
-                    "payableMinor": 249900,
-                    "status": "PENDING_PAYMENT",
-                }
-
-            monkeypatch.setattr(transactions, "_request_backend", restarted_backend)
-            with _bind_authenticated_transaction_context(
-                confirmed_context,
-                _issue_transaction_capability(),
-            ):
-                recovered = await execute_confirmed_transaction("create_order")
-
-            assert recovered.ok is True
-            assert seen_keys == [proposal.idempotency_key]
-            assert await restarted_client.get(key) is None
-            await restarted_client.delete(
-                transactions._proposal_index_key(session_id)
-            )
-            await restarted_client.aclose()
-        finally:
-            transactions._redis_client = None
-
-    asyncio.run(scenario())
+def test_terminal_receipt_survives_removed_old_proposal():
+    state,p=legacy();state['checkout']['pending']=False;state['checkout']['outcome']={'action':'create_order','confirmationId':p.confirmation_id,'result':{'id':'original-order'}}
+    converted=migration.convert('u1',state,None)
+    assert converted['state']=='succeeded' and converted['outcome']['result']['id']=='original-order'
+    assert converted['payload']=={}

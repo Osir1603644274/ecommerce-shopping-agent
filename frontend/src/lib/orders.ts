@@ -12,7 +12,7 @@ export const statuses = {
 export type OrderStatus = keyof typeof statuses
 export type StatusFilter = OrderStatus | ''
 export interface OrderItem {
-  id: number
+  id: ProductId
   orderId: string
   itemType: string
   itemId: ProductId
@@ -79,10 +79,10 @@ export function parseOrder(value: unknown): Order {
     paidAt: nullableString(o.paidAt),
     items: o.items.map((value) => {
       const item = record(value)
-      if (item.orderId !== id || integer(item.quantity) === 0 || !isProductId(item.itemId))
+      if (item.orderId !== id || integer(item.quantity) === 0 || !isProductId(item.itemId) || !isProductId(item.id))
         throw new Error('订单明细归属或数量不正确')
       return {
-        id: integer(item.id),
+        id: item.id,
         orderId: id,
         itemType: string(item.itemType),
         itemId: item.itemId,

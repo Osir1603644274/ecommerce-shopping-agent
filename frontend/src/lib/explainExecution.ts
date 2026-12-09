@@ -1,9 +1,8 @@
 export type ExplainEvent = { kind: string; name: string; outcome: string; affectedRows?: number | null }
 const methods: Record<string, [string, string]> = {
   'ProductPurchaseViewController.get': ['汇总商品详情与购买条件', '复用商品详情缓存，并查询当前报价库存，在同一个接口中返回；不创建订单。'],
-  'ProductOfferController.get': ['汇总购买条件', '读取商品、报价和可用库存，整理这件商品当前能否购买。'],
+  'ProductOfferController.get': ['汇总购买条件', '读取商品及其中的当前售价、可用库存，整理这件商品当前能否购买。'],
   'ProductMapper.findById': ['读取商品资料', '按商品编号，从数据库读取这件商品的资料。'],
-  'LocalOfferService.find': ['查找商品报价', '检查本地报价功能；开启时查询这件商品的本地报价。'],
   'ProductMapper.findCommerceFacts': ['核对价格与库存', '读取商品价格、上架状态与库存，供交易核验使用。'],
   'ProductMapper.findAttributes': ['读取商品属性', '读取已经登记的商品规格和属性。'],
   'ProductMapper.findByFilters': ['筛选候选商品', '按查询条件从商品目录中寻找候选商品。'],

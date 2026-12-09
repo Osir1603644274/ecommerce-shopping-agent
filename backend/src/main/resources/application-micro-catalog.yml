@@ -2,6 +2,10 @@
 spring:
   application:
     name: commerce-catalog
+  data:
+    redis:
+      connect-timeout: ${CATALOG_REDIS_CONNECT_TIMEOUT:250ms}
+      timeout: ${CATALOG_REDIS_COMMAND_TIMEOUT:120ms}
   flyway:
     enabled: false
 local-life:

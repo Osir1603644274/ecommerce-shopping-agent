@@ -66,6 +66,13 @@ public class InventoryCommands {
                 rs.getTimestamp("expires_at").toLocalDateTime()),order);
     }
     public Receipt apply(Command input){
+        return apply(input,false);
+    }
+    public Receipt applyXa(Command input){
+        if(!org.apache.seata.core.context.RootContext.inGlobalTransaction())throw new IllegalStateException("inventory_xid_required");
+        return apply(input,true);
+    }
+    private Receipt apply(Command input,boolean xa){
         Command command=input.normalized();String hash=command.hash();
         return tx.execute(status->{
             // The primary-key write serializes retries even across different service instances.
@@ -77,19 +84,25 @@ public class InventoryCommands {
             if(!hash.equals(row.get("request_hash")) || !command.orderId().equals(row.get("order_id")))
                 throw new ResponseStatusException(HttpStatus.CONFLICT,"inventory_command_key_conflict");
             if(!"PROCESSING".equals(row.get("status")))return decode(String.valueOf(row.get("response_json")));
-            // Backfill compatibility for pre-migration reservations, without reading trade tables.
-            var prior=reservations(command.orderId());
-            String initial=prior.stream().anyMatch(r->Set.of("CONFIRMED","REFUNDED","RETURNED").contains(r.status()))?"CONFIRMED":
-                prior.stream().anyMatch(r->Set.of("RELEASED","EXPIRED").contains(r.status()))?"RELEASED":"OPEN";
-            jdbc.update("INSERT INTO inventory_order_guard(order_id,state) VALUES(?,?) ON DUPLICATE KEY UPDATE order_id=order_id",command.orderId(),initial);
+            // Acquire the guard before opening a MySQL REPEATABLE READ snapshot. A RELEASE that
+            // waits here must see the RESERVE rows committed by the previous lock holder.
+            jdbc.update("INSERT INTO inventory_order_guard(order_id,state) VALUES(?,'OPEN') ON DUPLICATE KEY UPDATE order_id=order_id",command.orderId());
             String guard=jdbc.queryForObject("SELECT state FROM inventory_order_guard WHERE order_id=? FOR UPDATE",String.class,command.orderId());
-            Object savepoint=status.createSavepoint();
+            if ("OPEN".equals(guard)) {
+                // Recover terminal state for reservations created before the guard was introduced.
+                var prior=reservations(command.orderId());
+                if(prior.stream().anyMatch(r->Set.of("CONFIRMED","REFUNDED","RETURNED").contains(r.status()))) guard="CONFIRMED";
+                else if(prior.stream().anyMatch(r->Set.of("RELEASED","EXPIRED").contains(r.status()))) guard="RELEASED";
+                if (!"OPEN".equals(guard)) jdbc.update("UPDATE inventory_order_guard SET state=? WHERE order_id=?",guard,command.orderId());
+            }
+            Object savepoint=xa?null:status.createSavepoint();
             String result="APPLIED",reason="ok";
             try{execute(command,guard);}
             catch(Rejected rejected){
+                if(xa)throw new ResponseStatusException(HttpStatus.CONFLICT,rejected.getMessage());
                 // Reject atomically: no partially reserved multi-SKU cart, but keep its receipt.
                 status.rollbackToSavepoint(savepoint);result="REJECTED";reason=rejected.getMessage();
-            } finally {status.releaseSavepoint(savepoint);}
+            } finally {if(savepoint!=null)status.releaseSavepoint(savepoint);}
             Receipt receipt=new Receipt(command.commandId(),command.orderId(),hash,result,reason,reservations(command.orderId()));
             jdbc.update("UPDATE inventory_command_receipt SET status=?,response_json=? WHERE command_id=?",result,encode(receipt),command.commandId());
             return receipt;

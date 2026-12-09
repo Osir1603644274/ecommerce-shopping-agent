@@ -17,9 +17,8 @@ public record CreateProductRequest(
         @NotNull @Size(max = 128) @Pattern(regexp = ".*\\S.*") String categoryL1,
         @NotNull @Size(max = 128) @Pattern(regexp = ".*\\S.*") String categoryL2,
         @NotNull @Size(max = 128) @Pattern(regexp = ".*\\S.*") String categoryL3,
-        @PositiveOrZero Long snapshotPriceMinor,
-        @Pattern(regexp = "[A-Z]{3}") String currency,
-        @NotNull @Pattern(regexp = "verified|unverified|missing") String priceStatus,
+        @NotNull @Positive Long priceMinor,
+        @NotNull @Pattern(regexp = "[A-Z]{3}") String currency,
         @Size(max = 8000) String attributeText,
         @NotNull @Size(max = 64) @Pattern(regexp = ".*\\S.*") String dataNature,
         @NotNull @Size(max = 128) @Pattern(regexp = ".*\\S.*") String datasetRevision,
@@ -36,7 +35,6 @@ public record CreateProductRequest(
         categoryL2 = strip(categoryL2);
         categoryL3 = strip(categoryL3);
         currency = strip(currency);
-        priceStatus = strip(priceStatus);
         attributeText = strip(attributeText);
         dataNature = strip(dataNature);
         datasetRevision = strip(datasetRevision);
@@ -44,11 +42,6 @@ public record CreateProductRequest(
         provenanceUrl = strip(provenanceUrl);
     }
 
-    @AssertTrue(message = "已核验价格必须同时包含金额和币种")
-    public boolean isPriceStateValid() {
-        return !"verified".equals(priceStatus)
-                || (snapshotPriceMinor != null && currency != null);
-    }
 
     private static String strip(String value) {
         return value == null ? null : value.strip();

@@ -72,6 +72,13 @@ describe('reviewed Java explanation coverage', () => {
     expect(describeEvent(event('ProductCache.tryLockDetail')).description).toContain('不一定表示真正取得了 Redis 锁')
     expect(explainObserved(event('ProductCache.putDetail', { outcome: 'threw:RuntimeException' })).join('')).toContain('不表示其中所有步骤都执行成功')
   })
+  it('distinguishes source location cache hints from current price and stock authority', () => {
+    const lookup = describeEvent(event('ProductSourceCache.getIds')).description
+    expect(lookup).toContain('一次 Redis MGET')
+    expect(lookup).toContain('仍要用 SQL 核验')
+    expect(lookup).toContain('不据此确认库存或下单')
+    expect(describeEvent(event('ProductSourceCache.putIds')).description).toContain('不修改商品详情、价格或库存')
+  })
   it('does not mistake an order or refund identifier for a product', () => {
     const order = explainObserved(event('OrderService.cancel', { input: { orderId: 'order-123' } })).join('')
     const refund = explainObserved(event('PartialRefundService.get', { input: { id: 'refund-123' } })).join('')

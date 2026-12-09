@@ -75,7 +75,7 @@ class ProductChangedProjectionTests {
     private static Product product(String status, Long version) {
         return new Product(
                 1001L, "source", "item-1", "测试手机", "品牌", "卖家",
-                "手机", "手机通讯", "智能手机", 299900L, "CNY", "verified",
+                "手机", "手机通讯", "智能手机", 299900L, "CNY",
                 status, version, "12GB", "fixture", "v1", "MIT", "https://example.test",
                 LocalDateTime.of(2026, 8, 29, 0, 0)
         );

@@ -30,6 +30,9 @@ class Settings(BaseSettings):
     # Same-origin browser session used only by the opt-in commerce demo.  Java
     # JWTs stay in Redis and are never exposed to browser JavaScript.
     commerce_demo_enabled: bool = False
+    browser_authority_base_url: str = ""
+    browser_authority_fallback_url: str = ""
+    browser_service_token: str = ""
     commerce_workspace_cart_enabled: bool = False
     commerce_workspace_local_offers_enabled: bool = False
     commerce_workspace_external_catalog_enabled: bool = False

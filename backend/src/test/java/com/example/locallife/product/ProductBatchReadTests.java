@@ -26,29 +26,6 @@ class ProductBatchReadTests {
     }
 
     @Test
-    void offerBatchMatchesExistingLookupAndHonorsDisabledFlagAndReadBudget() {
-        // The general H2 commerce fixture does not enable the demo offer table.
-        SingleConnectionDataSource source=new SingleConnectionDataSource("jdbc:h2:mem:offer_batch;MODE=MySQL","sa","",true);
-        try {
-            JdbcTemplate offerJdbc=new JdbcTemplate(source);
-            offerJdbc.execute("CREATE TABLE product_local_offer(product_id BIGINT PRIMARY KEY,price_minor BIGINT,currency VARCHAR(16),price_kind VARCHAR(32),version BIGINT)");
-            offerJdbc.update("INSERT INTO product_local_offer VALUES(1001,114600,'CNY','simulated',1)");
-            LocalOfferService enabled=new LocalOfferService(offerJdbc,true);
-            List<Long> ids=List.of(1001L,1002L);
-            try(var budget=CatalogReadBudget.open(2)) {
-                assertThat(enabled.findProductIds(ids)).containsExactly(1001L);
-                assertThat(enabled.findProductIds(ids)).containsExactlyInAnyOrderElementsOf(
-                        ids.stream().filter(id->enabled.find(id).isPresent()).toList());
-                assertThat(enabled.findProductIds(LongStream.rangeClosed(1,1001).boxed().toList())).containsExactly(1001L);
-            }
-            assertThat(enabled.findProductIds(List.of())).isEmpty();
-            assertThat(new LocalOfferService(offerJdbc,false).findProductIds(ids)).isEmpty();
-        } finally {
-            source.destroy();
-        }
-    }
-
-    @Test
     void repositoryChunksLargeRecallAndDoesNotIssueEmptyInQueries() {
         ProductMapper mapper=mock(ProductMapper.class);
         ProductRepository batched=new ProductRepository(mapper);

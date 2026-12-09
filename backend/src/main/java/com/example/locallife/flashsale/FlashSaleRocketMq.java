@@ -126,8 +126,7 @@ public class FlashSaleRocketMq {
                     message.getReconsumeTimes()+1,new IllegalStateException("RocketMQ retry budget exhausted"),
                     command.orderId(),command.campaignId(),command.userId());
             if (compensate) {
-                redis.compensate(command.campaignId(),command.userId(),command.orderId());
-                orders.compensationCompleted(command.orderId());
+                orders.compensate(command.orderId(),command.campaignId(),command.userId());
             }
         } else {
             probes.orderedStream().forEach(p->p.at("before-consume",command.orderId()));

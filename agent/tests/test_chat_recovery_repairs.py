@@ -17,51 +17,27 @@ def requirement(key, value):
 
 
 @async_test
-async def test_preview_read_retry_is_bounded_and_does_not_retry_rejections_or_cancellation(monkeypatch):
-    from app.domains.ecommerce import transactions as tx
-    context = object()
-    payload = {'itemType': 'PRODUCT', 'itemId': 123, 'quantity': 1}
-    result = {'itemId': 123}
-    for failure in (httpx.ReadTimeout('test'), tx.BackendTransactionError(503, 'unavailable')):
-        request = AsyncMock(side_effect=[failure, result])
-        monkeypatch.setattr(tx, '_request_backend', request)
-        assert await tx._read_order_preview(context, payload) == result
-        assert request.await_count == 2
-        for call in request.await_args_list:
-            assert call.args == (context, 'POST', '/api/orders/preview')
-            assert call.kwargs == {'json_body': payload}
-    for failure in (tx.BackendTransactionError(409, 'stock changed'), ValueError('invalid JSON'), asyncio.CancelledError()):
-        request = AsyncMock(side_effect=failure)
-        monkeypatch.setattr(tx, '_request_backend', request)
-        with pytest.raises(type(failure)):
-            await tx._read_order_preview(context, payload)
-        assert request.await_count == 1
-    request = AsyncMock(side_effect=httpx.ReadTimeout('test'))
-    monkeypatch.setattr(tx, '_request_backend', request)
-    with pytest.raises(httpx.ReadTimeout):
-        await tx._read_order_preview(context, payload)
-    assert request.await_count == 2
-
-
-@async_test
-async def test_retried_preview_saves_one_confirmation_only_after_validated_success(monkeypatch):
+async def test_python_preview_does_not_duplicate_java_retry(monkeypatch):
     from app.domains.ecommerce import transactions as tx
     context = SimpleNamespace(browser_confirmation=False)
     monkeypatch.setattr(tx, '_require_context', lambda tool: context)
-    preview = {'itemType': 'PRODUCT', 'itemId': 123, 'quantity': 1,
-               'unitPriceMinor': 100, 'payableMinor': 100}
-    request = AsyncMock(side_effect=[httpx.ReadTimeout('test'), preview])
-    save = AsyncMock(return_value=object())
-    monkeypatch.setattr(tx, '_request_backend', request)
-    monkeypatch.setattr(tx, '_save_proposal', save)
-    monkeypatch.setattr(tx, '_confirmation_detail', lambda proposal, phrase: {'status': 'confirmation_required'})
+    request = AsyncMock(side_effect=httpx.ReadTimeout('Java owns any quote retry'))
+    monkeypatch.setattr(tx, '_command_call', request)
     trace = await tx.preview_order_tool(123, 1)
-    assert trace.ok and request.await_count == 2 and save.await_count == 1
-    assert save.await_args.kwargs['preview'] == preview
-    save.reset_mock()
-    request.side_effect = httpx.ReadTimeout('still unavailable')
-    assert not (await tx.preview_order_tool(123, 1)).ok
-    save.assert_not_awaited()
+    assert not trace.ok and request.await_count == 1
+
+
+@async_test
+async def test_preview_keeps_java_authoritative_confirmation_and_price(monkeypatch):
+    from app.domains.ecommerce import transactions as tx
+    context = SimpleNamespace(browser_confirmation=False)
+    monkeypatch.setattr(tx, '_require_context', lambda tool: context)
+    proposal = {'confirmationId': 'cfm-java-owned', 'action': 'create_order',
+                'preview': {'itemId': 123, 'unitPriceMinor': 100, 'payableMinor': 100}}
+    request = AsyncMock(return_value={'proposal': proposal, 'pending': False, 'outcome': None})
+    monkeypatch.setattr(tx, '_command_call', request)
+    trace = await tx.preview_order_tool(123, 1)
+    assert trace.ok and trace.detail == proposal and request.await_count == 1
 
 
 @pytest.mark.parametrize('brand,os,message,expected', [
@@ -92,7 +68,9 @@ def test_explicit_impossible_same_turn_requirements_still_rejected():
 
 @async_test
 async def test_no_checkpoint_disables_resume_and_rejects_without_launch(setup,monkeypatch):
+    from app.api import browser_proxy
     app,store,login=setup
+    monkeypatch.setattr(browser_proxy,'forward',AsyncMock(return_value={'checkout': None}))
     launch=AsyncMock();monkeypatch.setattr(controls,'launch',launch)
     async with client(app) as c:
         login(c,'a');await c.get('/api/commerce-demo/workspace')
@@ -167,6 +145,15 @@ async def test_facts_retry_only_transient_reads_and_stop_after_two_attempts(monk
 @async_test
 async def test_history_activation_keeps_transcript_but_rechecks_shopping_authority(setup,monkeypatch):
     from app.workspace_archive import get_archive
+    from app.api import browser_proxy
+    java_checkout = None
+    async def preview(request,path,body=None,*,method=None):
+        if path == '/transactions/current':
+            assert method == 'GET'
+            return {'checkout': java_checkout}
+        assert path == '/transactions/preview' and body == {'productId':1}
+        return {'proposal': {'preview': {'unitPriceMinor':200}}, 'pending': False, 'outcome':None}
+    monkeypatch.setattr(browser_proxy,'forward',preview)
     app,store,login=setup
     async with client(app) as c, client(app) as other:
         login(c,'owner');login(other,'intruder')
@@ -188,7 +175,9 @@ async def test_history_activation_keeps_transcript_but_rechecks_shopping_authori
         assert active['engine']!=old['engine']
         assert active['messages']==old['messages']
         assert active['checkout'] is None and active['reference'] is None and active['selection'] is None
-        assert (await c.post('/api/commerce-demo/workspace/preview',json={'productId':1})).status_code==409
+        quote=await c.post('/api/commerce-demo/workspace/preview',json={'productId':1})
+        assert quote.status_code==200 and quote.json()['checkout']['proposal']['preview']['unitPriceMinor']==200
+        assert (await ws._load(key))['checkout'] is None  # preview stays authoritative in Java
         current_card=dict(id=1,title='current phone',brand='Apple',priceMinor=200,currency='CNY',available=2,purchasable=True)
         read=AsyncMock(return_value=current_card);monkeypatch.setattr(ws,'_card',read)
         selected=await c.post('/api/commerce-demo/workspace/selection',json={'productId':1})
@@ -201,7 +190,6 @@ async def test_history_activation_keeps_transcript_but_rechecks_shopping_authori
             active['messages'].append(dict(role='user',requestId='new-q',content='续航如何？'))
             await ws._save(key,active)
         assert get_archive().read(key,old['conversationId'])['messages'][-1]['content']=='续航如何？'
-        async with ws._lock(key):
-            active['checkout']={'pending':True};await ws._save(key,active)
+        java_checkout = {'pending': True}
         blocked=await c.post('/api/commerce-demo/workspace/conversations/'+current['conversationId']+'/activate',json=dict(expectedConversationId=old['conversationId']))
         assert blocked.status_code==409

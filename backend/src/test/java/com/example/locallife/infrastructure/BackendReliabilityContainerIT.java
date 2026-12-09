@@ -124,10 +124,10 @@ class BackendReliabilityContainerIT {
                 INSERT INTO product(
                     id, source, source_item_id, title, brand, seller,
                     category_l1, category_l2, category_l3,
-                    snapshot_price_minor, currency, price_status, attribute_text,
+                    price_minor, currency, attribute_text,
                     data_nature, dataset_revision, source_license, provenance_url
                 ) VALUES (?, 'fixture', ?, 'Expiry Phone', 'Fixture', 'Fixture Seller',
-                    'digital', 'phone', 'smartphone', 199900, 'CNY', 'verified',
+                    'digital', 'phone', 'smartphone', 199900, 'CNY',
                     '12GB+256GB', 'deterministic_fixture', 'reliability-v1',
                     'test-only', 'fixture://expiry-product')
                 """, productId, "expiry-" + productId);
@@ -249,7 +249,7 @@ class BackendReliabilityContainerIT {
     void redisPubSubInvalidatesAnotherInstancesCaffeineEntry() throws Exception {
         ProductCache publisher = productCache();
         ProductCache remote = productCache();
-        String redisKey = "local-life:product:detail:v1:1001";
+        String redisKey = "local-life:product:detail:v2:1001";
         ProductDetailResponse oldDetail = detail("旧标题", 1L);
         ProductDetailResponse freshDetail = detail("新标题", 2L);
         redisTemplate.opsForValue().set(redisKey, objectMapper.writeValueAsString(oldDetail));
@@ -285,7 +285,7 @@ class BackendReliabilityContainerIT {
     private static ProductDetailResponse detail(String title, long version) {
         return new ProductDetailResponse(
                 1001L, "fixture", "1001", title, "Fixture", "Fixture Seller",
-                "digital", "phone", "smartphone", 199900L, "CNY", "verified",
+                "digital", "phone", "smartphone", 199900L, "CNY",
                 "ACTIVE", version, 5, 1L, "", "deterministic_fixture",
                 "reliability-v1", "test-only", "fixture://product", null, List.of()
         );

@@ -38,6 +38,15 @@ class OrderingExceptionHandler {
                 .body(ApiResponse.fail(exception.getMessage()));
     }
 
+    @ExceptionHandler(com.example.locallife.inventory.remote.InventoryUnavailableException.class)
+    ResponseEntity<ApiResponse<Void>> handleInventoryUnavailable(
+            com.example.locallife.inventory.remote.InventoryUnavailableException exception
+    ) {
+        return ResponseEntity.status(HttpStatus.SERVICE_UNAVAILABLE)
+                .header("Retry-After", "1")
+                .body(ApiResponse.fail("库存结果尚未确认，请保留原请求编号重试或回查"));
+    }
+
     @ExceptionHandler(CallNotPermittedException.class)
     ResponseEntity<ApiResponse<Void>> handleCatalogCircuitOpen(
             CallNotPermittedException exception

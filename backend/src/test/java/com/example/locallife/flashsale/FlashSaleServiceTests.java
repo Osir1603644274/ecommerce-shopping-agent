@@ -43,7 +43,7 @@ class FlashSaleServiceTests {
                 LocalDateTime.ofInstant(clock.instant().plusSeconds(60), ZoneOffset.UTC),
                 "ACTIVE", 0L, null, null
         );
-        when(mapper.findCampaign(1L)).thenReturn(campaign);
+        when(mapper.lockForAdmission(1L)).thenReturn(campaign);
     }
 
     @Test

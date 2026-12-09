@@ -127,9 +127,15 @@ class ElasticsearchGateway implements HealthIndicator {
         );
     }
 
-    void ensureIndices() {
+    void ensureProductIndex() {
         execute("index", () -> {
             ensureIndex(properties.productIndex(), productMapping());
+            return null;
+        });
+    }
+
+    void ensureShopIndex() {
+        execute("index", () -> {
             ensureIndex(properties.shopIndex(), shopMapping());
             return null;
         });
@@ -403,8 +409,7 @@ class ElasticsearchGateway implements HealthIndicator {
         document.put("categoryL1", product.categoryL1());
         document.put("categoryL2", product.categoryL2());
         document.put("categoryL3", product.categoryL3());
-        document.put("snapshotPriceMinor", product.snapshotPriceMinor());
-        document.put("priceStatus", product.priceStatus());
+        document.put("priceMinor", product.priceMinor());
         document.put("lifecycleStatus", product.lifecycleStatus());
         document.put("entityVersion", product.entityVersion());
         document.put("attributeText", product.attributeText());
@@ -437,8 +442,7 @@ class ElasticsearchGateway implements HealthIndicator {
                         "categoryL1", Map.of("type", "keyword"),
                         "categoryL2", Map.of("type", "keyword"),
                         "categoryL3", Map.of("type", "keyword"),
-                        "snapshotPriceMinor", Map.of("type", "long"),
-                        "priceStatus", Map.of("type", "keyword"),
+                        "priceMinor", Map.of("type", "long"),
                         "lifecycleStatus", Map.of("type", "keyword"),
                         "entityVersion", Map.of("type", "long"),
                         "attributeText", Map.of("type", "text", "analyzer", "standard")

@@ -2,40 +2,35 @@
 
 [项目首页](../../../README.md) · [后端](../backend/README.md) · **前端** · [Agent](../agent/README.md)
 
-用户可以边读回答边浏览商品，在同一页面确认订单、查看支付结果。
+在同一个工作区查看导购回答、商品卡片和执行过程。选中商品后，用户可进入订单预览并确认操作。
 
-**技术栈**　React · TypeScript · Vite · SSE
+**技术栈**　React · TypeScript · Vite · SSE · Playwright
 
-> **主流程**　发送需求 → 流式回答 → 浏览商品 → 确认订单 → 查看结果
+> **主流程**　发送需求 → 接收进度 → 查看商品与依据 → 预览并确认交易
 
 | 模块 | 核心实现 | 源码 |
 | --- | --- | --- |
-| **流式回答** | 按事件序号合并正文，断线后重新订阅原任务。 | [SSE 处理](../../../frontend/src/lib/workspaceStream.ts) |
-| **会话控制** | 区分断线、暂停和继续，恢复时保留已有回答。 | [页面状态](../../../frontend/src/App.tsx) |
-| **交易交互** | 在抽屉中确认交易，保留原对话。 | [购物抽屉](../../../frontend/src/ShopDrawer.tsx) |
-
-[查看验收记录](../../architecture/chat-streaming-20260915/ACCEPTANCE.md)　流式输出、暂停续写与断线重连
-
-![导购对话中的正文流式输出](../../assets/demo/chat-streaming-20260916.png)
+| **商城入口** | 连接导购、历史会话与结算操作。 | [Shop.tsx](../../../frontend/src/Shop.tsx) |
+| **流式交互** | 订阅本轮事件，断线后查询原任务状态。 | [导购页面](../../../frontend/src/SearchAgentV2.tsx) · [事件流](../../../frontend/src/lib/searchAgentStream.ts) |
+| **执行轨迹** | 展示本轮实际步骤、模型输入输出、工具结果与耗时。 | [AgentInspector.tsx](../../../frontend/src/AgentInspector.tsx) |
+| **交易交互** | 从商品卡片选择商品，进入确认流程。 | [商品卡片](../../../frontend/src/ShopProductCard.tsx) · [交易边界测试](../../../frontend/tests/guide-transaction-boundary.spec.ts) |
 
 <details>
 <summary>生成到一半断网，如何接上原来的回答？</summary>
 
-```mermaid
-flowchart LR
-    A[发送问题] --> B[订阅本轮 SSE]
-    B --> C[按序号合并正文]
-    C --> D[渲染消息和商品]
-    B -->|断线| E[重新订阅原 run]
-    E --> F[恢复已有正文前缀]
-    F --> C
-```
+页面先查询当前会话的任务快照。若任务已完成，直接展示结果。若同一任务仍在运行，页面按原任务编号重新订阅。切换会话后，旧订阅不能覆盖新页面。
 
-- **断线重连**沿用原任务标识，恢复已收到的正文，按序号去重，避免重新发送购物请求。
-- **主动暂停后继续**沿用已核验的证据和正文前缀，发起只读续写。已经提交的交易不会因暂停而撤销。
-
-[对应测试](../../../frontend/src/lib/workspaceStream.test.ts) · [前端使用说明](../../../frontend/README.md)
+[断线恢复测试](../../../frontend/tests/guide-stream-recovery.spec.ts) · [事件流单测](../../../frontend/src/lib/searchAgentStream.test.ts)
 
 </details>
 
-[本地演示指南](../../../README.md#小规模兼容-demo-启动) · [完整架构](../../diagrams/current-architecture/README.md)
+<details>
+<summary>历史版本 · 聊天工作区</summary>
+
+[流式处理](../../../frontend/src/lib/workspaceStream.ts) · [页面状态](../../../frontend/src/App.tsx) · [购物抽屉](../../../frontend/src/ShopDrawer.tsx) · [测试](../../../frontend/src/lib/workspaceStream.test.ts) · [旧版说明](../../../frontend/README.md)
+
+[历史验收](../../architecture/chat-streaming-20260915/ACCEPTANCE.md) · [历史截图](../../assets/demo/chat-streaming-20260916.png)
+
+</details>
+
+[导购 V2 接入与复验](../../GUIDE_AGENT.md) · [历史演示](../../../README.md#小规模兼容-demo-启动) · [历史架构图](../../diagrams/current-architecture/README.md)

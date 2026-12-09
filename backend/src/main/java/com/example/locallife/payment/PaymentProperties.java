@@ -8,9 +8,14 @@ import java.time.Duration;
 public record PaymentProperties(
         String callbackSecret,
         Duration callbackTolerance,
-        boolean simulatorEnabled
+        boolean simulatorEnabled,
+        String channelUrl,
+        String channelToken
 ) {
     public PaymentProperties {
         callbackTolerance = callbackTolerance == null ? Duration.ofMinutes(5) : callbackTolerance;
+        if (channelUrl != null && !channelUrl.isBlank() && (channelToken == null || channelToken.isBlank()))
+            throw new IllegalArgumentException("An independent payment channel requires a credential");
     }
+    boolean externalChannel() { return channelUrl != null && !channelUrl.isBlank(); }
 }

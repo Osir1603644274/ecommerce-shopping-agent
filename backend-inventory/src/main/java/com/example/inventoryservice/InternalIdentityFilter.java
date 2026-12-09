@@ -12,6 +12,7 @@ import org.springframework.web.filter.OncePerRequestFilter;
 @Component
 public class InternalIdentityFilter extends OncePerRequestFilter {
     private final String readToken,writeToken;
+    @Value("${seata.enabled:false}") private boolean xaEnabled;
     public InternalIdentityFilter(@Value("${inventory.read-token}") String readToken,
                                   @Value("${inventory.write-token}") String writeToken) {
         if(readToken.length()<32 || writeToken.length()<32 || readToken.equals(writeToken))
@@ -33,6 +34,27 @@ public class InternalIdentityFilter extends OncePerRequestFilter {
             response.getWriter().write("{\"error\":\"inventory_service_identity_required\"}");return;
         }
         if(request.getContentLengthLong()>65536){response.setStatus(413);return;}
-        chain.doFilter(request,response);
+        String xid=request.getHeader("X-Ordinary-Order-Xid");
+        if(path.equals("/internal/inventory/xa-reservations")){
+            if(!xaEnabled || !"POST".equals(request.getMethod()) || !matches(supplied,writeToken)
+                    || xid==null || !xid.matches("[A-Za-z0-9_.\\-\\[\\]:]+:[0-9]+:[0-9]+")){
+                response.setStatus(409);response.getWriter().write("ordinary_xa_identity_and_context_required");return;
+            }
+            if(org.apache.seata.core.context.RootContext.getXID()!=null){
+                org.apache.seata.core.context.RootContext.unbind();
+                org.apache.seata.core.context.RootContext.unbindBranchType();
+                throw new IllegalStateException("inventory_thread_xid_not_clean");
+            }
+            org.apache.seata.core.context.RootContext.bind(xid);
+            org.apache.seata.core.context.RootContext.bindBranchType(org.apache.seata.core.model.BranchType.XA);
+            try{chain.doFilter(request,response);}
+            finally{
+                org.apache.seata.core.context.RootContext.unbind();
+                org.apache.seata.core.context.RootContext.unbindBranchType();
+            }
+        }else{
+            if(xid!=null){response.setStatus(400);return;}
+            chain.doFilter(request,response);
+        }
     }
 }

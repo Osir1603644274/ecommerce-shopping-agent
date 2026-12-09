@@ -9,7 +9,7 @@ import org.springframework.stereotype.Component;
 @Component
 @ConditionalOnExpression(
         "${local-life.messaging.enabled:true}"
-                + " and '${local-life.messaging.transport:kafka}' == 'kafka'"
+                + " and '${local-life.messaging.transport:rocketmq}' == 'kafka'"
 )
 class KafkaDomainEventConsumer {
     private final ObjectMapper objectMapper;

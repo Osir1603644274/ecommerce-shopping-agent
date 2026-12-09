@@ -85,6 +85,17 @@ public class InventoryService {
         return requireStock(itemType, itemId);
     }
 
+    public record ReserveItem(String itemType,Long itemId,int quantity) { }
+    /** One remote XA branch per order; do not prepare one branch per cart line. */
+    @Transactional
+    public void reserveAll(String orderId,java.util.List<ReserveItem> items,LocalDateTime expiresAt){
+        if(remote!=null){
+            remote.reserveAll(orderId,items.stream().map(i->new com.example.locallife.inventory.remote.StockCommand.Item(i.itemType(),i.itemId(),i.quantity())).toList(),expiresAt);
+            return;
+        }
+        for(var item:items)reserve(orderId,item.itemType(),item.itemId(),item.quantity(),expiresAt);
+    }
+
     /** Only invoke under the order lock after proving that dispatch has never started. */
     @Transactional
     public void restoreUnshippedQuantity(String orderId, String itemType, Long itemId, int quantity) {

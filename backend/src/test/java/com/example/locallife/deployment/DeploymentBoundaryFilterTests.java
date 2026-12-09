@@ -80,4 +80,19 @@ class DeploymentBoundaryFilterTests {
                 new ObjectMapper().findAndRegisterModules()
         );
     }
+
+    @Test
+    void browserAndCommandRoutesBelongOnlyToTrade() throws Exception {
+        for(String path : new String[]{"/api/browser/login", "/api/transaction-commands/preview", "/internal/browser-session/resolve"}) {
+            var trade = new MockFilterChain();
+            filter("trade", true).doFilter(new MockHttpServletRequest("POST",path), new MockHttpServletResponse(),trade);
+            assertThat(trade.getRequest()).as(path).isNotNull();
+            var catalog = new MockHttpServletResponse();
+            filter("catalog",true).doFilter(new MockHttpServletRequest("POST",path),catalog,new MockFilterChain());
+            assertThat(catalog.getStatus()).as(path).isEqualTo(404);
+        }
+        var denied=new MockHttpServletResponse();
+        filter("trade",true).doFilter(new MockHttpServletRequest("POST","/internal/browser-session/other"),denied,new MockFilterChain());
+        assertThat(denied.getStatus()).isEqualTo(403);
+    }
 }

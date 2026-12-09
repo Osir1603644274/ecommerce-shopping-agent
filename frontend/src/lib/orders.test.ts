@@ -17,6 +17,11 @@ describe('order contract and display', () => {
     expect(parsed.items).toHaveLength(2)
     expect(parsed).not.toHaveProperty('extra')
   })
+  it('preserves Java order line IDs that exceed JavaScript safe integers', () => {
+    const id = '9223372036854775807'
+    const order = demoOrders[0]
+    expect(parseOrder({ ...order, items: [{ ...order.items[0], id }] }).items[0].id).toBe(id)
+  })
   it('rejects wrong owner/item shape, unsafe money and unknown status', () => {
     expect(() => parseOrder({ ...demoOrders[0], status: 'DELIVERED' })).toThrow()
     expect(() => parseOrder({ ...demoOrders[0], payableMinor: 12.5 })).toThrow()

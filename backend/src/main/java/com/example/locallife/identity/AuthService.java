@@ -1,6 +1,7 @@
 package com.example.locallife.identity;
 
 import org.springframework.dao.DuplicateKeyException;
+import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
 import org.springframework.http.HttpStatus;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.security.oauth2.jwt.JwtException;
@@ -12,7 +13,8 @@ import java.util.Locale;
 import java.util.UUID;
 
 @Service
-class AuthService {
+@ConditionalOnProperty(name="local-life.identity.mode", havingValue="local", matchIfMissing=true)
+class AuthService implements SessionCredentials {
 
     private static final String DEFAULT_ROLE = "USER";
 
@@ -34,7 +36,7 @@ class AuthService {
     }
 
     @Transactional
-    AuthTokensResponse register(RegisterRequest request) {
+    public AuthTokensResponse register(RegisterRequest request) {
         String username = normalizeUsername(request.username());
         UserAccount account = new UserAccount(
                 UUID.randomUUID().toString(),
@@ -53,7 +55,7 @@ class AuthService {
         return issue(account, List.of(DEFAULT_ROLE), null, "REGISTERED");
     }
 
-    AuthTokensResponse login(LoginRequest request) {
+    public AuthTokensResponse login(LoginRequest request) {
         String username = normalizeUsername(request.username());
         UserAccount account = accounts.findByUsername(username)
                 .filter(UserAccount::enabled)
@@ -64,7 +66,7 @@ class AuthService {
         return issue(account, accounts.findRoles(account.id()), null, "LOGIN");
     }
 
-    AuthTokensResponse refresh(RefreshRequest request) {
+    public AuthTokensResponse refresh(RefreshRequest request) {
         JwtService.RefreshClaims claims = decodeRefresh(request.refreshToken());
         String tokenHash = jwtService.hash(request.refreshToken());
         if (!refreshTokens.consume(claims.jti(), claims.familyId(), tokenHash)) {
@@ -84,7 +86,7 @@ class AuthService {
         );
     }
 
-    void logout(RefreshRequest request) {
+    public void logout(RefreshRequest request) {
         JwtService.RefreshClaims claims = decodeRefresh(request.refreshToken());
         refreshTokens.revokeFamily(claims.familyId());
         accounts.audit(claims.familyId(), claims.userId(), "LOGOUT", claims.jti());

@@ -50,7 +50,7 @@ class ElasticsearchGatewayTests {
                 .contains("gaming laptop")
                 .contains("\"analyzer\":\"standard\"")
                 .contains("*laptop*")
-                .doesNotContain("snapshotPriceMinor")
+                .doesNotContain("priceMinor")
                 .doesNotContain("priceStatus")
                 .doesNotContain("acme");
     }

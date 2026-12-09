@@ -129,6 +129,13 @@ public class FlashSaleRedisGateway {
         return Boolean.TRUE.equals(redisTemplate.hasKey(readyKey(campaignId)));
     }
 
+    boolean quotaMatches(Long campaignId, int expected) {
+        return isReady(campaignId) && Integer.toString(expected).equals(
+                redisTemplate.opsForValue().get(stockKey(campaignId)));
+    }
+
+    public void invalidate(Long campaignId) { redisTemplate.delete(readyKey(campaignId)); }
+
     public void compensate(Long campaignId, String userId, String orderId) {
         redisTemplate.execute(
                 COMPENSATE_SCRIPT,

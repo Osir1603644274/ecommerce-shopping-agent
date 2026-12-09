@@ -95,11 +95,11 @@ async def execute_plan(plan, *, order, retrieval, java, run_id, tool_receipts, q
             product = await read(f"/api/products/{item['itemId']}")
             if str(product.get('id')) != str(item['itemId']): raise ValueError('product identity mismatch')
             if plan.product_topic == 'catalog_price':
-                if product.get('priceStatus') == 'verified' and type(product.get('snapshotPriceMinor')) is int:
-                    result['answer'] = '当前目录已验证的快照价格为 ' + minor_money(product['snapshotPriceMinor'], product.get('currency')) + '；这不是原订单实付或退款金额。'
+                if type(product.get('priceMinor')) is int and product['priceMinor'] > 0:
+                    result['answer'] = '当前商品的本地演示售价为 ' + minor_money(product['priceMinor'], product.get('currency')) + '；这不是原订单实付或退款金额。'
                 else:
                     result['answer'] = '当前目录没有可确认的价格，不能据此计算退款金额。请以原订单实付和售后预览为准。'
-                fact('catalog_price', {key: product.get(key) for key in ('id', 'snapshotPriceMinor', 'currency', 'priceStatus', 'entityVersion')})
+                fact('catalog_price', {key: product.get(key) for key in ('id', 'priceMinor', 'currency', 'entityVersion')})
             else:
                 found = retrieve_product(question, product, expected_item_id=item['itemId'])
                 result['citations'] = found['citations']

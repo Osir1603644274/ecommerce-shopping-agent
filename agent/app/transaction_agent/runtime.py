@@ -213,7 +213,8 @@ async def dispatch_confirmed_handoff(action: TransactionAction, confirmation_id:
 
 
 async def dispatch_confirmation_status(action: TransactionAction, confirmation_id: str) -> ToolTrace:
-    return await _dispatch("transaction_status", lambda: confirmation_status_tool(action, confirmation_id))
+    return await _dispatch("transaction_status", lambda: confirmation_status_tool(action, confirmation_id),
+                           require_transaction_enabled=False)
 
 
 async def dispatch_payment_preview(order_id: str) -> ToolTrace:

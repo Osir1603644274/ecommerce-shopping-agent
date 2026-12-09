@@ -13,6 +13,7 @@ import java.util.List;
 
 @Mapper
 interface FlashSaleMapper {
+    String ORDER_COLUMNS = "id, campaign_id, user_id, status, amount_minor, stream_message_id, created_at, updated_at";
     String CAMPAIGN_COLUMNS = """
             id, item_type, item_id, title, sale_price_minor, total_stock,
             available_stock, starts_at, ends_at, status, version, created_at, updated_at
@@ -37,6 +38,10 @@ interface FlashSaleMapper {
     @Select("SELECT " + CAMPAIGN_COLUMNS + " FROM flash_sale_campaign WHERE id = #{id} FOR UPDATE")
     FlashSaleCampaign lockCampaign(@Param("id") Long id);
 
+    @Select(value = "SELECT " + CAMPAIGN_COLUMNS + " FROM flash_sale_campaign WHERE id = #{id} FOR SHARE", databaseId = "MySQL")
+    @Select("SELECT " + CAMPAIGN_COLUMNS + " FROM flash_sale_campaign WHERE id = #{id} FOR UPDATE")
+    FlashSaleCampaign lockForAdmission(@Param("id") Long id);
+
     @Select("SELECT " + CAMPAIGN_COLUMNS
             + " FROM flash_sale_campaign ORDER BY starts_at DESC")
     List<FlashSaleCampaign> findCampaigns();
@@ -60,15 +65,22 @@ interface FlashSaleMapper {
     int decrementDatabaseStock(@Param("id") Long id);
 
     @Select("""
-            SELECT id, campaign_id, user_id, status, amount_minor,
-                   stream_message_id, created_at, updated_at
+            SELECT """ + " " + ORDER_COLUMNS + """
+            
             FROM flash_sale_order WHERE id = #{id}
             """)
     FlashSaleOrder findOrder(@Param("id") String id);
 
     @Select("""
-            SELECT id, campaign_id, user_id, status, amount_minor,
-                   stream_message_id, created_at, updated_at
+            SELECT """ + " " + ORDER_COLUMNS + """
+            
+            FROM flash_sale_order WHERE id = #{id} FOR UPDATE
+            """)
+    FlashSaleOrder lockOrder(@Param("id") String id);
+
+    @Select("""
+            SELECT """ + " " + ORDER_COLUMNS + """
+            
             FROM flash_sale_order
             WHERE campaign_id = #{campaignId} AND user_id = #{userId}
             """)
@@ -78,8 +90,8 @@ interface FlashSaleMapper {
     );
 
     @Select("""
-            SELECT id, campaign_id, user_id, status, amount_minor,
-                   stream_message_id, created_at, updated_at
+            SELECT """ + " " + ORDER_COLUMNS + """
+            
             FROM flash_sale_order
             WHERE user_id = #{userId}
             ORDER BY created_at DESC
@@ -93,18 +105,18 @@ interface FlashSaleMapper {
 
     @Select("""
             SELECT user_id FROM flash_sale_order WHERE campaign_id = #{campaignId}
-            UNION SELECT user_id FROM flash_sale_request WHERE campaign_id = #{campaignId} AND status='PENDING'
+            UNION SELECT user_id FROM flash_sale_request WHERE campaign_id = #{campaignId} AND status IN ('PENDING','COMPENSATING')
             """)
     List<String> findReservedBuyerIds(@Param("campaignId") Long campaignId);
 
     @Select("""
-            SELECT COUNT(*) FROM flash_sale_request r WHERE campaign_id=#{campaignId} AND status='PENDING'
+            SELECT COUNT(*) FROM flash_sale_request r WHERE campaign_id=#{campaignId} AND status IN ('PENDING','COMPENSATING')
             AND NOT EXISTS (SELECT 1 FROM flash_sale_order o WHERE o.campaign_id=r.campaign_id AND o.user_id=r.user_id)
             """)
     int pendingReservations(@Param("campaignId") Long campaignId);
 
     @Select("""
-            SELECT id,user_id FROM flash_sale_request r WHERE campaign_id=#{campaignId} AND status='PENDING'
+            SELECT id,user_id FROM flash_sale_request r WHERE campaign_id=#{campaignId} AND status IN ('PENDING','COMPENSATING')
             AND NOT EXISTS (SELECT 1 FROM flash_sale_order o WHERE o.campaign_id=r.campaign_id AND o.user_id=r.user_id)
             """)
     List<Reservation> reservations(@Param("campaignId") Long campaignId);

@@ -28,8 +28,27 @@ class FlashSalePersistenceIntegrationTests {
     @Autowired
     private FlashSaleRequestStore requests;
 
+    @Autowired
+    private FlashSaleMapper mapper;
+
+    @Autowired
+    private org.springframework.transaction.PlatformTransactionManager transactions;
+
+    @Test
+    void repairsReadyRedisQuotaWithoutReleasingADurablePendingBuyer() {
+        String pending = UUID.randomUUID().toString();
+        requests.accept(pending, campaignId, userId, 199900L);
+        when(redisGateway.isReady(campaignId)).thenReturn(true);
+        new FlashSaleCampaignReconciler(mapper, redisGateway, transactions).reconcile();
+        verify(redisGateway).quotaMatches(campaignId, 1);
+        verify(redisGateway).rebuild(argThat(c -> c.id().equals(campaignId) && c.availableStock() == 1),
+                eq(java.util.List.of(userId)), eq(java.util.Map.of(userId, pending)));
+    }
+
     @MockitoBean
     private ReviewVectorSyncClient reviewVectorSyncClient;
+    @MockitoBean
+    private FlashSaleRedisGateway redisGateway;
 
     private String userId;
     private Long campaignId;
@@ -166,7 +185,7 @@ class FlashSalePersistenceIntegrationTests {
         new FlashSaleRequestRecovery(requests,persistenceService,redis,
                 new FlashSaleProperties(true,"stream.test","group",java.time.Duration.ofSeconds(1),8),
                 new com.fasterxml.jackson.databind.ObjectMapper()).recover();
-        verify(redis).compensate(campaignId,userId,id);
+        verify(redisGateway).compensate(campaignId,userId,id);
         assertThat(jdbcTemplate.queryForObject("SELECT status FROM flash_sale_request WHERE id=?",String.class,id)).isEqualTo("DEAD");
         assertThatThrownBy(()->persistenceService.persist(id,campaignId,userId,199900L,"later"))
                 .isInstanceOf(RuntimeException.class);

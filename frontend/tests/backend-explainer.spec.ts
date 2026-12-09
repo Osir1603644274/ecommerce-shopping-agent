@@ -9,21 +9,28 @@ for (const mobile of [false,true]) test(`clickable product explanation ${mobile?
     event('sql','controller','ProductMapper.findById [SELECT]','sql','16: @Select("SELECT * FROM product WHERE id = #{id}")\n17: Product findById(Long id);'),
     event('offer','controller','LocalOfferService.find','method','16: return jdbc.query("SELECT price_minor FROM product_local_offer WHERE product_id=?", mapper, id);'),
   ]
+  const product={id:1133890,title:'测试耳机',brand:'TEST',priceMinor:9900,currency:'CNY',available:3,purchasable:true}
+  const workspace={conversationId:'a'.repeat(32),messages:[],cards:[product],selection:{product,quantity:1},checkout:null}
   await page.route('**/api/**',async r=>{
     const path=new URL(r.request().url()).pathname
     let body:unknown={}; let headers={}
     if(path.endsWith('/me'))body={authenticated:true,username:'fixture',csrfToken:'test'}
-    else if(path.endsWith('/workspace'))body={messages:[],cards:[],selection:null,checkout:null,csrfToken:'test'}
-    else if(path.endsWith('/benefits')) {body={coupons:[],campaigns:[],purchases:[]};headers={'X-Backend-Trace-Ticket':'fixture'}}
+    else if(path.endsWith('/workspace'))body=workspace
+    else if(path.endsWith('/orders/preview')) {body={confirmationId:'cfm-web-explainer-fixture',expiresAt:'2099-01-01T00:00:00Z',preview:{itemId:product.id,title:product.title,quantity:1,unitPriceMinor:9900,payableMinor:9900,currency:'CNY'}};headers={'X-Backend-Trace-Ticket':'fixture'}}
+    else if(path.endsWith('/transactions/current'))body={checkout:null}
+    else if(path.endsWith('/capability'))body={enabled:true}
+    else if(path.endsWith('/conversations'))body={conversations:[]}
+    else if(path.endsWith('/replays'))body={cases:[]}
+    else if(path.endsWith('/state'))body={taskId:'test',status:'idle',events:[]}
     else if(path.endsWith('/backend-traces/fixture'))body={scope:'界面测试夹具，并非线上记录',calls:[{method:'GET',path:'/api/products/:id/offer',status:200,traceId:'fixture',detail:{events,droppedEvents:0}}]}
     else if(path.endsWith('/favorites'))body={products:[]}
     await r.fulfill({contentType:'application/json',headers,body:JSON.stringify(body)})
   })
   await page.goto('/')
-  await page.getByRole('checkbox',{name:'记录 Java 后端执行详情'}).check()
-  await page.getByRole('button',{name:'优惠与抢购',exact:true}).click()
-  await page.locator('.backend-request-list button').filter({hasText:'已收到回复'}).first().click()
-  await expect(page.getByRole('heading',{name:'核对商品价格与库存'})).toBeVisible()
+  await page.getByRole('button',{name:'打开商品与交易'}).click()
+  await page.getByRole('button',{name:'预览订单',exact:true}).click()
+  await page.locator('.transaction-java-details > summary').click()
+  await expect(page.getByRole('heading',{name:'刷新价格与库存展示'})).toBeVisible()
   const graph=page.locator('.learning-mermaid svg')
   await expect(graph.getByRole('button')).toHaveCount(3)
   await expect(graph.locator('path[marker-end]')).toHaveCount(2)
@@ -33,7 +40,7 @@ for (const mobile of [false,true]) test(`clickable product explanation ${mobile?
   await page.getByText('查看这一步的代码和参数',{exact:true}).click()
   await expect(page.getByRole('region',{name:'后台步骤说明'}).getByText(/@Select/)).toBeVisible()
   await expect(page.getByText('"id": "1133890"',{exact:false})).toBeVisible()
-  await graph.getByRole('button',{name:/查找商品报价/}).click()
+  await graph.getByRole('button').nth(2).click()
   await page.getByText('查看这一步的代码和参数',{exact:true}).click()
   await expect(page.getByRole('region',{name:'后台步骤说明'}).getByText(/product_local_offer/)).toBeVisible()
   expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1)).toBe(true)

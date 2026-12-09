@@ -1,7 +1,6 @@
 package com.example.locallife.search;
 
 import com.example.locallife.product.ProductRepository;
-import com.example.locallife.shop.ShopRepository;
 import io.micrometer.core.instrument.MeterRegistry;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -18,7 +17,6 @@ class SearchIndexReconciler {
     private static final Logger log = LoggerFactory.getLogger(SearchIndexReconciler.class);
     private final ElasticsearchGateway gateway;
     private final ProductRepository productRepository;
-    private final ShopRepository shopRepository;
     private final SearchProperties properties;
     private final MeterRegistry meters;
     private String reconcileCatalogVersion="";
@@ -29,13 +27,11 @@ class SearchIndexReconciler {
     SearchIndexReconciler(
             ElasticsearchGateway gateway,
             ProductRepository productRepository,
-            ShopRepository shopRepository,
             SearchProperties properties,
             MeterRegistry meters
     ) {
         this.gateway = gateway;
         this.productRepository = productRepository;
-        this.shopRepository = shopRepository;
         this.properties = properties;
         this.meters = meters;
     }
@@ -46,13 +42,13 @@ class SearchIndexReconciler {
     )
     void reconcile() {
         try {
-            gateway.ensureIndices();
+            gateway.ensureProductIndex();
         } catch (RuntimeException exception) {
             recordFailure("indices", exception);
             return;
         }
         reconcileProducts();
-        reconcileShops();
+
     }
 
     private void reconcileProducts() {
@@ -79,15 +75,6 @@ class SearchIndexReconciler {
             recordSuccess("product");
         } catch (RuntimeException exception) {
             recordFailure("product", exception);
-        }
-    }
-
-    private void reconcileShops() {
-        try {
-            gateway.indexShops(shopRepository.findAll());
-            recordSuccess("shop");
-        } catch (RuntimeException exception) {
-            recordFailure("shop", exception);
         }
     }
 

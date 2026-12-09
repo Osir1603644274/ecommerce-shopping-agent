@@ -1,8 +1,37 @@
-import {afterEach,describe,expect,it,vi} from 'vitest'
+import axios from 'axios'
+import {afterEach,beforeEach,describe,expect,it,vi} from 'vitest'
 import {readWorkspaceEvents,watchWorkspace} from './workspaceStream'
+import {streamChat} from './workspace'
 const snapshot=(status='running',revision=1)=>({messages:[],cards:[],selection:null,checkout:null,run:{id:'owned',requestId:'r',mode:'continuous',status,revision,nodes:[]}})
 const sse=(workspace:unknown)=>`event: snapshot\r\ndata: ${JSON.stringify({type:'snapshot',workspace})}\r\n\r\n`
-afterEach(()=>{vi.unstubAllGlobals();vi.useRealTimers()})
+const baseURL = axios.defaults.baseURL
+beforeEach(()=>{axios.defaults.baseURL='http://localhost'})
+afterEach(()=>{axios.defaults.baseURL=baseURL;vi.unstubAllGlobals();vi.useRealTimers()})
+it('posts the chat JSON and renders the reply before the final workspace arrives',async()=>{
+  let pipe!: ReadableStreamDefaultController<Uint8Array>
+  let sent: unknown
+  const fetcher = vi.fn(async (request: Request) => {
+    sent = await request.json()
+    return new Response(new ReadableStream({ start(c) { pipe = c } }),
+      { headers: { 'content-type': 'text/event-stream' } })
+  })
+  vi.stubGlobal('fetch', fetcher)
+  const onText = vi.fn()
+  const chat = streamChat('你好', 'r', 'csrf', new AbortController().signal, onText)
+  await vi.waitFor(() => expect(pipe).toBeDefined())
+  const request = fetcher.mock.calls[0][0]
+  expect(request.method).toBe('POST')
+  expect(request.headers.get('content-type')).toContain('application/json')
+  expect(request.headers.get('x-csrf-token')).toBe('csrf')
+  expect(sent).toEqual({ message: '你好', requestId: 'r' })
+  const encode = (event: object) => new TextEncoder().encode(`data: ${JSON.stringify(event)}\n\n`)
+  pipe.enqueue(encode({ type: 'delta', text: '你好！' }))
+  await vi.waitFor(() => expect(onText).toHaveBeenCalledWith('你好！'))
+  pipe.enqueue(encode({ type: 'complete', workspace: snapshot('completed') }))
+  pipe.close()
+  expect(await chat).toEqual(snapshot('completed'))
+})
+
 describe('SSE is a subscription, never a second execution',()=>{
   it('renders real content deltas before EOF and deduplicates replayed sequences',async()=>{
     let pipe!:ReadableStreamDefaultController<Uint8Array>
@@ -28,9 +57,11 @@ describe('SSE is a subscription, never a second execution',()=>{
     await readWorkspaceEvents('owned','csrf',new AbortController().signal,w=>seen.push(w))
     expect(seen).toEqual([snapshot(),value])
     expect(fetcher.mock.calls).toHaveLength(1)
-    const options=(fetcher.mock.calls as unknown[][])[0][1] as RequestInit
-    expect(options.headers).toMatchObject({'X-CSRF-Token':'csrf'})
-    expect(options.method).toBeUndefined()
+    const request=(fetcher.mock.calls as unknown[][])[0][0] as Request
+    expect(request.headers.get('X-CSRF-Token')).toBe('csrf')
+    expect(request.method).toBe('GET')
+    expect(request.credentials).toBe('same-origin')
+    expect(request.cache).toBe('no-store')
   })
   it('publishes progress before the answer exists, not after buffering EOF',async()=>{
     let pipe!:ReadableStreamDefaultController<Uint8Array>
@@ -59,15 +90,15 @@ describe('SSE is a subscription, never a second execution',()=>{
     const pending=watchWorkspace('owned','csrf',new AbortController().signal,()=>{},()=>{})
     await vi.advanceTimersByTimeAsync(1100);await pending
     expect(fetcher).toHaveBeenCalledTimes(2)
-    expect(fetcher.mock.calls.every(args=>String((args as unknown[])[0]).includes('/control/events?runId=owned'))).toBe(true)
+    expect(fetcher.mock.calls.every(args=>((args as unknown[])[0] as Request).url.endsWith('/control/events?runId=owned'))).toBe(true)
   })
   it('falls back to read-only control when old backend has no SSE',async()=>{
     vi.useFakeTimers()
-    const fetcher=vi.fn(async(url: string)=>url.includes('/events?')?new Response('{}',{status:404}):Response.json(snapshot('completed',2)))
+    const fetcher=vi.fn(async(request: Request)=>request.url.includes('/events?')?new Response('{}',{status:404}):Response.json(snapshot('completed',2)))
     vi.stubGlobal('fetch',fetcher)
     const pending=watchWorkspace('owned','csrf',new AbortController().signal,()=>{},()=>{})
     await vi.advanceTimersByTimeAsync(1100);await pending
-    expect(fetcher.mock.calls.map(args=>args[0])).toEqual(['/api/commerce-demo/workspace/control/events?runId=owned','/api/commerce-demo/workspace/control'])
+    expect(fetcher.mock.calls.map(([request])=>request.url)).toEqual(['http://localhost/api/commerce-demo/workspace/control/events?runId=owned','http://localhost/api/commerce-demo/workspace/control'])
   })
   it('authentication failure closes instead of silently retrying',async()=>{
     const fetcher=vi.fn(async()=>new Response('{}',{status:403}));vi.stubGlobal('fetch',fetcher)

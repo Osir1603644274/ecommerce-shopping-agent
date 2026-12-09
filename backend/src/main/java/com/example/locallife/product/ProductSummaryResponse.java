@@ -12,9 +12,9 @@ public record ProductSummaryResponse(
         String categoryL1,
         String categoryL2,
         String categoryL3,
-        Long snapshotPriceMinor,
+        Long priceMinor,
         String currency,
-        String priceStatus,
+
         String lifecycleStatus,
         Long entityVersion,
         String attributeText,

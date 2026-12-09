@@ -8,7 +8,7 @@ import org.springframework.kafka.support.Acknowledgment;
 import org.springframework.stereotype.Component;
 
 @Component
-@ConditionalOnProperty(prefix = "local-life.fulfillment", name = "kafka-enabled", havingValue = "true")
+@org.springframework.boot.autoconfigure.condition.ConditionalOnExpression("${local-life.fulfillment.kafka-enabled:false} and '${local-life.messaging.transport:rocketmq}' == 'kafka'")
 class FulfillmentKafkaConsumer {
     private final FulfillmentEvents events;
     private final ObjectMapper json;

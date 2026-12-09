@@ -2,7 +2,6 @@ package com.example.locallife.search;
 
 import com.example.locallife.product.ProductCache;
 import com.example.locallife.shop.ShopCache;
-import org.springframework.amqp.rabbit.core.RabbitTemplate;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnExpression;
 import org.springframework.data.redis.core.StringRedisTemplate;
 import org.springframework.jdbc.core.JdbcTemplate;
@@ -16,9 +15,9 @@ import org.slf4j.LoggerFactory;
 class CacheInvalidationRelay {
     private final JdbcTemplate jdbc;
     private final StringRedisTemplate redis;
-    private final RabbitTemplate rabbit;
-    CacheInvalidationRelay(JdbcTemplate jdbc,StringRedisTemplate redis,RabbitTemplate rabbit) {
-        this.jdbc=jdbc; this.redis=redis; this.rabbit=rabbit;
+    private final CacheInvalidationTransport transport;
+    CacheInvalidationRelay(JdbcTemplate jdbc,StringRedisTemplate redis,CacheInvalidationTransport transport) {
+        this.jdbc=jdbc; this.redis=redis; this.transport=transport;
     }
     @Scheduled(fixedDelayString="${local-life.cache.invalidation-relay-delay:PT1S}")
     void relay() {
@@ -27,12 +26,10 @@ class CacheInvalidationRelay {
             String id=row.get("id").toString(), entity=row.get("entity_type").toString();
             long entityId=((Number)row.get("entity_id")).longValue();
             try {
-                redis.delete("product".equals(entity)?ProductCache.key(entityId):ShopCache.detailKey(entityId));
-                rabbit.invoke(operations->{
-                    operations.convertAndSend(CacheInvalidationPublisher.CHANNEL,"",entity+":"+entityId);
-                    operations.waitForConfirmsOrDie(5000);
-                    return true;
-                });
+                if ("product".equals(entity))
+                    redis.delete(ProductCache.invalidationKeys(entityId));
+                else redis.delete(ShopCache.detailKey(entityId));
+                transport.publish(id,entity+":"+entityId);
                 jdbc.update("UPDATE cache_invalidation_outbox SET published_at=CURRENT_TIMESTAMP,attempts=attempts+1,last_error=NULL WHERE id=?",id);
             } catch (RuntimeException e) {
                 jdbc.update("UPDATE cache_invalidation_outbox SET attempts=attempts+1,next_attempt_at=?,last_error=? WHERE id=?",

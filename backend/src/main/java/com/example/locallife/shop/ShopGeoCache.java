@@ -16,6 +16,7 @@ import org.springframework.stereotype.Component;
 import java.util.List;
 import java.util.Objects;
 
+@org.springframework.context.annotation.Profile("legacy-local-life")
 @Component
 @ConditionalOnProperty(prefix = "local-life.cache.shop", name = "enabled", havingValue = "true", matchIfMissing = true)
 public class ShopGeoCache {

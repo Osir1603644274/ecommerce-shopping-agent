@@ -36,14 +36,12 @@ public record ProductUpdateRequest(
         @Pattern(regexp = ".*\\S.*", message = "三级类目不能为空")
         String categoryL3,
 
-        @PositiveOrZero(message = "价格不能小于 0")
-        Long snapshotPriceMinor,
+        @jakarta.validation.constraints.Positive(message = "价格必须大于 0")
+        Long priceMinor,
 
         @Pattern(regexp = "[A-Z]{3}", message = "币种必须为 3 位大写代码")
         String currency,
 
-        @Pattern(regexp = "verified|unverified|missing", message = "价格状态不合法")
-        String priceStatus,
 
         @Size(max = 8000, message = "商品属性文本不能超过 8000 个字符")
         @Pattern(regexp = ".*\\S.*", message = "商品属性文本不能为空")
@@ -57,7 +55,6 @@ public record ProductUpdateRequest(
         categoryL2 = strip(categoryL2);
         categoryL3 = strip(categoryL3);
         currency = strip(currency);
-        priceStatus = strip(priceStatus);
         attributeText = strip(attributeText);
     }
 
@@ -65,8 +62,8 @@ public record ProductUpdateRequest(
     public boolean isChanged() {
         return title != null || brand != null || seller != null
                 || categoryL1 != null || categoryL2 != null || categoryL3 != null
-                || snapshotPriceMinor != null || currency != null
-                || priceStatus != null || attributeText != null;
+                || priceMinor != null || currency != null
+                || attributeText != null;
     }
 
     private static String strip(String value) {

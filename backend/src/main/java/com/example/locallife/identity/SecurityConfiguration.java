@@ -49,13 +49,15 @@ class SecurityConfiguration {
                 .authorizeHttpRequests(authorize -> authorize
                         .requestMatchers(
                                 "/api/auth/**",
+                                "/api/browser/**",
+                                "/internal/browser-session/resolve",
                                 "/api/health",
                                 "/actuator/health",
                                 "/actuator/health/**",
                                 "/actuator/prometheus"
                         ).permitAll()
                         .requestMatchers(HttpMethod.POST, "/api/payments/callbacks/**").permitAll()
-                        .requestMatchers(HttpMethod.GET, "/api/orders/**", "/api/coupons/mine")
+                        .requestMatchers(HttpMethod.GET, "/api/orders/**", "/api/coupons/mine", "/api/payments/**")
                         .authenticated()
                         .requestMatchers("/api/memory/**", "/api/product-favorites/**").authenticated()
                         .requestMatchers("/api/after-sales/**", "/api/support/**").authenticated()

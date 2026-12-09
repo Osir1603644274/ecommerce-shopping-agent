@@ -32,6 +32,7 @@ public class OrderService {
     private final CouponService couponService;
     private final OutboxService outboxService;
     private final Clock clock;
+    private final OrderExpirySchedule expirySchedule;
     private final com.example.locallife.fulfillment.FulfillmentLifecycle fulfillment;
 
     @Autowired
@@ -41,10 +42,11 @@ public class OrderService {
             InventoryService inventoryService,
             CouponService couponService,
             OutboxService outboxService,
-            com.example.locallife.fulfillment.FulfillmentLifecycle fulfillment
+            com.example.locallife.fulfillment.FulfillmentLifecycle fulfillment,
+            OrderExpirySchedule expirySchedule
     ) {
         this(mapper, catalog, inventoryService, couponService,
-                outboxService, fulfillment, Clock.systemUTC());
+                outboxService, fulfillment, expirySchedule, Clock.systemUTC());
     }
 
     OrderService(
@@ -54,6 +56,7 @@ public class OrderService {
             CouponService couponService,
             OutboxService outboxService,
             com.example.locallife.fulfillment.FulfillmentLifecycle fulfillment,
+            OrderExpirySchedule expirySchedule,
             Clock clock
     ) {
         this.mapper = mapper;
@@ -63,6 +66,7 @@ public class OrderService {
         this.outboxService = outboxService;
         this.clock = clock;
         this.fulfillment = fulfillment;
+        this.expirySchedule = expirySchedule;
     }
 
     @Transactional
@@ -120,6 +124,10 @@ public class OrderService {
             mapper.insertOrder(order);
         } catch (DuplicateKeyException exception) {
             throw new BusinessConflictException("相同幂等键的订单正在创建，请重试查询");
+        } catch (org.springframework.dao.ConcurrencyFailureException exception) {
+            // Only this INSERT is safe to retry: remote inventory has not been
+            // called yet. Let the proxy roll this transaction back first.
+            throw new OrderCreateContentionException(exception);
         }
         mapper.insertItem(new OrderItem(
                 null,
@@ -132,11 +140,15 @@ public class OrderService {
                 total,
                 resolved.evidenceJson()
         ));
-        inventoryService.reserve(
+        var reservation = inventoryService.reserve(
                 orderId, request.itemType(), request.itemId(), request.quantity(), expiresAt);
+        mapper.insertSingleLineAllocation(orderId, request.itemType(), request.itemId(), reservation.stockId(),
+                request.quantity(), total, discount, order.payableMinor());
         fulfillment.enroll(orderId, request.itemType(), request.itemId(), request.quantity());
         appendOrderEvent(orderId, DomainEventTypes.ORDER_CREATED_V1);
-        return toResponse(requireOrder(orderId));
+        CustomerOrder persisted = requireOrder(orderId);
+        expirySchedule.schedule(orderId, persisted.expiresAt());
+        return toResponse(persisted);
     }
 
     @Transactional(readOnly = true)
@@ -251,15 +263,27 @@ public class OrderService {
         LocalDateTime now = LocalDateTime.now(clock);
         int expired = 0;
         for (String orderId : mapper.findExpiredIds(now, Math.max(1, Math.min(limit, 500)))) {
-            if (mapper.transition(orderId, OrderStatus.PENDING_PAYMENT.name(),
-                    OrderStatus.EXPIRED.name(), now) == 1) {
-                inventoryService.release(orderId, true);
-                couponService.releaseByOrder(orderId);
-                appendOrderEvent(orderId, DomainEventTypes.ORDER_EXPIRED_V1);
-                expired++;
-            }
+            if (expireDue(orderId, now, "FALLBACK_SCAN")) expired++;
         }
         return expired;
+    }
+
+    @Transactional
+    public void expireFromMessage(String orderId) {
+        LocalDateTime now=LocalDateTime.now(clock);
+        if(expireDue(orderId,now,"DELAY_MESSAGE")) return;
+        CustomerOrder order=mapper.findByReference(orderId);
+        // Early delivery/clock skew must be retried, never acknowledged as completed.
+        if(order!=null && OrderStatus.PENDING_PAYMENT.name().equals(order.status()) && order.expiresAt().isAfter(now))
+            throw new IllegalStateException("Order expiry check arrived before the database deadline");
+    }
+
+    private boolean expireDue(String orderId,LocalDateTime now,String trigger) {
+        if(mapper.expireIfDue(orderId,now)!=1) return false;
+        inventoryService.release(orderId,true);
+        couponService.releaseByOrder(orderId);
+        appendOrderEvent(orderId,DomainEventTypes.ORDER_EXPIRED_V1,trigger);
+        return true;
     }
 
     public CustomerOrder requireOwnedOrder(String orderId, String userId) {
@@ -337,19 +361,20 @@ public class OrderService {
     }
 
     private void appendOrderEvent(String orderId, String eventType) {
+        appendOrderEvent(orderId,eventType,null);
+    }
+
+    private void appendOrderEvent(String orderId, String eventType,String trigger) {
         CustomerOrder order = requireOrder(orderId);
+        var payload=new java.util.LinkedHashMap<String,Object>(java.util.Map.of(
+                "orderId",order.id(),"orderNo",order.orderNo(),"userId",order.userId(),
+                "status",order.status(),"payableMinor",order.payableMinor(),"currency",order.currency()));
+        if(trigger!=null) payload.put("trigger",trigger);
         outboxService.append(
                 "ORDER",
                 order.id(),
                 eventType,
-                java.util.Map.of(
-                        "orderId", order.id(),
-                        "orderNo", order.orderNo(),
-                        "userId", order.userId(),
-                        "status", order.status(),
-                        "payableMinor", order.payableMinor(),
-                        "currency", order.currency()
-                )
+                payload
         );
     }
 

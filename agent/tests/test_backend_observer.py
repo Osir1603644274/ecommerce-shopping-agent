@@ -13,10 +13,12 @@ def system(monkeypatch):
     monkeypatch.setattr(obs.settings, 'backend_observer_enabled', True)
     monkeypatch.setattr(obs.settings, 'backend_observer_key', 'private-test-key-not-for-browser-123456')
     obs._tickets.clear()
-    async def session(cookie):
+    async def session(cookie, csrf):
         if not cookie:
             raise HTTPException(401)
-        return {'csrfDigest': auth._digest('csrf')}
+        if csrf != 'csrf':
+            raise HTTPException(403)
+        return {'username': 'owner'}
     monkeypatch.setattr(auth, '_load_session', session)
     app = FastAPI()
     app.add_middleware(obs.BackendObserverMiddleware)
@@ -34,6 +36,20 @@ def system(monkeypatch):
 
 
 HEADERS = {'X-Backend-Observe': '1', 'Sec-Fetch-Site': 'same-origin', 'X-CSRF-Token': 'csrf'}
+
+
+def test_java_command_children_keep_timeout_and_known_instance_only(monkeypatch):
+    import base64
+    monkeypatch.setattr(obs.settings, 'backend_observer_instances', {'trade-a':'http://trusted'})
+    children=[{'method':'POST','path':'/api/orders','status':0,'traceId':None,'serviceInstance':'','durationMs':5000},
+              {'method':'POST','path':'/api/orders','status':201,'traceId':'12345678-1234-1234-1234-123456789abc','serviceInstance':'trade-a','durationMs':10},
+              {'method':'GET','path':'/api/orders','status':200,'traceId':None,'serviceInstance':'http://attacker'}]
+    header=base64.urlsafe_b64encode(json.dumps(children).encode()).decode().rstrip('=')
+    collection=obs.Collection();token=obs._current.set(collection)
+    try:obs.observe_response(httpx.Response(200,headers={'X-Java-Calls':header}),'POST','/api/transaction-commands/confirm')
+    finally:obs._current.reset(token)
+    assert [row['status'] for row in collection.calls]==[200,0,201]
+    assert collection.failed_calls==1
 
 
 def test_disabled_and_unrequested_are_inert(system, monkeypatch):
@@ -97,14 +113,16 @@ def test_collection_is_bounded_and_late_background_work_is_excluded():
 
 
 def test_read_fetches_only_server_recorded_trace(system, monkeypatch):
+    monkeypatch.setattr(obs.settings, 'backend_observer_instances', {'trade-a': 'http://trade-a:8080'})
     result = system.get('/api/commerce-demo/business', headers=HEADERS)
     ticket = result.headers['X-Backend-Trace-Ticket']
+    obs._tickets[ticket][2][0]['serviceInstance'] = 'trade-a'
     class FakeClient:
         def __init__(self, **kwargs): pass
         async def __aenter__(self): return self
         async def __aexit__(self, *args): pass
         async def get(self, path, headers):
-            assert path == '/api/diagnostics/backend-traces/12345678-1234-1234-1234-123456789abc'
+            assert path == 'http://trade-a:8080/api/diagnostics/backend-traces/12345678-1234-1234-1234-123456789abc'
             assert headers['X-Backend-Observer-Key'] == obs.settings.backend_observer_key
             return httpx.Response(200, json={'data': {'events': [], 'droppedEvents': 0}})
     monkeypatch.setattr(httpx, 'AsyncClient', FakeClient)
@@ -162,12 +180,16 @@ def test_bff_transport_collects_even_rejected_java_response(monkeypatch):
 
 def test_bigint_identifiers_stay_exact_and_confirmation_is_required(monkeypatch):
     from app.api import commerce_capabilities as cap
+    from app.api import browser_proxy
+    from starlette.requests import Request
     assert cap.ids({'id': 9223372036854775806})['id'] == '9223372036854775806'
-    async def identity(*args, **kwargs): return ('owner', {}, {'accessToken': 'private'})
-    monkeypatch.setattr(cap, '_identity', identity)
+    calls=[]
+    async def java(request,path,body=None):
+        calls.append((path,body))
+        raise HTTPException(400,'需要明确确认参加抢购')
+    monkeypatch.setattr(browser_proxy,'forward',java)
+    request=Request({'type':'http','method':'POST','path':'/api/commerce-demo/workspace/benefits/1/purchase','headers':[]})
     with pytest.raises(HTTPException) as exc:
-        asyncio.run(cap.purchase('1', cap.Purchase(confirmation='yes'), None, None))
+        asyncio.run(cap.purchase('1', cap.Purchase(confirmation='yes'), request, None))
     assert exc.value.status_code == 400
-    with pytest.raises(HTTPException) as exc:
-        asyncio.run(cap.purchase('1/activate', cap.Purchase(confirmation='确认参加抢购'), None, None))
-    assert exc.value.status_code == 422
+    assert calls==[('/workspace/benefits/1/purchase',{'confirmation':'yes'})]

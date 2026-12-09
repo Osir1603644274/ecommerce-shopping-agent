@@ -27,8 +27,7 @@ class FlashSaleRequestRecovery {
         for (var request : requests.pending()) {
             try {
                 if ("COMPENSATING".equals(request.status())) {
-                    redis.compensate(request.campaignId(),request.userId(),request.id());
-                    orders.compensationCompleted(request.id());
+                    orders.compensate(request.id(),request.campaignId(),request.userId());
                     continue;
                 }
                 orders.persist(request.id(),request.campaignId(),request.userId(),request.amountMinor(),
@@ -40,8 +39,7 @@ class FlashSaleRequestRecovery {
                                 json.writeValueAsString(request),request.attempts()+1,failure,
                                 request.id(),request.campaignId(),request.userId());
                         if (compensate) {
-                            redis.compensate(request.campaignId(),request.userId(),request.id());
-                            orders.compensationCompleted(request.id());
+                            orders.compensate(request.id(),request.campaignId(),request.userId());
                         }
                     } else {
                         requests.retry(request.id(),failure.toString());

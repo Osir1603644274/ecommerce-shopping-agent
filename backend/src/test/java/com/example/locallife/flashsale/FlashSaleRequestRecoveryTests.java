@@ -15,7 +15,7 @@ class FlashSaleRequestRecoveryTests {
         when(requests.pending()).thenReturn(List.of(
                 new FlashSaleRequestStore.Request("failed",1,"u1",10,8,"COMPENSATING"),
                 new FlashSaleRequestStore.Request("next",1,"u2",10,0,"PENDING")));
-        doThrow(new IllegalStateException("redis offline")).when(redis).compensate(1L,"u1","failed");
+        doThrow(new IllegalStateException("redis offline")).when(orders).compensate("failed",1L,"u1");
         when(orders.deadLetterOrder(anyString(),anyString(),anyInt(),any(),anyString(),anyLong(),anyString())).thenReturn(true);
         new FlashSaleRequestRecovery(requests,orders,redis,
                 new FlashSaleProperties(true,"stream","group",Duration.ofSeconds(1),8),new ObjectMapper()).recover();

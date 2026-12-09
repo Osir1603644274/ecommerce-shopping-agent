@@ -62,7 +62,7 @@ public class FlashSaleController {
     }
 
     @GetMapping("/orders")
-    public ApiResponse<List<FlashSaleOrder>> listMine(Authentication authentication) {
+    public ApiResponse<List<FlashSaleOrderView>> listMine(Authentication authentication) {
         return ApiResponse.ok(service.listMine(authentication.getName()));
     }
 }

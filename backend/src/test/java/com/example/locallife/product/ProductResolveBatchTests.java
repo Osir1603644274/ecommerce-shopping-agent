@@ -10,7 +10,7 @@ import static org.mockito.Mockito.*;
 class ProductResolveBatchTests {
     Product product(long id, String status) {
         return new Product(id,"fixture","p"+id,"phone","Apple","seller","phone","phone","二手手机",
-            10000L,"CNY","verified",status,1L,"","test","v1","MIT","",null);
+            10000L,"CNY",status,1L,"","test","v1","MIT","",null);
     }
 
     @Test void tenColdProductsUseOneInventoryBatchNotTenRemoteCalls() {
@@ -19,7 +19,7 @@ class ProductResolveBatchTests {
         var ids=LongStream.rangeClosed(1,10).boxed().toList();
         when(repository.findByIds(ids)).thenReturn(ids.stream().sorted(java.util.Comparator.reverseOrder()).map(id->product(id,"ACTIVE")).toList());
         when(repository.findCommerceFactsByIds(ids)).thenReturn(ids.stream().map(id->
-            new ProductCommerceFacts(id,10000L,"verified","ACTIVE",1L,7,2L)).toList());
+            new ProductCommerceFacts(id,10000L,"ACTIVE",1L,7,2L)).toList());
         var result=new ProductService(repository,Optional.of(cache)).resolve(ids);
         assertThat(result).extracting(ProductDetailResponse::id).containsExactlyElementsOf(ids);
         assertThat(result).allSatisfy(p->{assertThat(p.availableQuantity()).isEqualTo(7);assertThat(p.inventoryVersion()).isEqualTo(2L);});

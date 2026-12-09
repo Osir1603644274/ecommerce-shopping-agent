@@ -45,9 +45,9 @@ class ProductAdminControllerTests {
                                   "categoryL1":"手机数码",
                                   "categoryL2":"手机",
                                   "categoryL3":"二手手机",
-                                  "snapshotPriceMinor":199900,
+                                  "priceMinor":199900,
                                   "currency":"CNY",
-                                  "priceStatus":"verified",
+
                                   "attributeText":"12GB 256GB",
                                   "dataNature":"synthetic_test_fixture",
                                   "datasetRevision":"admin-v1",
@@ -84,7 +84,7 @@ class ProductAdminControllerTests {
         mockMvc.perform(patch("/api/admin/products/1001")
                         .contentType(MediaType.APPLICATION_JSON)
                         .content("""
-                                {"expectedVersion":1,"title":"远航 P1 旗舰版","snapshotPriceMinor":259900}
+                                {"expectedVersion":1,"title":"远航 P1 旗舰版","priceMinor":259900}
                                 """))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.data.productId").value(1001))

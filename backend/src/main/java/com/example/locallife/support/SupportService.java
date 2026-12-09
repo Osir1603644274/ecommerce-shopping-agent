@@ -18,6 +18,8 @@ import java.util.*;
 @Service
 public class SupportService {
     private final JdbcTemplate jdbc;
+    private com.example.locallife.payment.PaymentFacts payments;
+    @Autowired public void setPayments(com.example.locallife.payment.PaymentFacts payments) { this.payments=payments; }
     private final ObjectMapper json;
     private final Clock clock;
     private final boolean enabled;
@@ -29,6 +31,7 @@ public class SupportService {
         this(jdbc,json,enabled,Clock.systemUTC());
     }
     SupportService(JdbcTemplate jdbc,ObjectMapper json,boolean enabled,Clock clock) {
+        this.payments=new com.example.locallife.payment.PaymentFacts.Storage(jdbc);
         this.jdbc=jdbc;this.json=json;this.enabled=enabled;this.clock=clock;
     }
     public record Request(String orderId,Long itemId,Integer quantity,AfterSalePolicy.Type type,String reason) { }
@@ -160,21 +163,20 @@ public class SupportService {
                 (rs,n)->new long[]{rs.getInt(1),rs.getLong(2),rs.getInt(3),rs.getLong(4)},request.orderId(),request.itemId());
         if(lines.isEmpty()) throw conflict("此订单明细缺少可靠金额分摊，请创建核实工单");
         long[] line=lines.get(0);
-        var payment=jdbc.query("SELECT amount_minor,currency FROM payment_record WHERE order_id=? AND status='SUCCESS'",
-                (rs,n)->Map.entry(rs.getLong(1),rs.getString(2)),request.orderId());
+        var payment=payments.forOrder(request.orderId());
         var fulfillment=jdbc.query("SELECT status,fence FROM fulfillment_task WHERE order_id=?",
                 (rs,n)->Map.entry(rs.getString(1),rs.getLong(2)),request.orderId());
         String status=fulfillment.isEmpty()?null:fulfillment.get(0).getKey();
         long fence=fulfillment.isEmpty()?0:fulfillment.get(0).getValue();
         boolean active=count("SELECT COUNT(*) FROM support_order_claim WHERE order_id=?",request.orderId())>0
                 ||count("SELECT COUNT(*) FROM partial_refund WHERE order_id=? AND status='PROCESSING'",request.orderId())>0;
-        if(count("SELECT COUNT(*) FROM refund_record WHERE order_id=?",request.orderId())>0)
+        if(payment.wholeRefund())
             throw conflict("不能与旧整单退款混用，请创建核实工单");
         String spec=specification(request.orderId(),request.itemId());
         String identity="PRODUCT:"+request.itemId();
         int exchanged=jdbc.queryForObject("SELECT COALESCE(SUM(quantity),0) FROM support_case WHERE order_id=? AND item_id=? AND current_type='EXCHANGE' AND phase='COMPLETED'",
                 Integer.class,request.orderId(),request.itemId());
-        var facts=new AfterSalePolicy.Facts(order.status(),!payment.isEmpty(),status,fence,order.receivedAt(),
+        var facts=new AfterSalePolicy.Facts(order.status(),payment.id()!=null,status,fence,order.receivedAt(),
                 Math.toIntExact(line[0]),Math.toIntExact(line[2]),exchanged,active,identity,spec);
         Instant eligibilityTime=businessNow(request.orderId());
         var decision=AfterSalePolicy.evaluate(facts,new AfterSalePolicy.Request(request.type(),request.quantity(),identity,spec),eligibilityTime);
@@ -182,10 +184,10 @@ public class SupportService {
             throw conflict(decision.code());
         long amount=MoneyAllocation.refund(line[1],Math.toIntExact(line[0]),Math.addExact(Math.toIntExact(line[2]),exchanged),request.quantity());
         long refunded=jdbc.queryForObject("SELECT COALESCE(SUM(refunded_minor),0) FROM order_line_allocation WHERE order_id=?",Long.class,request.orderId());
-        if(amount>payment.get(0).getKey()-refunded) throw conflict("退款金额超过实付余额");
-        String digest=hash(encode(List.of(order,request,line[1],line[2],line[3],payment.get(0).getKey(),payment.get(0).getValue(),
+        if(amount>payment.amount()-refunded) throw conflict("退款金额超过实付余额");
+        String digest=hash(encode(List.of(order,request,line[1],line[2],line[3],payment.amount(),payment.currency(),
                 amount,spec==null?"":spec,AfterSalePolicy.VERSION)));
-        return new Quote(amount,payment.get(0).getValue(),spec,digest);
+        return new Quote(amount,payment.currency(),spec,digest);
     }
 
     Instant businessNow(String order) {

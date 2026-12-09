@@ -11,6 +11,7 @@ import org.springframework.web.bind.annotation.RestController;
 import java.util.List;
 
 @Validated
+@org.springframework.context.annotation.Profile("legacy-local-life")
 @RestController
 @RequestMapping("/api/recommendations")
 public class ShopRecommendationController {

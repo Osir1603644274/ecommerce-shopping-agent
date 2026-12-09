@@ -8,8 +8,14 @@ import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 
 @Configuration
-@ConditionalOnExpression("${local-life.cache.shop.enabled:true} or ${local-life.cache.product.enabled:true}")
+@ConditionalOnExpression("(${local-life.cache.shop.enabled:true} or ${local-life.cache.product.enabled:true}) and '${local-life.messaging.transport:rocketmq}' == 'kafka'")
 class CacheInvalidationConfiguration {
+    @Bean CacheInvalidationTransport legacyCacheInvalidationTransport(org.springframework.amqp.rabbit.core.RabbitTemplate rabbit){
+        return (id,value)->rabbit.invoke(operations->{
+            operations.convertAndSend(CacheInvalidationPublisher.CHANNEL,"",value);
+            operations.waitForConfirmsOrDie(5000);return true;
+        });
+    }
     @Bean FanoutExchange cacheInvalidationExchange() { return new FanoutExchange(CacheInvalidationPublisher.CHANNEL,true,false); }
     @Bean Queue cacheInvalidationQueue() { return new AnonymousQueue(); }
     @Bean Binding cacheInvalidationBinding(Queue cacheInvalidationQueue, FanoutExchange cacheInvalidationExchange) {

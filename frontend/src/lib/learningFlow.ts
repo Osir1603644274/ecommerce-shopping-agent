@@ -11,7 +11,7 @@ const money = (v: unknown) => number(v) == null ? null : ((v as number) / 100).t
 const publicId = (v: unknown) => typeof v === 'string' && /^[a-zA-Z0-9-]{1,64}$/.test(v) ? v : typeof v === 'number' ? String(v) : null
 
 const details: Record<string, [string, string]> = {
-  'ProductSourceResolutionController.resolve': ['核对来源并找到商城商品编号', '逐个核对来源名称、来源内编号与原文校验值，只返回匹配且在售的商品编号。相同标题不视为同一商品；此处不读取价格、不扣库存，也不创建订单。'],
+  'ProductSourceResolutionController.resolve': ['核对来源并找到商城商品编号', '批量复用来源定位提示，并用当前 SQL 核对来源名称、来源内编号与原文校验值，只返回匹配且在售的商品。定位缺失或不匹配时按来源条件查询；请求附带报价时复用本次价格字段并实时读取本地报价和库存，不扣库存，也不创建订单。'],
   'ProductController.get': ['接收查看商品的请求', '从地址中取出商品编号，交给商品服务读取详情；找到时返回商品，不存在时返回“商品不存在”。这里不核定本次下单金额。'],
   'ProductService.get': ['优先复用商品详情缓存', '先读商品详情缓存；命中就直接返回。未命中时才协调缓存重建并查询商品，避免所有请求一起查询数据库。具体走了哪个分支，看本次缓存记录。'],
   'IdentityController.me': ['返回当前登录用户的身份', '从已经建立的登录身份中取用户编号和角色，返回给 Agent 交易入口。不是重新登录，也不是创建订单。'],
@@ -47,6 +47,16 @@ export function describeEvent(e: LearningEvent) {
   if (copy) return { title: copy[0], description: copy[1] }
   if (e.kind === 'cache' && e.name === '商品详情 l1') return { title: '读取 Java 内存里的商品缓存', description: '先查看当前 Java 进程的 Caffeine 缓存。命中后可直接复用商品详情，不必为这次缓存读取访问 Redis 或数据库。' }
   if (e.kind === 'cache' && e.name === '商品详情 l2') return { title: '读取 Redis 里的商品缓存', description: '本机缓存没有可用条目后，继续读取 Redis。读取到商品详情时会填回本机缓存；没读到时才继续后续处理。' }
+  if (e.kind === 'cache' && e.name.startsWith('商品来源批量 ')) {
+    const local = e.name.endsWith('l1'), write = record(e.input).operation === 'write'
+    const tier = local ? 'Java 内存' : 'Redis'
+    return {
+      title: write ? `${e.outcome === 'evicted' ? '清除' : '回填'}${tier}里的来源定位` : `批量读取${tier}里的来源定位`,
+      description: write ? '只维护精确来源记录对应的商品编号，不写商品详情、价格、库存或订单；以本次结果区分成功和失败。' : local
+        ? '批量检查有界 Caffeine 中的定位提示；只有未命中的来源键继续读取 Redis。命中后仍须核验当前来源身份与在售状态。'
+        : '对本机未命中的来源键执行一次 Redis MGET；返回的商品编号只用于定位，仍须核验当前来源身份、在售状态和报价字段。',
+    }
+  }
   if (e.kind === 'rate_limit') return { title: e.name.includes('write-user') ? '检查当前用户的请求频率' : e.name.includes('write-ip') ? '检查当前 IP 的请求频率' : '检查请求频率', description: '根据本次限流记录判断能否继续；通过限流不代表订单已经创建。' }
   const copyFromKind = eventExplanation(e)
   if (copyFromKind.title === '执行业务处理' || copyFromKind.title === '访问业务数据')
@@ -94,6 +104,10 @@ export function explainObserved(e: LearningEvent): string[] {
   if (symbol === 'CouponService.quote' && e.outcome === 'returned' && number(output.discountMinor) != null)
     facts.push(`本次试算优惠为 ${money(output.discountMinor)} 元；试算不会把优惠券标为已使用。`)
   if (e.kind === 'cache') facts.push(e.outcome === 'hit' ? '这一次命中了缓存，这个缓存读取步骤不需要重新查询数据库；其他调用是否查询数据库要分别看记录。' : e.outcome === 'miss' ? '这一次没有命中缓存；需要继续看后续记录，不能把缓存未命中解释成商品不存在。' : `本次缓存结果：${outcomeExplanation(e.outcome)}。`)
+  if (e.kind === 'cache' && e.name.startsWith('商品来源批量 ')) {
+    if (number(input.count) != null) facts.push(`本条实际记录涉及 ${input.count} 个来源定位。`)
+    if (e.outcome === 'hit') facts.push('来源定位命中仍须通过当前 SQL 身份与上架状态核验；此记录不证明实时报价、库存或购买资格。')
+  }
   if (e.kind === 'rate_limit') facts.push(e.outcome === 'allowed' ? '这次请求未超过该项频率限制，可以继续；后面的商品与库存校验还未由这条记录证明。' : `本次频率检查结果：${outcomeExplanation(e.outcome)}。`)
   if (e.kind === 'transaction') facts.push(e.outcome === 'committed' ? '本次记录到事务提交；这表示该事务的数据库修改被提交，不代表消息已消费或已经支付。' : e.outcome === 'rolled_back' ? '本次记录到事务回滚；同一事务内此前执行的写入不会作为成功结果保留。' : '尚未取得明确的事务提交结果，不能把此前写入当作最终成功。')
   if (output.status === 'PENDING_PAYMENT') facts.push('返回的订单状态是“待支付”，还没有完成付款。')

@@ -57,7 +57,7 @@ public class ProductRepository {
                 var stock=remoteInventory.stocks("PRODUCT",batch).stream().collect(java.util.stream.Collectors.toMap(com.example.locallife.inventory.InventoryStock::itemId,s->s));
                 for(var product:mapper.findByIds(batch)){
                     var inventory=stock.get(product.id());
-                    result.add(new ProductCommerceFacts(product.id(),product.snapshotPriceMinor(),product.priceStatus(),product.lifecycleStatus(),product.entityVersion(),
+                    result.add(new ProductCommerceFacts(product.id(),product.priceMinor(),product.lifecycleStatus(),product.entityVersion(),
                         inventory==null?null:inventory.availableQuantity(),inventory==null?null:inventory.version()));
                 }
             }

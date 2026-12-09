@@ -5,7 +5,7 @@ from pydantic import BaseModel, ConfigDict, Field
 
 from ..domains.ecommerce.models import CandidateScope
 from ..task_state import get_session_task_state
-from .commerce_demo import optional_browser_authorization
+from .browser_identity import optional_browser_authorization
 from ..transaction_agent.runtime import (
     bind_transaction_request,
     dispatch_order_preview,

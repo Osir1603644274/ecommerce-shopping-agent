@@ -6,6 +6,9 @@ import com.example.locallife.common.ResourceNotFoundException;
 import org.springframework.stereotype.Service;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.transaction.annotation.Transactional;
+import org.springframework.transaction.annotation.Isolation;
+import org.springframework.transaction.support.TransactionSynchronization;
+import org.springframework.transaction.support.TransactionSynchronizationManager;
 
 import java.time.Clock;
 import java.time.LocalDateTime;
@@ -73,6 +76,7 @@ public class FlashSaleService {
         return requireCampaign(campaignId);
     }
 
+    @Transactional(isolation = Isolation.READ_COMMITTED)
     public FlashSalePurchaseResponse purchase(Long campaignId, String userId) {
         if (!properties.enabled()) {
             throw new InvalidBusinessStateException("秒杀能力未启用");
@@ -80,7 +84,10 @@ public class FlashSaleService {
         String existingRequest = requests.acceptedFor(campaignId, userId);
         if (existingRequest != null)
             return new FlashSalePurchaseResponse(existingRequest, "QUEUED", "此前请求已受理，请查询订单结果");
-        FlashSaleCampaign campaign = requireCampaign(campaignId);
+        // Reconciliation takes the exclusive campaign lock. It must see each admission
+        // either before the Redis debit or after the SQL commit/rollback.
+        FlashSaleCampaign campaign = mapper.lockForAdmission(campaignId);
+        if (campaign == null) throw new ResourceNotFoundException("秒杀活动不存在");
         LocalDateTime now = LocalDateTime.now(clock);
         if (!"ACTIVE".equals(campaign.status())) {
             throw new InvalidBusinessStateException("秒杀活动未启用");
@@ -110,8 +117,23 @@ public class FlashSaleService {
         if (result != FlashSaleRedisGateway.ACCEPTED) {
             throw new IllegalStateException("未知秒杀脚本结果: " + result);
         }
+        if (TransactionSynchronizationManager.isSynchronizationActive()) {
+            TransactionSynchronizationManager.registerSynchronization(new TransactionSynchronization() {
+                @Override
+                public void afterCompletion(int status) {
+                    if (status == STATUS_ROLLED_BACK) redisGateway.compensate(campaignId, userId, orderId);
+                }
+            });
+        }
         String acceptedId = requests.accept(orderId, campaignId, userId, campaign.salePriceMinor());
-        if (probes != null) probes.orderedStream().forEach(p -> p.at("after-accept", acceptedId));
+        if (probes != null) {
+            TransactionSynchronizationManager.registerSynchronization(new TransactionSynchronization() {
+                @Override
+                public void afterCommit() {
+                    probes.orderedStream().forEach(p -> p.at("after-accept", acceptedId));
+                }
+            });
+        }
         return new FlashSalePurchaseResponse(
                 acceptedId,
                 "QUEUED",
@@ -123,8 +145,9 @@ public class FlashSaleService {
         return mapper.findCampaigns();
     }
 
-    public List<FlashSaleOrder> listMine(String userId) {
-        return mapper.findOrdersByUser(userId);
+    public List<FlashSaleOrderView> listMine(String userId) {
+        var managed=requests.managedOrders(userId);
+        return mapper.findOrdersByUser(userId).stream().map(order->FlashSaleOrderView.of(order,managed.contains(order.id()))).toList();
     }
 
     FlashSaleCampaign requireCampaign(Long id) {

@@ -75,6 +75,8 @@ class PaymentBoundaryAuditTests {
     }
 
     @Test void refundOutboxFailureRollsBackRestockAndSecondCallbackRestoresOnlyOnce() {
+        // This case exercises the full-refund endpoint for orders predating line allocations.
+        assertThat(jdbc.update("DELETE FROM order_line_allocation WHERE order_id=?",order)).isEqualTo(1);
         PaymentCallbackRequest request = callback();
         payments.processCallback(payment.provider(), request, signature.sign(request));
         RefundRecord refund = payments.requestRefund(order, user, "audit refund");
@@ -95,7 +97,10 @@ class PaymentBoundaryAuditTests {
     }
 
     private void expire() {
-        jdbc.update("UPDATE customer_order SET expires_at=DATEADD('MINUTE',-1,CURRENT_TIMESTAMP) WHERE id=?", order);
+        // The domain stores UTC LocalDateTime; H2 CURRENT_TIMESTAMP otherwise
+        // follows the developer machine's zone and can be eight hours ahead.
+        jdbc.update("UPDATE customer_order SET expires_at=? WHERE id=?",
+                java.time.LocalDateTime.ofInstant(Instant.now().minusSeconds(60),java.time.ZoneOffset.UTC),order);
         orders.expireBatch(500);
         assertThat(jdbc.queryForObject("SELECT status FROM customer_order WHERE id=?", String.class, order)).isEqualTo("EXPIRED");
     }

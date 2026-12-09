@@ -677,6 +677,21 @@ async def get_task_state(task_id: str) -> TaskState | None:
     return TaskState.model_validate_json(raw)
 
 
+async def restore_search_task(snapshot: dict) -> TaskState:
+    """Rehydrate an owner-checked guide snapshot without overwriting a live task."""
+    result = snapshot["result"]
+    timestamp = datetime.fromtimestamp(snapshot["updatedAt"], tz=timezone.utc)
+    task = TaskState(task_id=snapshot["taskId"], task_type="search_agent_v2",
+        status="collecting_information", revision=snapshot.get("taskRevision") or max(1, result["state"].get("revision", 0) + 1),
+        goal="购物证据检索与多轮决策", created_at=timestamp, updated_at=timestamp,
+        domain_state={"searchAgentV2":result["state"],
+                      "searchAgentV2LastResult":{"jobId":snapshot["jobId"],"result":result}})
+    client = _get_client()
+    if await client.set(_state_key(task.task_id), task.model_dump_json(by_alias=True), nx=True, ex=TASK_STATE_TTL_SECONDS):
+        return task
+    return await get_task_state(task.task_id)
+
+
 async def get_session_task_state(session_id: str) -> TaskState | None:
     """Return the active TaskState bound to a chat session, if it still exists."""
     client = _get_client()

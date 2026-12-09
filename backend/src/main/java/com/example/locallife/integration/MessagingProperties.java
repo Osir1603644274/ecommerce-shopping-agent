@@ -17,11 +17,11 @@ public record MessagingProperties(
         Duration staleClaimAfter
 ) {
     public MessagingProperties {
-        transport = transport == null || transport.isBlank() ? "kafka" : transport;
-        if (enabled && !"kafka".equals(transport)) {
-            throw new IllegalArgumentException("Domain events now require kafka; drain/export the legacy Redis stream before switching");
+        transport = transport == null || transport.isBlank() ? "rocketmq" : transport;
+        if (enabled && !java.util.Set.of("kafka","rocketmq").contains(transport)) {
+            throw new IllegalArgumentException("Domain events require rocketmq (or the explicit legacy kafka migration adapter)");
         }
-        topic = topic == null || topic.isBlank() ? "local-life.domain-events.v1" : topic;
+        topic = topic == null || topic.isBlank() ? "local-life-domain-events-v1" : topic;
         redisStream = redisStream == null || redisStream.isBlank()
                 ? "stream.domain-events" : redisStream;
         consumerGroup = consumerGroup == null || consumerGroup.isBlank()

@@ -10,7 +10,7 @@ import org.springframework.kafka.listener.DefaultErrorHandler;
 import org.springframework.util.backoff.FixedBackOff;
 
 @Configuration
-@ConditionalOnProperty(prefix = "local-life.fulfillment", name = "kafka-enabled", havingValue = "true")
+@org.springframework.boot.autoconfigure.condition.ConditionalOnExpression("${local-life.fulfillment.kafka-enabled:false} and '${local-life.messaging.transport:rocketmq}' == 'kafka'")
 class FulfillmentKafkaConfiguration {
     @Bean
     ConcurrentKafkaListenerContainerFactory<Object, Object> fulfillmentKafkaListenerContainerFactory(

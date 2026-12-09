@@ -14,11 +14,14 @@ class OutboxRelay {
     private static final Logger log = LoggerFactory.getLogger(OutboxRelay.class);
     private final OutboxClaimService claimService;
     private final EventTransport transport;
+    private final org.springframework.beans.factory.ObjectProvider<OrderExpiryRocketMq> expiry;
     private final String instanceId = UUID.randomUUID().toString();
 
-    OutboxRelay(OutboxClaimService claimService, EventTransport transport) {
+    OutboxRelay(OutboxClaimService claimService, EventTransport transport,
+            org.springframework.beans.factory.ObjectProvider<OrderExpiryRocketMq> expiry) {
         this.claimService = claimService;
         this.transport = transport;
+        this.expiry=expiry;
     }
 
     @Scheduled(fixedDelayString = "${local-life.messaging.relay-delay:PT1S}")
@@ -30,12 +33,16 @@ class OutboxRelay {
 
     void publish(OutboxEvent event) {
         try {
-            transport.publish(EventEnvelope.from(event));
+            if(com.example.locallife.ordering.OrderExpirySchedule.EVENT_TYPE.equals(event.eventType())) {
+                var sender=expiry.getIfAvailable();
+                if(sender==null) throw new IllegalStateException("Order delay publisher unavailable; fallback scanner remains enabled");
+                sender.publish(EventEnvelope.from(event));
+            } else transport.publish(EventEnvelope.from(event));
             claimService.published(event.id(), instanceId);
         } catch (RuntimeException exception) {
             log.warn(
                     "Outbox 发布失败: transport={}, eventId={}, attempt={}",
-                    transport.name(),
+                    com.example.locallife.ordering.OrderExpirySchedule.EVENT_TYPE.equals(event.eventType()) ? "ROCKETMQ_DELAY" : transport.name(),
                     event.id(),
                     event.attempts() + 1,
                     exception

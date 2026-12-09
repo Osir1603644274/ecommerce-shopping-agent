@@ -15,6 +15,7 @@ import org.springframework.web.bind.annotation.RestController;
 import java.util.List;
 import java.util.Optional;
 
+@org.springframework.context.annotation.Profile("legacy-local-life")
 @RestController
 @RequestMapping("/api/shops")
 public class ShopController {

@@ -1,17 +1,21 @@
 import { api, ApiError, isSessionError } from './api'
+import { withEventStream, type EventStreamResponse } from './eventStreamRequest'
 import { parseWorkspace, type Workspace } from './workspace'
 
-// Fetch (not EventSource) preserves the existing CSRF header contract.
 export async function readWorkspaceEvents(runId: string, csrf: string, signal: AbortSignal,
   onSnapshot: (workspace: Workspace) => void, onOpen: () => void = () => {}) {
-  const response = await fetch(`/api/commerce-demo/workspace/control/events?runId=${encodeURIComponent(runId)}`, {
-    credentials:'same-origin', cache:'no-store', signal:AbortSignal.any([signal,AbortSignal.timeout(60_000)]), headers:{Accept:'text/event-stream','X-CSRF-Token':csrf},
-  })
-  if (!response.ok) throw new ApiError('进度订阅暂不可用',response.status,null,response.status===403?'csrf validation failed':null)
-  if (!response.body || !response.headers.get('content-type')?.includes('text/event-stream'))
+  return withEventStream(`/api/commerce-demo/workspace/control/events?runId=${encodeURIComponent(runId)}`,
+    csrf, AbortSignal.any([signal, AbortSignal.timeout(60_000)]),
+    response => readSnapshots(response, runId, signal, onSnapshot, onOpen))
+}
+
+async function readSnapshots(response: EventStreamResponse, runId: string, signal: AbortSignal,
+  onSnapshot: (workspace: Workspace) => void, onOpen: () => void) {
+  if (response.status < 200 || response.status >= 300) throw new ApiError('进度订阅暂不可用',response.status,null,response.status===403?'csrf validation failed':null)
+  if (!response.data || !String(response.headers['content-type']).includes('text/event-stream'))
     throw new ApiError('服务暂不支持进度订阅',415)
   onOpen()
-  const reader=response.body.getReader(), decoder=new TextDecoder()
+  const reader=response.data.getReader(), decoder=new TextDecoder()
   let buffer='', settled=false, last:Workspace|null=null
   try {
     while (!signal.aborted) {
@@ -55,7 +59,7 @@ export async function readWorkspaceEvents(runId: string, csrf: string, signal: A
       if(settled) return
     }
     if(!signal.aborted && !settled) throw new Error('进度连接结束，重新订阅原任务')
-  } finally { await reader.cancel().catch(()=>{}); reader.releaseLock() }
+  } finally { reader.releaseLock() }
 }
 
 const wait=(ms:number,signal:AbortSignal)=>new Promise<void>(resolve=>{

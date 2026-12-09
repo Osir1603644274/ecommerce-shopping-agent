@@ -52,4 +52,22 @@ public class DomainEventDeadLetters {
         }
         // SQL failures deliberately propagate: the broker must retain the delivery.
     }
+    /** ACK the broker DLQ only after preserving its complete original delivery. */
+    @Transactional
+    public void recordRocket(String originalGroup,org.apache.rocketmq.common.message.MessageExt message){
+        String identity=originalGroup+"/"+message.getTopic()+"/"+message.getQueueId()+"/"+message.getQueueOffset();
+        String id=UUID.nameUUIDFromBytes(identity.getBytes(StandardCharsets.UTF_8)).toString();
+        var payload=new LinkedHashMap<String,Object>();
+        payload.put("consumerGroup",originalGroup);payload.put("topic",message.getTopic());payload.put("queueId",message.getQueueId());
+        payload.put("queueOffset",message.getQueueOffset());payload.put("messageId",message.getMsgId());payload.put("keys",message.getKeys());
+        payload.put("properties",message.getProperties());payload.put("value",new String(message.getBody(),StandardCharsets.UTF_8));
+        payload.put("bodyBase64",java.util.Base64.getEncoder().encodeToString(message.getBody()));
+        try{
+            jdbc.update("""
+                INSERT INTO dead_letter_event(source,event_id,event_type,payload_json,attempts,last_error)
+                VALUES('DOMAIN_ROCKETMQ',?,'domain.delivery.failed',?,?, 'Broker retry budget exhausted')
+                ON DUPLICATE KEY UPDATE attempts=GREATEST(attempts,VALUES(attempts))
+                """,id,json.writeValueAsString(payload),message.getReconsumeTimes()+1);
+        }catch(com.fasterxml.jackson.core.JsonProcessingException failure){throw new IllegalStateException(failure);}
+    }
 }

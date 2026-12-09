@@ -64,6 +64,7 @@ class GatewaySecurityConfiguration {
                 .authorizeExchange(authorize -> authorize
                         .pathMatchers("/actuator/health", "/actuator/health/**").permitAll()
                         .pathMatchers("/api/auth/**", "/api/health").permitAll()
+                        .pathMatchers("/api/browser/**").permitAll()
                         .pathMatchers(HttpMethod.POST, "/api/payments/callbacks/**").permitAll()
                         .pathMatchers(HttpMethod.GET,
                                 "/api/products/**", "/api/shops/**", "/api/shop-types/**",

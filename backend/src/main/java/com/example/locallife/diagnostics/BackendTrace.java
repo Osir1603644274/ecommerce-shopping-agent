@@ -9,9 +9,9 @@ public final class BackendTrace {
     private static final ThreadLocal<Context> LOCAL = new ThreadLocal<>();
     public static final class Event {
         public final String kind, name;
-        public final String id=UUID.randomUUID().toString();
+        public final String id;
         public String parentId;
-        public final String startedAt=java.time.Instant.now().toString();
+        public final String startedAt;
         public String finishedAt;
         public Map<String,Object> input=Map.of(), source=Map.of();
         public Object output;
@@ -19,18 +19,39 @@ public final class BackendTrace {
         public double durationMs;
         public String outcome = "running";
         public Integer affectedRows;
-        Event(String kind, String name) { this.kind=kind; this.name=name; }
+        Event(String kind, String name) {
+            this.kind=kind; this.name=name;
+            id=UUID.randomUUID().toString(); startedAt=java.time.Instant.now().toString();
+        }
+        Event(Event sourceEvent, String rootParent) {
+            kind=sourceEvent.kind; name=sourceEvent.name; id=sourceEvent.id;
+            parentId=sourceEvent.parentId == null ? rootParent : sourceEvent.parentId;
+            startedAt=sourceEvent.startedAt; finishedAt=sourceEvent.finishedAt; durationMs=sourceEvent.durationMs;
+            input=sourceEvent.input; source=sourceEvent.source; output=sourceEvent.output;
+            outcome=sourceEvent.outcome; affectedRows=sourceEvent.affectedRows;
+        }
     }
     public static final class Context {
-        public final String id=UUID.randomUUID().toString();
+        public final String id;
         public final String method, path;
         public final List<Event> events=new ArrayList<>();
         private final Deque<Event> stack=new ArrayDeque<>();
         public int httpStatus, droppedEvents;
-        Context(String method,String path) { this.method=method; this.path=path; }
+        Context(String method,String path,String id) { this.id=id; this.method=method; this.path=path; }
     }
-    public static Context begin(String method,String path) { var c=new Context(method,path); LOCAL.set(c); return c; }
+    public static Context begin(String method,String path) { return begin(method,path,UUID.randomUUID().toString()); }
+    static Context begin(String method,String path,String id) { var c=new Context(method,path,id); LOCAL.set(c); return c; }
     public static Context current() { return LOCAL.get(); }
+    /** Attach completed work on the request thread, also safe for callers that shared a cache fill. */
+    public static void attach(Context child, Event parent) {
+        var target=current();
+        if (target==null || child==null || parent==null) return;
+        for (var event : child.events) {
+            if (target.events.size()<150) target.events.add(new Event(event,parent.id));
+            else target.droppedEvents++;
+        }
+        target.droppedEvents+=child.droppedEvents;
+    }
     public static void clear() { LOCAL.remove(); }
     public static void mark(String kind,String name,String outcome) {
         var event=start(kind,name);
@@ -40,6 +61,15 @@ public final class BackendTrace {
             case "redis_lua" -> BackendTraceSource.lookup("com.example.locallife.flashsale.FlashSaleRedisGateway","purchase");
             default -> Map.of();
         };
+        finish(event,outcome,null);
+    }
+    public static void mark(String kind, String name, String outcome, Class<?> owner,
+            String method, Map<String,Object> input) {
+        var event=start(kind,name);
+        if(event!=null) {
+            event.source=BackendTraceSource.lookup(owner.getName(),method);
+            event.input=input;
+        }
         finish(event,outcome,null);
     }
     public static Event start(String kind,String name) {

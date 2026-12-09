@@ -42,7 +42,7 @@ def product_check_projection(product: dict, requirements: list[dict]) -> dict:
     from ..domains.ecommerce.used_phone_attributes import observe_used_phone_attributes
     keys={r['key'] for r in requirements}
     result={k:deepcopy(product[k]) for k in ('id','title','brand','categoryL1','categoryL2','categoryL3','source','provenanceUrl','dataNature',
-        'priceStatus','snapshotPriceMinor','syntheticReferencePrice') if k in product}
+        'priceMinor','syntheticReferencePrice') if k in product}
     result['attributes']=[deepcopy(a) for a in product.get('attributes',[]) if a.get('key') in keys]
     for attribute in result['attributes']:
         raw=attribute.get('rawValue')

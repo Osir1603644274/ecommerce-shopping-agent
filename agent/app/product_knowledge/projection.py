@@ -102,7 +102,7 @@ def answer_projection(payload):
     from ..domains.ecommerce.models import synthetic_price_value
     value['products']=[]
     for product in payload['products']:
-        row={k:product[k] for k in ('id','title','brand','priceStatus','snapshotPriceMinor') if k in product}
+        row={k:product[k] for k in ('id','title','brand','priceMinor') if k in product}
         amount, receipt=synthetic_price_value(product,allow_budget=True)
         if amount is not None and receipt is not None:
             row.update(syntheticReferencePriceMinor=amount,priceDisclosure=receipt['disclosureZh'])

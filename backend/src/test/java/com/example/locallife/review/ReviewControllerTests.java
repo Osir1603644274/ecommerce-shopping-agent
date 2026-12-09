@@ -29,6 +29,7 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 @AutoConfigureMockMvc
 @Transactional
 @WithMockUser(roles = "ADMIN")
+@org.springframework.test.context.ActiveProfiles("legacy-local-life")
 class ReviewControllerTests {
 
     private static final int INITIAL_REVIEW_COUNT = 450;

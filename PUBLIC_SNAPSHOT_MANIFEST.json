@@ -1,6 +1,6 @@
 {
   "schemaVersion": "public-snapshot-manifest-v1",
-  "fileCount": 3459,
+  "fileCount": 3730,
   "files": [
     {
       "path": ".env.example",
@@ -29,8 +29,8 @@
     },
     {
       "path": "README.md",
-      "bytes": 8253,
-      "sha256": "d99c8ea28b2a1a6d097edd591dd21d3dcf373ead7e3e4bbd80b790716a2330fa"
+      "bytes": 3587,
+      "sha256": "dcbc51c148faea1f9e4fdb915740cf63db8fdd34e94cbb159a8af3d4af06f023"
     },
     {
       "path": "agent/.dockerignore",
@@ -58,9 +58,19 @@
       "sha256": "1b48a54e58ba9ae84b654e0ec08a0eeac680f0df4417368a2f3447b6d7304f9a"
     },
     {
+      "path": "agent/app/api/browser_identity.py",
+      "bytes": 10834,
+      "sha256": "2428e7448abc59e8902bca7774ab67d3cafe1e58004c92e0645b116bd72c0d92"
+    },
+    {
       "path": "agent/app/api/browser_ids.py",
       "bytes": 463,
       "sha256": "2c5fd5c194fe64ac54c862c68a91ab49ad173b437a0a49e949a57d6b7d0541f7"
+    },
+    {
+      "path": "agent/app/api/browser_proxy.py",
+      "bytes": 1639,
+      "sha256": "2ab5bf0033e60a6e7d88aaeda7ea9f6394e2edbb2e9d6d2e47504f4e9274d3a4"
     },
     {
       "path": "agent/app/api/catalog_workspace.py",
@@ -69,18 +79,18 @@
     },
     {
       "path": "agent/app/api/commerce_capabilities.py",
-      "bytes": 1992,
-      "sha256": "368e140c86a882c85aa07967ee4876d0e0c0a71c5e3864e92b862e07c4453c78"
+      "bytes": 1615,
+      "sha256": "a04b8e6752975f850bb03897b470b9ffbd38cefedfcac161eac169d1eb3c1190"
     },
     {
       "path": "agent/app/api/commerce_controls.py",
-      "bytes": 36825,
-      "sha256": "b377853ea727abef35e75ef9a402111a6e015e9a3a264b46c311aff6b491c37f"
+      "bytes": 36741,
+      "sha256": "c025924737795a6f50fc578fe029e514e6632b1cab686ff7f8a407b22230b32d"
     },
     {
       "path": "agent/app/api/commerce_demo.py",
-      "bytes": 20967,
-      "sha256": "0316ef05e152668a7472b0488ac5c2d38d9eea6845cd8d5ae402e8907db0f39d"
+      "bytes": 162,
+      "sha256": "acc788865490ce4303663c2db4dde97f93a4b5a5fc76487e9b0e1ce9951ac6da"
     },
     {
       "path": "agent/app/api/commerce_evidence.py",
@@ -89,13 +99,13 @@
     },
     {
       "path": "agent/app/api/commerce_support.py",
-      "bytes": 13061,
-      "sha256": "62395c907c92f5e2e3ca5448f55358f4ce9bfb31f306e1045978eea292cd480b"
+      "bytes": 14822,
+      "sha256": "e085656d4819d79bece55a41a70f596d49dcf37e4d09fb9208be2f0391414f8f"
     },
     {
       "path": "agent/app/api/commerce_workspace.py",
-      "bytes": 32172,
-      "sha256": "f53e53981f17d781eed8ef1c44c64359fd16e6baf6c717a0fdee913a554b628a"
+      "bytes": 23461,
+      "sha256": "96621569cd158e3bd3691ff216da4bcc9917e4c4f4a50ab33e2c9873e8020add"
     },
     {
       "path": "agent/app/api/memory_bff.py",
@@ -104,13 +114,18 @@
     },
     {
       "path": "agent/app/api/recommendation_workspace.py",
-      "bytes": 12369,
-      "sha256": "5b4c5597710149fd1966434e11168380ad7a1f1d2dc2962554d776a7f71b12d3"
+      "bytes": 12295,
+      "sha256": "d829f102ee89c6d3bd697d1c2540f62ee3e1d1c2a49a7d869ca8dd8eb3793c13"
+    },
+    {
+      "path": "agent/app/api/search_agent_v2.py",
+      "bytes": 47913,
+      "sha256": "fc89839c684679c7e1d0aa7f4e73110027ff814ffe1915024dee424039a02026"
     },
     {
       "path": "agent/app/api/system.py",
-      "bytes": 2020,
-      "sha256": "ba08a12b40fef1b72d52df148c32d3d49c4985321e1ce3abe1703d708fc6f45d"
+      "bytes": 2018,
+      "sha256": "63c5284527bdfa463f5dd665f0787fc77d8a66838cde774b8e189e9d6514b4a6"
     },
     {
       "path": "agent/app/api/tasks.py",
@@ -119,8 +134,8 @@
     },
     {
       "path": "agent/app/api/transaction_agent.py",
-      "bytes": 5272,
-      "sha256": "d303f158851ca6e529d5a409b451690171d71c0b078740e62cf6ee0ca31fc4ce"
+      "bytes": 5275,
+      "sha256": "8d2eecc67000d8a4dbb48f0de7e3c7d6b087c56ae16e28e09db559b3e31e5878"
     },
     {
       "path": "agent/app/api/workspace_answer_stream.py",
@@ -129,8 +144,8 @@
     },
     {
       "path": "agent/app/backend_observer.py",
-      "bytes": 6848,
-      "sha256": "ae17e49613c12b8dc2cf57155f77102283fb054027973e81c661ff80f91e9e7d"
+      "bytes": 11815,
+      "sha256": "fd68e3e7272bc3d29eda38a9884048edea011645e6130e2c23e180aa7497f6e2"
     },
     {
       "path": "agent/app/bm25.py",
@@ -228,6 +243,11 @@
       "sha256": "84f188057004d03c62ee93e9ee1f4d956edc88413c8d9fd8e4c45fb55b2b0b64"
     },
     {
+      "path": "agent/app/commerce_app.py",
+      "bytes": 3518,
+      "sha256": "1843b0dd257383bc65598d2e98cc0c48f3b46d1fec35ee92647c83fc2fadb026"
+    },
+    {
       "path": "agent/app/context_compiler_v1.py",
       "bytes": 30616,
       "sha256": "0b31f20c78fb7130dae280c2f32606f2773c46d05298f907c25d8aef7b4f8a2b"
@@ -323,6 +343,11 @@
       "sha256": "da15cf614dcddb70095ce58d1aff85462783fc9f463d1e55470221538094522f"
     },
     {
+      "path": "agent/app/customer_support/policy_mcp.py",
+      "bytes": 1222,
+      "sha256": "c85c7b90be168261bb628245f9fe5260c888df21e748fd4f57c30872218220ce"
+    },
+    {
       "path": "agent/app/customer_support/policy_v1.json",
       "bytes": 7123,
       "sha256": "9274f5183508eb4158fc4c00c48b3c699281b25f5af47662696b9202f6290175"
@@ -344,8 +369,8 @@
     },
     {
       "path": "agent/app/customer_support/runtime.py",
-      "bytes": 23948,
-      "sha256": "4c8acd7d6f2987b27970384bf1cf054ccbf69790d3e728f088c718530fdf5aea"
+      "bytes": 23891,
+      "sha256": "6f07707578bbe3649fc6ba9e1921dfb5885322ecb284ed2d6731ca8b9e843ff7"
     },
     {
       "path": "agent/app/domains/__init__.py",
@@ -444,8 +469,8 @@
     },
     {
       "path": "agent/app/domains/ecommerce/transactions.py",
-      "bytes": 41562,
-      "sha256": "1e620a57abfe92d4f88206f46c8e78eaf3566ace50e42ca5434acb28b03cfaf1"
+      "bytes": 20917,
+      "sha256": "08a3b4841e0e02d0c95d05045aed79bc5655d519671f4ca215b95ac44cdcdb95"
     },
     {
       "path": "agent/app/domains/ecommerce/used_phone_attributes.py",
@@ -619,8 +644,8 @@
     },
     {
       "path": "agent/app/java_http.py",
-      "bytes": 1412,
-      "sha256": "3243dae3d3ad8468faa95723540329d55ebdc42caf3b9e279725a0f3bc5825ac"
+      "bytes": 1444,
+      "sha256": "9129fcc11138a1374ea0eabdc8491bcd13cba4952bf09ad6496b60fa6e2e1f4d"
     },
     {
       "path": "agent/app/knowledge/__init__.py",
@@ -714,8 +739,8 @@
     },
     {
       "path": "agent/app/main.py",
-      "bytes": 137409,
-      "sha256": "6d08d7d96e93dcce9f8400642d71c2ff92cafc57a9d2e8a55d19df6661a2b9b4"
+      "bytes": 137518,
+      "sha256": "4ae0847c2a81c6c942d114eb643f70155d97cda5c3894177004c39dc348b8884"
     },
     {
       "path": "agent/app/mcp_client.py",
@@ -859,8 +884,8 @@
     },
     {
       "path": "agent/app/product_followup.py",
-      "bytes": 9621,
-      "sha256": "cb5d15a568a6e44d5b08516693062f450f8e8d1a11f639298da59c9800ae5209"
+      "bytes": 9561,
+      "sha256": "08bd442cc8773d02a46289d7a4a301a6b0693115ab320027a77153475169a3f8"
     },
     {
       "path": "agent/app/product_knowledge/__init__.py",
@@ -879,8 +904,8 @@
     },
     {
       "path": "agent/app/product_knowledge/comparison.py",
-      "bytes": 8686,
-      "sha256": "f23aaeaa0360a4d20dd60445b155165e4ba9d8fdc9d7b8f472cde90e1bfb80fa"
+      "bytes": 8664,
+      "sha256": "5d97c98d1533489aa52aff1dc6b086b487c5bf4412ed7f6630c1be564681a69a"
     },
     {
       "path": "agent/app/product_knowledge/health.py",
@@ -889,8 +914,8 @@
     },
     {
       "path": "agent/app/product_knowledge/projection.py",
-      "bytes": 6787,
-      "sha256": "8bf7b3cfd1901381018e277d8ab81ab9ea7d32c78cf8671a208183320386210c"
+      "bytes": 6765,
+      "sha256": "7e4bcd653deb97853bb51d3dd70558ad11401f36d1d3b82969a4dfcfb4f84f87"
     },
     {
       "path": "agent/app/product_knowledge/server.py",
@@ -1038,14 +1063,274 @@
       "sha256": "bfba1db1f67379260fd40698962eb929c2f8b290310b3ffdffe8651c992a9749"
     },
     {
+      "path": "agent/app/search_agent_v2/__init__.py",
+      "bytes": 80,
+      "sha256": "16641e9c2c3544839543edd1bedbcba2fa0bf690fce057c2876cbd94ecafda94"
+    },
+    {
+      "path": "agent/app/search_agent_v2/account_preferences.py",
+      "bytes": 10245,
+      "sha256": "a3482f55df700f9d87df6304eb3f72e99a52f6e1c5c43a70d0a6cb95eac3dee9"
+    },
+    {
+      "path": "agent/app/search_agent_v2/ann.py",
+      "bytes": 10321,
+      "sha256": "c3e988e627f6c684dbe05e3b8a1529bb01a152bc7bd56b22668f2972a153438c"
+    },
+    {
+      "path": "agent/app/search_agent_v2/assets.py",
+      "bytes": 9511,
+      "sha256": "1c3bd1ac9bedfb4b18a9af112358668d132b5f6c284ed4a2c0c6ad08c48c549c"
+    },
+    {
+      "path": "agent/app/search_agent_v2/budget.py",
+      "bytes": 6083,
+      "sha256": "0918ab1ed7244042557911fc6110ae91fd3fd1f8515b34cd4364f7fa798df804"
+    },
+    {
+      "path": "agent/app/search_agent_v2/catalog_scope.py",
+      "bytes": 5614,
+      "sha256": "00306d661c0195705e51c97c47aba83fa2a62f0af2a872e7e11e9d9f2837ac34"
+    },
+    {
+      "path": "agent/app/search_agent_v2/check_api.py",
+      "bytes": 3054,
+      "sha256": "6690b991ed2ae6116f010a9baa4cce6674feabbc9fde4f2adba0a4db47fa051b"
+    },
+    {
+      "path": "agent/app/search_agent_v2/check_personalized.py",
+      "bytes": 1039,
+      "sha256": "3394597e849f339185dd677779cd1e9720e7eb613c53381986cf9106c49ac46b"
+    },
+    {
+      "path": "agent/app/search_agent_v2/checkpoint.py",
+      "bytes": 7663,
+      "sha256": "9fd01b431ec3792486e9b8aa4a932f636dc501e8aa034729495c40e8284070cd"
+    },
+    {
+      "path": "agent/app/search_agent_v2/colbert_cache.py",
+      "bytes": 3382,
+      "sha256": "51480cb5406d2f7c671583dab8f842d92a700d8e50c5ff5d4d4ec61bb6cbfd00"
+    },
+    {
+      "path": "agent/app/search_agent_v2/commerce.py",
+      "bytes": 10273,
+      "sha256": "92d883f931c968deef16cce48196d9169e0002465a4841dfa50d91254e1205c0"
+    },
+    {
+      "path": "agent/app/search_agent_v2/context_window.py",
+      "bytes": 6915,
+      "sha256": "1a193dbcc1ef9bf75e7c8e0a6440ad304fd24f5e790312642a695a43c66b999b"
+    },
+    {
+      "path": "agent/app/search_agent_v2/contracts.py",
+      "bytes": 4397,
+      "sha256": "de689a115740e6c769667419070986d25d0bf2d7d583c910ab8e2837ab75ac55"
+    },
+    {
+      "path": "agent/app/search_agent_v2/conversation_store.py",
+      "bytes": 10469,
+      "sha256": "8462b331443bb260850d746f3e97380c7f7086de7d7f0f4880aa5102d699ba1e"
+    },
+    {
+      "path": "agent/app/search_agent_v2/core.py",
+      "bytes": 959,
+      "sha256": "4170417e6af7ad57ff5be7054fda3ee77e8cde4b98499aa8b21a223e254e9197"
+    },
+    {
+      "path": "agent/app/search_agent_v2/cpp_engine.py",
+      "bytes": 9323,
+      "sha256": "fb8f9fc1fbd18345aa377209bcc6d533a0a3a38d5b647cf484401725fd6b699a"
+    },
+    {
+      "path": "agent/app/search_agent_v2/din_cache.py",
+      "bytes": 4062,
+      "sha256": "0d414b4b76fe47b01b240d6bfc37c888ebe635bb48013cd0a6eac05533fe6290"
+    },
+    {
+      "path": "agent/app/search_agent_v2/drafts.py",
+      "bytes": 837,
+      "sha256": "74e4482fe647f70177d87970e73ff1e08bd4bdb93d8da3a577a7f78bfdb92e51"
+    },
+    {
+      "path": "agent/app/search_agent_v2/evidence.py",
+      "bytes": 3507,
+      "sha256": "aed3d828ddbbea895def68644c5b8fe8dcc6417f57eb94dae8e52a2cc3e1d9ce"
+    },
+    {
+      "path": "agent/app/search_agent_v2/facts.py",
+      "bytes": 8511,
+      "sha256": "c9e07225c97564d0d1ac710e9512e95bf1778f58e6de1fede66c9e8520756d6b"
+    },
+    {
+      "path": "agent/app/search_agent_v2/guide_mcp.py",
+      "bytes": 8535,
+      "sha256": "4154c934286def95ed85e0a8ae5c604a5dd097368d91ed1b0236af43bf4434d1"
+    },
+    {
+      "path": "agent/app/search_agent_v2/iphone_case.py",
+      "bytes": 5428,
+      "sha256": "68313e0c9369411c16b2fb186197736d1f8cecec04c3d4887350536bf2e41e57"
+    },
+    {
+      "path": "agent/app/search_agent_v2/item_ids.py",
+      "bytes": 1022,
+      "sha256": "f0e2b2a77292108a40ec4d389bf526fae32dbffa1abc377e6c952d0198fe8673"
+    },
+    {
+      "path": "agent/app/search_agent_v2/java_mcp_server.py",
+      "bytes": 5329,
+      "sha256": "f7a3a1c3b31001e905642bd2c875e788b32a581adb2cf647c15961e7c92a71df"
+    },
+    {
+      "path": "agent/app/search_agent_v2/jd_phones.py",
+      "bytes": 7370,
+      "sha256": "d7693ab8e6067686d740f674f15022ec733d1321d26b96a95ac8dfc39e56d1f3"
+    },
+    {
+      "path": "agent/app/search_agent_v2/json_output.py",
+      "bytes": 749,
+      "sha256": "59b4dee78b876735a96fe6182be8d9376430c316f6b69845b5020b68c57a3c25"
+    },
+    {
+      "path": "agent/app/search_agent_v2/language.py",
+      "bytes": 639,
+      "sha256": "8a72f1d733a822d306186db188031ffe0ddc2adc6c1afc472b446457ceb24921"
+    },
+    {
+      "path": "agent/app/search_agent_v2/latency.py",
+      "bytes": 2037,
+      "sha256": "1447b5287c4ec63eac5eb156f5a24aa564f0e6a93bb2b699dfbea4542c4819c5"
+    },
+    {
+      "path": "agent/app/search_agent_v2/llm_worker.py",
+      "bytes": 3925,
+      "sha256": "d9d7cc5c08e5d6547b947b380df14a547aacf4c1194caae1a4ff4b8f7d34b134"
+    },
+    {
+      "path": "agent/app/search_agent_v2/model_parking.py",
+      "bytes": 4765,
+      "sha256": "3a5a01dcf9b2561be6e18171e9579524ceabd685b408d76460dbf697d558b9ef"
+    },
+    {
+      "path": "agent/app/search_agent_v2/persistent_worker.py",
+      "bytes": 19098,
+      "sha256": "dbe58a827792432faf262f258fc8e9c974298723c4d84b43e1e8230d663c7381"
+    },
+    {
+      "path": "agent/app/search_agent_v2/phases.py",
+      "bytes": 13372,
+      "sha256": "ce5ba4f9dee84cf7a07350606168ba739c3816bb37bdf6be29a0bb646bed84de"
+    },
+    {
+      "path": "agent/app/search_agent_v2/phone_selection.py",
+      "bytes": 8711,
+      "sha256": "65517eddf157969c61ab51c0fbd2e91ce383086b1739f6f66f031d2fdaca104d"
+    },
+    {
+      "path": "agent/app/search_agent_v2/phone_wiki.py",
+      "bytes": 7004,
+      "sha256": "2921ec73f3a5af9114952d34222cd0929b3b3331fb53041e6b62cf9ed50a11e1"
+    },
+    {
+      "path": "agent/app/search_agent_v2/presentation.py",
+      "bytes": 11212,
+      "sha256": "c403bddde5ee62caa156ce890dd6733d39dba04f0332d8efcf0b4d2d02a2c116"
+    },
+    {
+      "path": "agent/app/search_agent_v2/product_rules.py",
+      "bytes": 7386,
+      "sha256": "c1b9785b1563fd38d73ea6f3e6ad5c3ff53ffdd85d29945cc638e1f0cfc5c273"
+    },
+    {
+      "path": "agent/app/search_agent_v2/prompts.py",
+      "bytes": 12052,
+      "sha256": "d1aec6df4806f1abd6b2e080ae938b9d7004a6521d19c0e3c2bf86dfa6bcd301"
+    },
+    {
+      "path": "agent/app/search_agent_v2/purchase_history.py",
+      "bytes": 4973,
+      "sha256": "9bbde8192f1c16eee54d9d81d698a03a4a28c34b61834b923b599c72602d7aae"
+    },
+    {
+      "path": "agent/app/search_agent_v2/quote_trace.py",
+      "bytes": 1155,
+      "sha256": "655e6d082d25f46bb0c468a400792723441c113f484ea2b790aea270e8a0022a"
+    },
+    {
+      "path": "agent/app/search_agent_v2/ranking.py",
+      "bytes": 1747,
+      "sha256": "04f5bf3e5b71e50a3326d4ac7da7791b416c36129a9745efb0c59895b7ea7bc5"
+    },
+    {
+      "path": "agent/app/search_agent_v2/regression.py",
+      "bytes": 9417,
+      "sha256": "0d09a18f31f00b6844c0f3f873ef0813bec94235195fe9f13cf36bc997192a72"
+    },
+    {
+      "path": "agent/app/search_agent_v2/requirements.py",
+      "bytes": 30953,
+      "sha256": "c330570b37b8ce39e4a0672c03e75643d2b10d2ca2480c397aed06de198c510b"
+    },
+    {
+      "path": "agent/app/search_agent_v2/runtime.py",
+      "bytes": 38699,
+      "sha256": "d2887b5b51d4e9c40c4a58e9c5ba5aed9e5a1dc8c051cbed9f351bbaa8ddb625"
+    },
+    {
+      "path": "agent/app/search_agent_v2/schemas.py",
+      "bytes": 9994,
+      "sha256": "7b7ce9ce8f75e35db3f59673023bbe59d7190bbbf9f66c527c958e9bb37fa83b"
+    },
+    {
+      "path": "agent/app/search_agent_v2/skills.py",
+      "bytes": 3961,
+      "sha256": "d9f880f63c9234383721b3549fcd922a6932392bcd6eff8be963c2184b5198bb"
+    },
+    {
+      "path": "agent/app/search_agent_v2/telemetry.py",
+      "bytes": 4896,
+      "sha256": "54bba587efa4d9ca2177a7351c6216069a958bafd29db0701d50244dfe1b18d6"
+    },
+    {
+      "path": "agent/app/search_agent_v2/tool_cache.py",
+      "bytes": 2081,
+      "sha256": "710a2bd37edec7c3d354cd5ad1c7aa9c3b9e0211cd6feb0a34aca4eccdac135b"
+    },
+    {
+      "path": "agent/app/search_agent_v2/tool_worker.py",
+      "bytes": 8504,
+      "sha256": "97fc676dbe4e537009a046328e346a8c479f34c707ed3f47a68d153a000b9337"
+    },
+    {
+      "path": "agent/app/search_agent_v2/turn_trace.py",
+      "bytes": 23120,
+      "sha256": "b691c910be584ae4c17bfb6ed35e03b1e2b1cf91f77fa0e74fca83deefcfce9a"
+    },
+    {
+      "path": "agent/app/search_agent_v2/verify.py",
+      "bytes": 2556,
+      "sha256": "03d707c80918d77b5b480793163a7c1a5c93156b1ddcf966eb59564b71ca0fc9"
+    },
+    {
+      "path": "agent/app/search_agent_v2/warmup.py",
+      "bytes": 2749,
+      "sha256": "8da44b2fcd9c97e589fbd328e149b0979fa8dcb771a1f8ad53431ae813acd06a"
+    },
+    {
+      "path": "agent/app/search_agent_v2/worker_pool.py",
+      "bytes": 5383,
+      "sha256": "a3a6bc1749682cf677fe12cefec2202d3c3b485eba646528212ce884110dba44"
+    },
+    {
       "path": "agent/app/session_memory.py",
       "bytes": 6085,
       "sha256": "610a541e2db1bd93035fb43df1a6c123ccbb710fae461b237c416dee014c38b3"
     },
     {
       "path": "agent/app/settings.py",
-      "bytes": 22028,
-      "sha256": "0525060ae202d21dfbb5c6e18b8846ffcfc330e54710606bc80368c15581797a"
+      "bytes": 22150,
+      "sha256": "069aeb9fbb1782860023bf90223b5810c4559119ecf6f87fe73e54407a573e3a"
     },
     {
       "path": "agent/app/shop_entity.py",
@@ -1114,8 +1399,8 @@
     },
     {
       "path": "agent/app/task_state.py",
-      "bytes": 42057,
-      "sha256": "69d20f3238e4b296abb1b5ec6fe655e60a1edb7f45ac3c8c88d6289828b9006c"
+      "bytes": 42983,
+      "sha256": "0e3557f510bd85572c46cc8704d9797708ec4a8bf3456832ea94777c24cc407b"
     },
     {
       "path": "agent/app/task_state_output_contract.py",
@@ -1154,8 +1439,8 @@
     },
     {
       "path": "agent/app/transaction_agent/runtime.py",
-      "bytes": 8346,
-      "sha256": "ba65a6aeb2b6262f1b33df8d6beaaf1b4931c6d4558e25be8dac5f63f9023015"
+      "bytes": 8408,
+      "sha256": "fbe314058dccf3a1e45a5ee38caf2821ef617d9df21fcaa3f867c081051f1a9b"
     },
     {
       "path": "agent/app/transport_resolver.py",
@@ -8554,8 +8839,8 @@
     },
     {
       "path": "agent/pyproject.toml",
-      "bytes": 1083,
-      "sha256": "affdec3559615200bd6564cc73bd23c2da398b0e05233396dab9ee5fe846b81e"
+      "bytes": 1109,
+      "sha256": "0ad3b76b067db185388a53bc3eac3da013ade5b32ff6308a6eaaf4d80d3c3dad"
     },
     {
       "path": "agent/rag/corpus/merchant_reviews.json",
@@ -9373,6 +9658,11 @@
       "sha256": "60acbfc58d7f4217990adcc76603deb71d54895e9490150b1d28146515e6cad2"
     },
     {
+      "path": "agent/skills/phone-buying-guide/SKILL.md",
+      "bytes": 1134,
+      "sha256": "e341fd1f839fde041f33f746b151e88a8c6de2b701db61d7a2a344957eea2a0c"
+    },
+    {
       "path": "agent/tests/__init__.py",
       "bytes": 1,
       "sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b"
@@ -9469,8 +9759,8 @@
     },
     {
       "path": "agent/tests/test_backend_observer.py",
-      "bytes": 8066,
-      "sha256": "6eae7e4bf73a0064d6779063a8c1006f01b6dde83f71d5275836848023611238"
+      "bytes": 9486,
+      "sha256": "df0fe4e8b5874b97c2ada151dbc1fabccd7e91f48e8729259486d0b066334770"
     },
     {
       "path": "agent/tests/test_beijing_localization.py",
@@ -9599,8 +9889,8 @@
     },
     {
       "path": "agent/tests/test_chat_recovery_repairs.py",
-      "bytes": 12675,
-      "sha256": "26de68e575ea8e3288086ea08ba7e122adfdc84c06280327c3e2e9e83dcb44bd"
+      "bytes": 12100,
+      "sha256": "906b71f41e8854d65508b960a55362b3c399d9fd61b99fb895dae38500d9dfc8"
     },
     {
       "path": "agent/tests/test_checkpoint_recovery_inbox_v2.py",
@@ -9611,6 +9901,11 @@
       "path": "agent/tests/test_claude_collaboration_protocol.py",
       "bytes": 7662,
       "sha256": "c371ede06325cc073cc1c2e7e66863746060df17edb620dabbd4d15e1ea8063e"
+    },
+    {
+      "path": "agent/tests/test_commerce_app_boundary.py",
+      "bytes": 786,
+      "sha256": "3e322c5c32d75f9e2e702862104d9b5d80749eb6f9344eb5e297f50ba8dbabeb"
     },
     {
       "path": "agent/tests/test_commerce_benchmark_v1.py",
@@ -9629,13 +9924,13 @@
     },
     {
       "path": "agent/tests/test_commerce_demo_api.py",
-      "bytes": 6825,
-      "sha256": "ea43f14c8720dc8f3af71653f4c0c64ac59ec2d00c780125088359a360065683"
+      "bytes": 7065,
+      "sha256": "d2b96713fb545d843a7cea17bef1ea22b0c5f83710addf56fdba7c5e92f19a2a"
     },
     {
       "path": "agent/tests/test_commerce_demo_orders.py",
-      "bytes": 13122,
-      "sha256": "e8eb96197153b5b5b4314c5155076d86264d65b71084799c0d690ec68078995e"
+      "bytes": 4994,
+      "sha256": "6032cbcd979d2884bb25c6283778dcbfe94767a9da401c4d89c84c410036e78a"
     },
     {
       "path": "agent/tests/test_commerce_pilot_96.py",
@@ -9644,8 +9939,8 @@
     },
     {
       "path": "agent/tests/test_commerce_session_refresh.py",
-      "bytes": 7477,
-      "sha256": "f2a1d4ba22f0f9145b02d50d9dc056cda6f9098b9ebb26b5014731bf1b85bab6"
+      "bytes": 2547,
+      "sha256": "99fe826affeccd1bcb8e4b4204743b3af47a85be6a8525e837e5639e23cfb4bc"
     },
     {
       "path": "agent/tests/test_commerce_sse.py",
@@ -9659,8 +9954,8 @@
     },
     {
       "path": "agent/tests/test_commerce_workspace.py",
-      "bytes": 19281,
-      "sha256": "8983ca31e63ac57585f6afaa4ee94b12455d437050ef73ce405b02bb086f4bde"
+      "bytes": 19459,
+      "sha256": "a5fbad1d944aa0d9c5bd8feda76fbbab12abe396b8fdf9409e8f1c6bb48de45c"
     },
     {
       "path": "agent/tests/test_context_compiler_provider_paired_v1.py",
@@ -9814,8 +10109,8 @@
     },
     {
       "path": "agent/tests/test_ecommerce_transactions.py",
-      "bytes": 2920,
-      "sha256": "c9cbb57a65b44fac0033e8bd5dfcab8325e180897c252938614132b6c8ffa8af"
+      "bytes": 3052,
+      "sha256": "89076ed643bfebf0aa29b0d371e4294838ce0a230b1d6939d26b9a63d8e7eda0"
     },
     {
       "path": "agent/tests/test_ecommerce_two_stage_search.py",
@@ -9851,6 +10146,11 @@
       "path": "agent/tests/test_finalize_track_b_used_phone_ai_judged_pilot.py",
       "bytes": 8198,
       "sha256": "8b46cf0e03b5e17a9dc61a8cfc78003a2c0ac3a6292c149fbf07809abe39c82b"
+    },
+    {
+      "path": "agent/tests/test_flash_sale_actions.py",
+      "bytes": 1572,
+      "sha256": "fa96b21a0e59d1806be2a7db05287fa716e8bf1c3055e9685c5e9ea0494c4531"
     },
     {
       "path": "agent/tests/test_fulfillment_contract.py",
@@ -9946,6 +10246,11 @@
       "path": "agent/tests/test_itemcf_similarity.py",
       "bytes": 2688,
       "sha256": "9cfde77a9cd3e2758c78f32591c3d87cc8db286bccaf347e3f77d8b65a4b2085"
+    },
+    {
+      "path": "agent/tests/test_java_transaction_adapter.py",
+      "bytes": 4262,
+      "sha256": "499bc81fc72da1505139ae665e197fd865e8e8afa0fecd051b9a445c79cd972a"
     },
     {
       "path": "agent/tests/test_knowledge_equivalence.py",
@@ -10874,8 +11179,8 @@
     },
     {
       "path": "agent/tests/test_transaction_agent_runtime.py",
-      "bytes": 19901,
-      "sha256": "3cdf3770a45d2c8333a55c25d74c55a5c9ca213c02276a41e53cc0221fc55a92"
+      "bytes": 1795,
+      "sha256": "ad09c6c29bfa22193580983695be9861422baf0b74a7a7abdaa94241a0ae37bf"
     },
     {
       "path": "agent/tests/test_transaction_capabilities.py",
@@ -10884,8 +11189,8 @@
     },
     {
       "path": "agent/tests/test_transaction_command_recovery_redis.py",
-      "bytes": 4132,
-      "sha256": "06c6defd7fdb43a2e111b60f0d6404df7109652f1d2e7a3c5bc25a2688f6b014"
+      "bytes": 3117,
+      "sha256": "7e00216042b08c12d404c3ec032fffac47441a824d3c65c674af8d91858f3f7b"
     },
     {
       "path": "agent/tests/test_translated_yelp_reindex.py",
@@ -11209,8 +11514,8 @@
     },
     {
       "path": "backend-gateway/src/main/java/com/example/locallife/gateway/GatewayRateLimitFilter.java",
-      "bytes": 4454,
-      "sha256": "a3e2c8c59503b117a89a8ccbaac7d4f8d9111f86140935ed2e646c144c883499"
+      "bytes": 4563,
+      "sha256": "1dff77d6a3709dac83e080ae4560d737a6d59870d2338ed784817c3c369a44fd"
     },
     {
       "path": "backend-gateway/src/main/java/com/example/locallife/gateway/GatewayRateLimitProperties.java",
@@ -11219,8 +11524,13 @@
     },
     {
       "path": "backend-gateway/src/main/java/com/example/locallife/gateway/GatewaySecurityConfiguration.java",
-      "bytes": 6625,
-      "sha256": "d11cf6ca90fa7ef9cc1ca95ce2f955e190787d80db8743e82fb18f070771231b"
+      "bytes": 6694,
+      "sha256": "0cacab0dd47c5ef5863acdaa14241acf79368d89e9181060ce4fca583005e635"
+    },
+    {
+      "path": "backend-gateway/src/main/java/com/example/locallife/gateway/LegacyLocalLifeRoutes.java",
+      "bytes": 621,
+      "sha256": "18382814ab86534955b5ac822497a03255b10c45a84c55253d70b063103a45b3"
     },
     {
       "path": "backend-gateway/src/main/java/com/example/locallife/gateway/ReactiveSlidingWindowRateLimiter.java",
@@ -11229,28 +11539,28 @@
     },
     {
       "path": "backend-gateway/src/main/resources/application-microservices.yml",
-      "bytes": 1297,
-      "sha256": "841b6b201ac1cd431c15219006731bfad932e2ed2d47834f697a4f769b0c10d5"
+      "bytes": 2234,
+      "sha256": "b21b2a1d0aebceb75c63029c991808dd2c20540612ed3abc0364b00b78d1c52e"
     },
     {
       "path": "backend-gateway/src/main/resources/application.yml",
-      "bytes": 1392,
-      "sha256": "a996253ff0716014a58c29d06df527eae6fb9bedc7357b08cc50d780a187ae8b"
+      "bytes": 2412,
+      "sha256": "6f8d1f96076ca7f4749d722940644628d5d34eed294ed8e8cf68024644da61bf"
     },
     {
       "path": "backend-gateway/src/test/java/com/example/locallife/gateway/GatewayRateLimitEnabledContextTests.java",
-      "bytes": 789,
-      "sha256": "3cdc0a6a6f8a62acc68974e27362cc098a2e5f7248ccfe38bcebce375a37861d"
+      "bytes": 1257,
+      "sha256": "67a0e21fcc2771406edc2e238d82671f10f3bab0ab44341da2ff29ec58303fa7"
     },
     {
       "path": "backend-gateway/src/test/java/com/example/locallife/gateway/GatewayRateLimitFilterTests.java",
-      "bytes": 1925,
-      "sha256": "44848d38ec0ef5955550d6cbeb3cc89b20211fd3b38862f893e334a2522e2b25"
+      "bytes": 2723,
+      "sha256": "18405f7e64f389e4c99dc0be8344615952c674c637e166434ed752070fd525b3"
     },
     {
       "path": "backend-gateway/src/test/java/com/example/locallife/gateway/GatewayRouteAndSecurityTests.java",
-      "bytes": 3869,
-      "sha256": "612ae89311c897dd3ff5d199ad1491a008fc2c83b0ac44f5782fbe407e6bd3f3"
+      "bytes": 4578,
+      "sha256": "ffb6cd82e0d110030ed73e8f30dd0d0de2de93758c5e9fa1ca66c83605fbbb5c"
     },
     {
       "path": "backend-inventory/.dockerignore",
@@ -11264,28 +11574,33 @@
     },
     {
       "path": "backend-inventory/pom.xml",
-      "bytes": 1859,
-      "sha256": "59c38d7b46c77403348276c7bcb214e0953249fbf38f48d4d0db82ba7706d299"
+      "bytes": 2108,
+      "sha256": "66a304a52ed94dbf0e05c44e6e3fceb7ba6d4710bf08931b1a78c36dfd436747"
+    },
+    {
+      "path": "backend-inventory/src/main/java/com/example/inventoryservice/FlashReserveMessaging.java",
+      "bytes": 5393,
+      "sha256": "b498e164a5ae4cb0636432c69bff27cd6227331b92b76ba7fd43cacfa62b835d"
     },
     {
       "path": "backend-inventory/src/main/java/com/example/inventoryservice/InternalIdentityFilter.java",
-      "bytes": 2128,
-      "sha256": "b5ce27c8b02859a639cfbc7269f5e91126b27cc05029bb3a9cd830683a58924c"
+      "bytes": 3458,
+      "sha256": "b33b912b49c67ed349982b976a54bdd81d9e659b8f0690a99205fc1e324c0c45"
     },
     {
       "path": "backend-inventory/src/main/java/com/example/inventoryservice/InventoryApplication.java",
-      "bytes": 324,
-      "sha256": "0edc3886c3d55da243490201ee82ed3faa6917768430c53042dfbc5f7c907526"
+      "bytes": 409,
+      "sha256": "db88f27f73637821564d779d913a37327f8b9a0a3630e0d0783b2665c60dc5df"
     },
     {
       "path": "backend-inventory/src/main/java/com/example/inventoryservice/InventoryCommands.java",
-      "bytes": 13379,
-      "sha256": "41339417362640975e4c77944b389ee4e92b27222ecea10658e44ac8ce89accf"
+      "bytes": 14209,
+      "sha256": "9bac1103a9021e91445ef1673d3f0cb03ec9f6d810993ee4e4162cacdd61ef90"
     },
     {
       "path": "backend-inventory/src/main/java/com/example/inventoryservice/InventoryController.java",
-      "bytes": 1472,
-      "sha256": "483be73946be7e755e3a5cda869e99a5706c46c4e7bbdbe2ebf5194307737da7"
+      "bytes": 1992,
+      "sha256": "b5cc5777c45f67f58a803d56c6be4002949aa1d70bc023414bac6241c2192cf4"
     },
     {
       "path": "backend-inventory/src/main/java/com/example/inventoryservice/InventoryProtocol.java",
@@ -11293,9 +11608,19 @@
       "sha256": "91d30974318b1cfcaba5ac60042e659539712fd874f4d15ca98f4c8b87e8cb97"
     },
     {
+      "path": "backend-inventory/src/main/java/com/example/inventoryservice/InventoryXaDataSource.java",
+      "bytes": 1819,
+      "sha256": "ae5baf213075d4615c89e3e28d09ba61bbe12999045c7901abf4bcb602e205fa"
+    },
+    {
+      "path": "backend-inventory/src/main/java/com/example/inventoryservice/MysqlNativeXaDataSourceProxy.java",
+      "bytes": 1519,
+      "sha256": "1725d9367eb457af56e2c49f0630f8ff561486460e359eb7cf91921ae4553ea8"
+    },
+    {
       "path": "backend-inventory/src/main/resources/application.yml",
-      "bytes": 701,
-      "sha256": "666f473b7147dd90cd169b7e809d89992657a6bc078cb01a9ce8024be9aae047"
+      "bytes": 1694,
+      "sha256": "454ada5f93700851c3e16bc2c1199a452eac501e92438b77f4efaae1a3ba5add"
     },
     {
       "path": "backend-inventory/src/main/resources/db/migration/V1__owned_inventory.sql",
@@ -11308,9 +11633,19 @@
       "sha256": "29b171296aea38abff36a0572adaa2f0b439a832c6bf5e1d44ccb12a731606ee"
     },
     {
+      "path": "backend-inventory/src/test/java/com/example/inventoryservice/FlashReserveMessagingTest.java",
+      "bytes": 4882,
+      "sha256": "d66c883067d17d5ae29a8e15e269a8a7fc0e6e13e3ce101f012b068b0722b57d"
+    },
+    {
       "path": "backend-inventory/src/test/java/com/example/inventoryservice/InventoryProtocolTest.java",
       "bytes": 1796,
       "sha256": "962b01bd913aa1f0b151296c917baf08d0d79294b167122c541a11c9250dcf8d"
+    },
+    {
+      "path": "backend-inventory/src/test/java/com/example/inventoryservice/InventoryXaIdentityTest.java",
+      "bytes": 2846,
+      "sha256": "736690b462cc06864e8d62448b9327ad37a6227a464c79016fdefa0bb7787829"
     },
     {
       "path": "backend-inventory/src/test/java/com/example/inventoryservice/ReturnedInventoryIntegrationTest.java",
@@ -11339,8 +11674,8 @@
     },
     {
       "path": "backend/pom.xml",
-      "bytes": 9228,
-      "sha256": "95ba05b21a1f80f530156da6f97b049097bab7246f8a3982101253a20942d35f"
+      "bytes": 9384,
+      "sha256": "6ac0b80c82436bc799c648f48f1bbad2dddfed2b4522a23b627b0c90b038e99d"
     },
     {
       "path": "backend/settings.xml",
@@ -11354,8 +11689,8 @@
     },
     {
       "path": "backend/src/main/java/com/example/locallife/LocalLifeApplication.java",
-      "bytes": 499,
-      "sha256": "372c45ace5125b9201f09f68501470b3432a9984cf261ac3b79cae96b44f9243"
+      "bytes": 1384,
+      "sha256": "be13355555ea71caa685cac19ebbbf88018d9228041ff90aa2c4f1574303815f"
     },
     {
       "path": "backend/src/main/java/com/example/locallife/behavior/CreateUserBehaviorRequest.java",
@@ -11393,9 +11728,64 @@
       "sha256": "7affc79ab3be68de538b9e181a04d9718020db4b8c7366edd1f17243001b257d"
     },
     {
+      "path": "backend/src/main/java/com/example/locallife/browsercommerce/AgentTransactionController.java",
+      "bytes": 3312,
+      "sha256": "10dcbaa6161b97452fac25fd467d0ccef98e478427a90a7532842485611ef11d"
+    },
+    {
+      "path": "backend/src/main/java/com/example/locallife/browsercommerce/BrowserBusinessController.java",
+      "bytes": 11732,
+      "sha256": "29bccaed505b98c81d92356d1ea9aa2953b4ce354a345ee11ce2d3325e2f4a0a"
+    },
+    {
+      "path": "backend/src/main/java/com/example/locallife/browsercommerce/BrowserCallObservation.java",
+      "bytes": 8130,
+      "sha256": "28da22f554aedfd2aee9fad4220625913b376d19091fea738157b5e293dd4838"
+    },
+    {
+      "path": "backend/src/main/java/com/example/locallife/browsercommerce/BrowserCheckoutController.java",
+      "bytes": 3380,
+      "sha256": "304d2960e201c65f898b7dcf8e5f0f0ff74384d01a30e7c92ae3563ff19f146e"
+    },
+    {
+      "path": "backend/src/main/java/com/example/locallife/browsercommerce/BrowserTraceController.java",
+      "bytes": 730,
+      "sha256": "1d571bd32ef07444b6d5378ed71b462b5141db92e506cafb5223e500d499b16d"
+    },
+    {
+      "path": "backend/src/main/java/com/example/locallife/browsercommerce/BrowserTransactionController.java",
+      "bytes": 2877,
+      "sha256": "f3004d2b16e3c1b9a1e192a59ac9f91b56dcc0edb0f245e8b4fbff90af3b0ad6"
+    },
+    {
+      "path": "backend/src/main/java/com/example/locallife/browsercommerce/TransactionBackendClient.java",
+      "bytes": 4806,
+      "sha256": "5dd771ef605bce1af1d654f5bdf47b0c34f0866304da46dbd6407d11843f43ad"
+    },
+    {
+      "path": "backend/src/main/java/com/example/locallife/browsercommerce/TransactionCommandExceptionHandler.java",
+      "bytes": 704,
+      "sha256": "cb589e0875d50cdc5337902c5a59a7d03dc7239bbfa7601719ea854af04d3af9"
+    },
+    {
+      "path": "backend/src/main/java/com/example/locallife/browsercommerce/TransactionCommandService.java",
+      "bytes": 17276,
+      "sha256": "2136ebf754e8390e083835343997f521343e2f6fafc8df6fac864eb97926b2e0"
+    },
+    {
+      "path": "backend/src/main/java/com/example/locallife/browsercommerce/TransactionCommandStore.java",
+      "bytes": 3547,
+      "sha256": "385505b1fad8efd836458db41ef2f9c96c8569cefde90bff847016a9338d0ad8"
+    },
+    {
       "path": "backend/src/main/java/com/example/locallife/catalogcontract/CommerceCatalogReadService.java",
-      "bytes": 5227,
-      "sha256": "75eda5d6c44887f778b3f59ad560aa2ad593c460c48e01295f5578da0ece918d"
+      "bytes": 3884,
+      "sha256": "074a74553f5e1db5dc07aaa86f1f40e4c957152027f1fb83eb6b639ac714ca30"
+    },
+    {
+      "path": "backend/src/main/java/com/example/locallife/catalogcontract/LegacyLocalDealCatalog.java",
+      "bytes": 1436,
+      "sha256": "feead6ebe98cb3794167ba82dc2306cb843293fb307353a7c6dc487a3a391498"
     },
     {
       "path": "backend/src/main/java/com/example/locallife/catalogcontract/LocalCommerceCatalogPort.java",
@@ -11424,8 +11814,8 @@
     },
     {
       "path": "backend/src/main/java/com/example/locallife/common/GlobalExceptionHandler.java",
-      "bytes": 3156,
-      "sha256": "84fc6ba4c381f0184b40b4c2e2f18f0e799711d3fed63bd961132951e38a38f3"
+      "bytes": 3519,
+      "sha256": "d81383f0fef717d0b6bc95e364eff3dbc7b8c7b9ab53274040345a6d9ba92c55"
     },
     {
       "path": "backend/src/main/java/com/example/locallife/common/InvalidBusinessStateException.java",
@@ -11444,8 +11834,8 @@
     },
     {
       "path": "backend/src/main/java/com/example/locallife/deployment/DeploymentBoundaryFilter.java",
-      "bytes": 4113,
-      "sha256": "57c280a8d50ab51f76ad02e3c37b662e3ea6daefa380a374310278ee4c67526e"
+      "bytes": 4448,
+      "sha256": "13fc4de1bf6342da6ce9f8fbba058f6e2f12943071d99f240d3d94e84899023c"
     },
     {
       "path": "backend/src/main/java/com/example/locallife/deployment/DeploymentConfiguration.java",
@@ -11469,8 +11859,8 @@
     },
     {
       "path": "backend/src/main/java/com/example/locallife/diagnostics/BackendTrace.java",
-      "bytes": 4313,
-      "sha256": "675f3831c1b0d26972ddddd714cf40bb3b7e9ef9bac35ded4c4f5455d168834e"
+      "bytes": 5852,
+      "sha256": "0e6384ab5769074637eb063e6c6b216a9d56ede278338cbc4cfeec0f1f3160a3"
     },
     {
       "path": "backend/src/main/java/com/example/locallife/diagnostics/BackendTraceAspect.java",
@@ -11484,8 +11874,8 @@
     },
     {
       "path": "backend/src/main/java/com/example/locallife/diagnostics/BackendTraceFilter.java",
-      "bytes": 2532,
-      "sha256": "348d928428a181471c1c93c27e2466cbe4398851339459f6e03ef345a50a302a"
+      "bytes": 2812,
+      "sha256": "26b61e8600647f6ee384a37fea6d7ef949af4002cb283f045c62b1db1bee648d"
     },
     {
       "path": "backend/src/main/java/com/example/locallife/diagnostics/BackendTraceSource.java",
@@ -11514,8 +11904,8 @@
     },
     {
       "path": "backend/src/main/java/com/example/locallife/flashsale/FlashSaleCampaignReconciler.java",
-      "bytes": 2310,
-      "sha256": "51afa92c576dd879a615421c9ecd53852b0374ae8a2efa99238bf591249e31e8"
+      "bytes": 2741,
+      "sha256": "5022565ee7a86e4dee00e5e8c2dda6de12a5e7cbf096f0299807e82c4dea38a4"
     },
     {
       "path": "backend/src/main/java/com/example/locallife/flashsale/FlashSaleConcurrencyMetrics.java",
@@ -11524,13 +11914,13 @@
     },
     {
       "path": "backend/src/main/java/com/example/locallife/flashsale/FlashSaleConfiguration.java",
-      "bytes": 292,
-      "sha256": "3db1d50bf1fdfca91da629504c0c3de6dae49f381f0cececd3d95f425c738252"
+      "bytes": 565,
+      "sha256": "0dfadedf0cc71fdfdf3317bfde981a97d6eb52f7c499acc90531120e299d06c8"
     },
     {
       "path": "backend/src/main/java/com/example/locallife/flashsale/FlashSaleController.java",
-      "bytes": 2547,
-      "sha256": "9b4a4c228b87f590c8429ee7cc63bcd8b1ac1908b424b7bab594b64a17b7338c"
+      "bytes": 2551,
+      "sha256": "9b0ebf1c0defd118fc105c7088f6601dfdac0d9c308041c38189ad65eb997af9"
     },
     {
       "path": "backend/src/main/java/com/example/locallife/flashsale/FlashSaleFaultProbe.java",
@@ -11538,9 +11928,19 @@
       "sha256": "75284fff670de1c3523595f5b24b6035a744f907d52d2e2b3653119949935f65"
     },
     {
+      "path": "backend/src/main/java/com/example/locallife/flashsale/FlashSaleInventory.java",
+      "bytes": 2859,
+      "sha256": "aaf859d4ce0196425b200e8e61c7b9d0d0b765542f6e6bfea42a7365d21e9fe7"
+    },
+    {
+      "path": "backend/src/main/java/com/example/locallife/flashsale/FlashSaleLifecycleStore.java",
+      "bytes": 1921,
+      "sha256": "8a31bbdf200521f97274864e4498c4e53894d6cd345d2d59ece4bacdbb8ec4a2"
+    },
+    {
       "path": "backend/src/main/java/com/example/locallife/flashsale/FlashSaleMapper.java",
-      "bytes": 7224,
-      "sha256": "4c10f44bd5e60cb424457dab10122ebae9c39f3f34e75f8bc0c211e5a08ff36f"
+      "bytes": 7718,
+      "sha256": "88c1fdcc91e240de66a620bfd4c321a93c01ca97c0b7cbd336302ebc3d3b4052"
     },
     {
       "path": "backend/src/main/java/com/example/locallife/flashsale/FlashSaleOrder.java",
@@ -11548,9 +11948,24 @@
       "sha256": "c615d1cb1c944a6ae783d44d6899319c8a9f18dab2b6b562722dca856dbbf68c"
     },
     {
+      "path": "backend/src/main/java/com/example/locallife/flashsale/FlashSaleOrderActionController.java",
+      "bytes": 1673,
+      "sha256": "9ba0bdbde49a2f0014f6b255c7946b6d760036ad39e2d2b3b4d2fd9da2f0b8e4"
+    },
+    {
+      "path": "backend/src/main/java/com/example/locallife/flashsale/FlashSaleOrderLifecycle.java",
+      "bytes": 7071,
+      "sha256": "52894aaf5164563fbd39d91a3af5e79ba67fd6ba5f8d6bd7b61e50f1edc924ee"
+    },
+    {
       "path": "backend/src/main/java/com/example/locallife/flashsale/FlashSaleOrderPersistenceService.java",
-      "bytes": 3873,
-      "sha256": "8b2549865b35d30810e82ed27edb46fe0434b6a9e01a7f571cdf4ee53e5ca08a"
+      "bytes": 6897,
+      "sha256": "e65b006eaac03cbfe768579f386e207a6aaa10471fb25787f6218c595a17e52d"
+    },
+    {
+      "path": "backend/src/main/java/com/example/locallife/flashsale/FlashSaleOrderView.java",
+      "bytes": 557,
+      "sha256": "fa31efdfa52e4f7106404c483c27f64f24235853afb291f40294f636f90f2f4f"
     },
     {
       "path": "backend/src/main/java/com/example/locallife/flashsale/FlashSaleProperties.java",
@@ -11564,33 +11979,48 @@
     },
     {
       "path": "backend/src/main/java/com/example/locallife/flashsale/FlashSaleRedisGateway.java",
-      "bytes": 6164,
-      "sha256": "4cd620318115d14652bb19341a91cca60f87b29990a4be9ffa49b618eb99cc15"
+      "bytes": 6467,
+      "sha256": "2716775e27ff9bc8a87a1501be6fda49921dfb49b46187fb003cdd7efaad2565"
     },
     {
       "path": "backend/src/main/java/com/example/locallife/flashsale/FlashSaleRequestRecovery.java",
-      "bytes": 3164,
-      "sha256": "eb96c17569a12bf7b41433c9ecbace773f15363fe2dc7f48fbc658eeaa1a7f1a"
+      "bytes": 3030,
+      "sha256": "a084ee8362dd9cae40c2a7e49b21c6cc573d3fb50a915826ddcca58f5bf1c2b3"
     },
     {
       "path": "backend/src/main/java/com/example/locallife/flashsale/FlashSaleRequestStore.java",
-      "bytes": 4015,
-      "sha256": "1d8eafe21dec7a2ac82c5b7a69f1070a186b0947d5c813640c2f62e5773ea9e1"
+      "bytes": 5798,
+      "sha256": "c9a1113b27b2ed9096bdbb14848a47f1250e4613b905f8fa3228f053ce655ab1"
     },
     {
       "path": "backend/src/main/java/com/example/locallife/flashsale/FlashSaleRocketMq.java",
-      "bytes": 8627,
-      "sha256": "6e0beda1eeb94b3185d6e177b4d1e5c7c680487a533e514e2c0bcc5f0f60de9e"
+      "bytes": 8563,
+      "sha256": "b58f6203e9dcc9fff545044bfb218fbe8c94e52f911c280278989fc67808d04e"
     },
     {
       "path": "backend/src/main/java/com/example/locallife/flashsale/FlashSaleService.java",
-      "bytes": 5391,
-      "sha256": "16975bebd3e29f5fd3e56e4c8e149898403cce8de86e1a34fb0b7227594d90e6"
+      "bytes": 6730,
+      "sha256": "f95c376c904ea175cfec0bf13008abf4e2687fe2a95b1f77234bb1b45e440ce3"
+    },
+    {
+      "path": "backend/src/main/java/com/example/locallife/flashsale/FlashSaleStockReservations.java",
+      "bytes": 5430,
+      "sha256": "e8f4bbaae0f353c0e73496a7c3f6f9a2919bca8be4c268e48f65fda2c8a52cd9"
+    },
+    {
+      "path": "backend/src/main/java/com/example/locallife/flashsale/FlashSaleStockRocketMq.java",
+      "bytes": 6977,
+      "sha256": "3eb08843b9cd230b0d03c1e956bd62127ad9035280469305f64f41931e0b089e"
+    },
+    {
+      "path": "backend/src/main/java/com/example/locallife/flashsale/FlashSaleStockTransport.java",
+      "bytes": 94,
+      "sha256": "cb9c38f73716d588fbc0990eada789f7971215a495878e6f756d8b3754eb72e3"
     },
     {
       "path": "backend/src/main/java/com/example/locallife/flashsale/FlashSaleStreamConsumer.java",
-      "bytes": 10908,
-      "sha256": "0a73557cfc162ab519f71f22adc532bf4b484c9ca3a1df0cbf8e3949fef147a9"
+      "bytes": 10827,
+      "sha256": "173a1a6ff51e1ae654d960cea59fbe9fde36047bb4f1de26ae54bb4444929574"
     },
     {
       "path": "backend/src/main/java/com/example/locallife/fulfillment/FulfillmentClaims.java",
@@ -11609,8 +12039,8 @@
     },
     {
       "path": "backend/src/main/java/com/example/locallife/fulfillment/FulfillmentDeadLetters.java",
-      "bytes": 2858,
-      "sha256": "4e7f098e2a770e711448154027d765844e53765e28632873317dea617cfd0fdf"
+      "bytes": 3269,
+      "sha256": "53210899c9f86889ef187e5e7c622de0582091dad46384dfdea9ab71b6176e7a"
     },
     {
       "path": "backend/src/main/java/com/example/locallife/fulfillment/FulfillmentEvents.java",
@@ -11619,13 +12049,13 @@
     },
     {
       "path": "backend/src/main/java/com/example/locallife/fulfillment/FulfillmentKafkaConfiguration.java",
-      "bytes": 1816,
-      "sha256": "63d8cd3d33b180e87886b79c9feaa239122667401dd9de5b9927afd0421f8ff4"
+      "bytes": 1895,
+      "sha256": "bb51540044f7a05fe24a6a04149d0734769e12b03db7d23887530817277e4638"
     },
     {
       "path": "backend/src/main/java/com/example/locallife/fulfillment/FulfillmentKafkaConsumer.java",
-      "bytes": 1237,
-      "sha256": "a154336e75ba0078724e8093c2445927b1340b1c24e6dcae698bc803140961df"
+      "bytes": 1316,
+      "sha256": "d108a2fb2d4f58bbc510322c8c108a00a130cb502b072fc88ccb21428ba6e089"
     },
     {
       "path": "backend/src/main/java/com/example/locallife/fulfillment/FulfillmentLifecycle.java",
@@ -11684,8 +12114,8 @@
     },
     {
       "path": "backend/src/main/java/com/example/locallife/identity/AuthController.java",
-      "bytes": 1568,
-      "sha256": "1078b9b228a45f393e9b587ae607d5ae2bca6362736638add5bd11ae0cb92a20"
+      "bytes": 1715,
+      "sha256": "b7d35cb8eff6a50b018629d515e2b9c3c5bc81dd54c83faab2ee09c71b7c57ca"
     },
     {
       "path": "backend/src/main/java/com/example/locallife/identity/AuthExceptionHandler.java",
@@ -11704,8 +12134,8 @@
     },
     {
       "path": "backend/src/main/java/com/example/locallife/identity/AuthService.java",
-      "bytes": 5050,
-      "sha256": "65d07b079c1568efe9a9a1ef17c919fd1fbbdaa1896d37f6a23af2a6d54f4393"
+      "bytes": 5285,
+      "sha256": "000b4a1728cf271d7b4195f93ff954cdc015eac6ca15d2bbcac8acea26cde700"
     },
     {
       "path": "backend/src/main/java/com/example/locallife/identity/AuthTokensResponse.java",
@@ -11723,9 +12153,39 @@
       "sha256": "640d01a3b8f0f88bd7ab74a9c5504eab21b507493fa02f23f586d906e8fe5725"
     },
     {
+      "path": "backend/src/main/java/com/example/locallife/identity/BrowserSessionController.java",
+      "bytes": 2123,
+      "sha256": "a987b722a25fe3cdf19a9c657dfb0fd76d82b07d50e4e779389f3ec05138ed33"
+    },
+    {
+      "path": "backend/src/main/java/com/example/locallife/identity/BrowserSessionExceptionHandler.java",
+      "bytes": 541,
+      "sha256": "42e6c369a06329a6383daf42a58568a9c03041609167bdba6083440e60969c11"
+    },
+    {
+      "path": "backend/src/main/java/com/example/locallife/identity/BrowserSessionFailure.java",
+      "bytes": 281,
+      "sha256": "5fc5da03496b62d63b33e4449c0c9cfe4a4b4d661589a9b01bafafcc1260cccf"
+    },
+    {
+      "path": "backend/src/main/java/com/example/locallife/identity/BrowserSessionInternalController.java",
+      "bytes": 1865,
+      "sha256": "51429f813c0c5c1cfa831ba1615e828f2f7b9a7959df84a07584ec25384daef2"
+    },
+    {
+      "path": "backend/src/main/java/com/example/locallife/identity/BrowserSessionService.java",
+      "bytes": 11618,
+      "sha256": "5d4727e100b2c05f1d9add8205261073e408f60690ab431df4398ceac191de16"
+    },
+    {
+      "path": "backend/src/main/java/com/example/locallife/identity/BrowserSessionStore.java",
+      "bytes": 3094,
+      "sha256": "bd20219288c4d7926fad62ff7d42d8d184d090c278ad38240146b0ca679e6da3"
+    },
+    {
       "path": "backend/src/main/java/com/example/locallife/identity/IdentityController.java",
-      "bytes": 969,
-      "sha256": "4309375cde154c4156c97f6ae5be693b2acfdea968b4a8da8e69dbcbf6b54ef5"
+      "bytes": 1116,
+      "sha256": "443e0cdd106da8cce0dbe42f2bbf5d633c21e3ea7f2127f3b2866896851b1c74"
     },
     {
       "path": "backend/src/main/java/com/example/locallife/identity/InMemoryRefreshTokenStore.java",
@@ -11749,8 +12209,8 @@
     },
     {
       "path": "backend/src/main/java/com/example/locallife/identity/RateLimitFilter.java",
-      "bytes": 4351,
-      "sha256": "fdb313189cf5eb75a3572a907a1773b140b8104bacd057bc24885a1fb86fbaff"
+      "bytes": 4481,
+      "sha256": "be816ee1f987d98a7698a48d0dfd23792a1761973e5a80553111a43cd02c7487"
     },
     {
       "path": "backend/src/main/java/com/example/locallife/identity/RateLimitProperties.java",
@@ -11779,8 +12239,13 @@
     },
     {
       "path": "backend/src/main/java/com/example/locallife/identity/SecurityConfiguration.java",
-      "bytes": 6651,
-      "sha256": "c247104c29296d8258561eb8768f376a6189153beb2e5b2f85a4203b663d01ee"
+      "bytes": 6791,
+      "sha256": "be4d041d0b0e28a8cb023f0a66e11264deac0c50b955de13994fc0f9fc732082"
+    },
+    {
+      "path": "backend/src/main/java/com/example/locallife/identity/SessionCredentials.java",
+      "bytes": 281,
+      "sha256": "53558acbefb1197870ef0fed71a8a9fdaa9dfa64e2d72ea93ab0085827fd8d0b"
     },
     {
       "path": "backend/src/main/java/com/example/locallife/identity/SlidingWindowRateLimiter.java",
@@ -11803,14 +12268,19 @@
       "sha256": "f467ecfeaee6b1d5fa34f7295981ac43e038f7cda09b410c1a3e94ed3dcda732"
     },
     {
+      "path": "backend/src/main/java/com/example/locallife/identity/UserServiceClient.java",
+      "bytes": 3391,
+      "sha256": "c64e4196b0998c93660a5f8cc3ab71c9ea01d7154952a27b671c4411f7979729"
+    },
+    {
       "path": "backend/src/main/java/com/example/locallife/integration/CacheInvalidationRequests.java",
       "bytes": 241,
       "sha256": "c2e28393a25e79d1233fb695d626004cacab0bbc5c93f6f258544ac7ee034b0f"
     },
     {
       "path": "backend/src/main/java/com/example/locallife/integration/DomainEventDeadLetters.java",
-      "bytes": 2507,
-      "sha256": "290e1fe8822dfdcae721945ba354fba7936ea7cf0d850fe0086e1369a9273bf7"
+      "bytes": 4046,
+      "sha256": "3fa376d8522a59dfd0806389527a6c328744e30ba0d30e9e31d52810397b6a58"
     },
     {
       "path": "backend/src/main/java/com/example/locallife/integration/DomainEventTypes.java",
@@ -11859,23 +12329,33 @@
     },
     {
       "path": "backend/src/main/java/com/example/locallife/integration/KafkaDomainEventConsumer.java",
-      "bytes": 1678,
-      "sha256": "9174c68e68c18e06633f33f933c49056cc9bf93441b019e3e7f14e9355949167"
+      "bytes": 1681,
+      "sha256": "04def8a2151be6dc4fa4b8ccf89211a4f957a3c130027f256507c069ba3a85ea"
     },
     {
       "path": "backend/src/main/java/com/example/locallife/integration/KafkaEventTransport.java",
-      "bytes": 1911,
-      "sha256": "2faa7479286cc7550c7b4673ac4afa705e2e3803003cd9823a91268fa3eeb353"
+      "bytes": 1914,
+      "sha256": "0ed2f0ea5fad255745fee031b8e55c18987393673eb526861836c354d03e86d3"
     },
     {
       "path": "backend/src/main/java/com/example/locallife/integration/KafkaFailureRecoveryConfiguration.java",
-      "bytes": 1793,
-      "sha256": "1954356cafd97d79286fef31417b90faf43a7acfda14ca9988f59003da5ff5d9"
+      "bytes": 1796,
+      "sha256": "b18e0c8c5013d9e9a507692820dcad73743ff14e7d06885aedfcdc2e1742c478"
+    },
+    {
+      "path": "backend/src/main/java/com/example/locallife/integration/KafkaRocketMigration.java",
+      "bytes": 7464,
+      "sha256": "4d69b761c29c350fb458212ace935945fb0001c80d26735f99609e1d9cb5e7f2"
+    },
+    {
+      "path": "backend/src/main/java/com/example/locallife/integration/LegacyKafkaListenersConfiguration.java",
+      "bytes": 482,
+      "sha256": "b9f11a5fe78cb9c6b58de151905ab5dc7863e63da0270c1132d547357890cc36"
     },
     {
       "path": "backend/src/main/java/com/example/locallife/integration/MessagingConfiguration.java",
-      "bytes": 364,
-      "sha256": "17b0f72ee67fe9b8f3723333ddf9879ee8ed4386fff7f5c5a71d1c609e16deaa"
+      "bytes": 351,
+      "sha256": "9314377bcb34071a7e6bd2fe692edf1b533091087bb1798d466ab7353fb11954"
     },
     {
       "path": "backend/src/main/java/com/example/locallife/integration/MessagingMetrics.java",
@@ -11884,13 +12364,18 @@
     },
     {
       "path": "backend/src/main/java/com/example/locallife/integration/MessagingProperties.java",
-      "bytes": 1501,
-      "sha256": "94e450786a6b8c3c6e77f8b7818a1ae87e07f8a0cbdf0c0ee1f061a13f46478d"
+      "bytes": 1528,
+      "sha256": "4e4296af22a4037c987016a399f2918beb5319fd2c170d719fcdc17d19512aeb"
     },
     {
       "path": "backend/src/main/java/com/example/locallife/integration/OrderAuditEventHandler.java",
       "bytes": 1096,
       "sha256": "98c6f1dffcbdba58dc2ea59baac0a4ecc7737a5169e1774286bb29c26af0206d"
+    },
+    {
+      "path": "backend/src/main/java/com/example/locallife/integration/OrderExpiryRocketMq.java",
+      "bytes": 6172,
+      "sha256": "63fbebb98d641bdaf354baeef954a9f4e90c896efd37d893f91bf7c24c6011d6"
     },
     {
       "path": "backend/src/main/java/com/example/locallife/integration/OutboxClaimService.java",
@@ -11909,8 +12394,8 @@
     },
     {
       "path": "backend/src/main/java/com/example/locallife/integration/OutboxRelay.java",
-      "bytes": 1656,
-      "sha256": "c07f2eabb1f6eb6e0bd55cf7a9195ad906e20901971b9af2c7ff84bc83bcf05a"
+      "bytes": 2340,
+      "sha256": "7d56980c8f3c4e873d20b4b6bb8ab68b43d80475bf2b2c383ee9abe0ec61ad25"
     },
     {
       "path": "backend/src/main/java/com/example/locallife/integration/OutboxService.java",
@@ -11926,6 +12411,11 @@
       "path": "backend/src/main/java/com/example/locallife/integration/ProductSearchEventService.java",
       "bytes": 1519,
       "sha256": "333bc1d2b12464d2c31eb9ed7481e5ce75cde36bbaef7e66fe752b01e7cde454"
+    },
+    {
+      "path": "backend/src/main/java/com/example/locallife/integration/RocketMqDomainEvents.java",
+      "bytes": 7171,
+      "sha256": "6f022085b9111b5e63f0045454e3453a9bb5caced3dd6a23f5efc5802374fe2b"
     },
     {
       "path": "backend/src/main/java/com/example/locallife/inventory/CreateStockRequest.java",
@@ -11954,8 +12444,8 @@
     },
     {
       "path": "backend/src/main/java/com/example/locallife/inventory/InventoryService.java",
-      "bytes": 6177,
-      "sha256": "1dbd12daa1f219ab74b3546183e4a9ea0132d3da5039498a1c9a712d20308c4f"
+      "bytes": 6803,
+      "sha256": "5578117cf9c29f353e4b95c7e1db7e55052bc5e4a4aaf584928f1bbe01e8f68d"
     },
     {
       "path": "backend/src/main/java/com/example/locallife/inventory/InventorySettlement.java",
@@ -11979,13 +12469,13 @@
     },
     {
       "path": "backend/src/main/java/com/example/locallife/inventory/remote/DistributedInventory.java",
-      "bytes": 2539,
-      "sha256": "56879c68fcad8c50b46e65c013ff2911c8cdfd9629304fc48a426f73187cd0d9"
+      "bytes": 4016,
+      "sha256": "08fa853a4a4f34a1c3ef445d138a1727ffdb161f75c45780313550d2c9ab9d10"
     },
     {
       "path": "backend/src/main/java/com/example/locallife/inventory/remote/InventoryCommandDelivery.java",
-      "bytes": 4211,
-      "sha256": "df26c04a177e4e1aa81067856822b8776bafb416a7a5adf6156a6830ace0c827"
+      "bytes": 5190,
+      "sha256": "cdcc53e0dff65501b4f45c05da95f3c4c2177b537e17d01144b854890fa5bfa1"
     },
     {
       "path": "backend/src/main/java/com/example/locallife/inventory/remote/InventoryIntentStore.java",
@@ -11994,8 +12484,8 @@
     },
     {
       "path": "backend/src/main/java/com/example/locallife/inventory/remote/InventoryJournal.java",
-      "bytes": 3129,
-      "sha256": "8e3e300f666ae7f0640ae9fbaae908be7e478d80a479b96ed6d791d9a7876e37"
+      "bytes": 3450,
+      "sha256": "2a4b7e098193def25072958e547e5fcd9f09181d65f498c5a1a6d0e53da31517"
     },
     {
       "path": "backend/src/main/java/com/example/locallife/inventory/remote/InventoryRecovery.java",
@@ -12003,9 +12493,14 @@
       "sha256": "756711f2b058a47ddd2248f000ee0879728a5df0f054c4c1c7534e8e4b1e7ada"
     },
     {
+      "path": "backend/src/main/java/com/example/locallife/inventory/remote/InventoryUnavailableException.java",
+      "bytes": 393,
+      "sha256": "2e379ee544b61fb1404634ee13577418ceecf760cc15856dac821ce4adc1ea1f"
+    },
+    {
       "path": "backend/src/main/java/com/example/locallife/inventory/remote/RemoteInventoryClient.java",
-      "bytes": 5736,
-      "sha256": "e7ec57b31a2b7306f9b46882f274a4ae70e5bcc1c203c1849e9fecc1a6dcdc7a"
+      "bytes": 7310,
+      "sha256": "b7184e14472fc9fa8a0c7c69ce37c6b6c5c3f6d28ca3cb60663cc1ea20305147"
     },
     {
       "path": "backend/src/main/java/com/example/locallife/inventory/remote/StockCommand.java",
@@ -12164,13 +12659,13 @@
     },
     {
       "path": "backend/src/main/java/com/example/locallife/ordering/CartOrderController.java",
-      "bytes": 866,
-      "sha256": "b693da15c9eaea9720d41ab5438c569ad56808c0318996335bec70183106974c"
+      "bytes": 880,
+      "sha256": "3495c2649711f413c92e912c9e710f3a88d6a3a6a173e4e4ebb965fef34aca40"
     },
     {
       "path": "backend/src/main/java/com/example/locallife/ordering/CartOrderService.java",
-      "bytes": 7377,
-      "sha256": "c68ff581b5b5d6cebd59d86cc1411098dfba12324e214eeef218d3a8aa5bb569"
+      "bytes": 7652,
+      "sha256": "aa295a4cb372577bdafb968a2923e8135eb87404c5e2d95eb950a50fb541c1c4"
     },
     {
       "path": "backend/src/main/java/com/example/locallife/ordering/CatalogUnavailableException.java",
@@ -12213,14 +12708,29 @@
       "sha256": "6d1bf2d89ab9609a0ead555f159c2109897ba8383e6972a987585a9edb211c08"
     },
     {
+      "path": "backend/src/main/java/com/example/locallife/ordering/MysqlNativeXaDataSourceProxy.java",
+      "bytes": 1607,
+      "sha256": "99c3c1bb472ed7e6e5cc77ff852dc7fc47140af9632603d1f62a3e558b5dd23b"
+    },
+    {
       "path": "backend/src/main/java/com/example/locallife/ordering/OrderController.java",
-      "bytes": 3957,
-      "sha256": "68b0903519a77d515d619e7c30b04633beccf5cf1097e933d4fa7c0404c3a547"
+      "bytes": 4777,
+      "sha256": "30613b86c810d87ffe5b3a9ac0bdc1e11a858534f04ccc851b4e95f3fe878cdf"
+    },
+    {
+      "path": "backend/src/main/java/com/example/locallife/ordering/OrderCreateContentionException.java",
+      "bytes": 308,
+      "sha256": "bc91af85d589df2fbea026a2669860827ba884f22648792967b1b0397489bcc9"
     },
     {
       "path": "backend/src/main/java/com/example/locallife/ordering/OrderExpiryJob.java",
       "bytes": 679,
       "sha256": "4600c18801ad00fa4a84203d8ad86722abe2628e5b8076cd5b60a2bad99fd677"
+    },
+    {
+      "path": "backend/src/main/java/com/example/locallife/ordering/OrderExpirySchedule.java",
+      "bytes": 1215,
+      "sha256": "e0dce1f739947a7fc073c5be0febd58eeeabbb3f0287583c60798f68e56295b7"
     },
     {
       "path": "backend/src/main/java/com/example/locallife/ordering/OrderItem.java",
@@ -12229,8 +12739,8 @@
     },
     {
       "path": "backend/src/main/java/com/example/locallife/ordering/OrderMapper.java",
-      "bytes": 4962,
-      "sha256": "6e8370a6f55246dcc7337a3fdb8cfb3674969edcee8b4cf483fea6d5e32bf2e8"
+      "bytes": 5829,
+      "sha256": "3ecbe84537314ec0cc494f402b1bfd8a867860584a34caa06267acb822cac53b"
     },
     {
       "path": "backend/src/main/java/com/example/locallife/ordering/OrderPage.java",
@@ -12254,8 +12764,8 @@
     },
     {
       "path": "backend/src/main/java/com/example/locallife/ordering/OrderService.java",
-      "bytes": 15489,
-      "sha256": "dad1fcc745661e8e0bdd32887630ec3acd477e62ff7b81de79bea3acc077db2d"
+      "bytes": 17053,
+      "sha256": "21baab9487b526d4fa69a7f7ba96149fc4460c46a06506da67ee6b640608d8e8"
     },
     {
       "path": "backend/src/main/java/com/example/locallife/ordering/OrderStatus.java",
@@ -12264,8 +12774,18 @@
     },
     {
       "path": "backend/src/main/java/com/example/locallife/ordering/OrderingExceptionHandler.java",
-      "bytes": 2610,
-      "sha256": "49f767dfed621293d2c9d1b2385eb7bbf73b406c7b65f471db0c1abbaaaf1fba"
+      "bytes": 3104,
+      "sha256": "2ef4fc6edf980453398f6aab952fca46bc84a28582c9c495cc2a9aeb1fe1c658"
+    },
+    {
+      "path": "backend/src/main/java/com/example/locallife/ordering/OrdinaryOrderCreation.java",
+      "bytes": 1430,
+      "sha256": "15b86de9687999fea1f448216a4b697b235581bed757b02ed7e89a5567373802"
+    },
+    {
+      "path": "backend/src/main/java/com/example/locallife/ordering/OrdinaryXaDataSource.java",
+      "bytes": 1821,
+      "sha256": "b6b80da9b0c08882aa2875120078ba87de226cf128225a41f88f0da919eaea5b"
     },
     {
       "path": "backend/src/main/java/com/example/locallife/ordering/RemoteCommerceCatalogClient.java",
@@ -12278,9 +12798,24 @@
       "sha256": "13056d67ad950046e7222f59fddb23c1c52b6a1eafb5816d97a48aa789471aad"
     },
     {
+      "path": "backend/src/main/java/com/example/locallife/ordering/TradeAdmissionFilter.java",
+      "bytes": 2563,
+      "sha256": "7e0acd25077832288c2b372125a2d8264c3210b0c6e16cff17463a6a994fc527"
+    },
+    {
+      "path": "backend/src/main/java/com/example/locallife/payment/FlashPayments.java",
+      "bytes": 362,
+      "sha256": "aa17746de75a8234b2b5df4dfb7e4d6a35fc8491b0c886acc56a05945016fb93"
+    },
+    {
       "path": "backend/src/main/java/com/example/locallife/payment/LocalPartialRefundSimulator.java",
       "bytes": 1442,
       "sha256": "b64242f6009debd2a2b9778975680808592930b57e985e148d404abf5f015324"
+    },
+    {
+      "path": "backend/src/main/java/com/example/locallife/payment/LocalPaymentOrders.java",
+      "bytes": 1699,
+      "sha256": "f0500e8270ba5e7056462a3b5874daef02c6a430e84b4ed5aff46902f1266e4a"
     },
     {
       "path": "backend/src/main/java/com/example/locallife/payment/PartialRefundController.java",
@@ -12294,8 +12829,8 @@
     },
     {
       "path": "backend/src/main/java/com/example/locallife/payment/PartialRefundService.java",
-      "bytes": 14327,
-      "sha256": "00ddc9d6515353ed5813f54e4e7ffce4834a780fee3b54f43d61bac1905246dc"
+      "bytes": 14140,
+      "sha256": "652445678a734a5f144537df2b782e785ca6a45413c0e88a2112598cc1cdad04"
     },
     {
       "path": "backend/src/main/java/com/example/locallife/payment/PartialRefundView.java",
@@ -12304,8 +12839,13 @@
     },
     {
       "path": "backend/src/main/java/com/example/locallife/payment/PaymentCallbackRequest.java",
-      "bytes": 462,
-      "sha256": "3a72de4f7e7c81113763425d1dddc7d0a93b4502a1e93b39d3ec1f26ff676d49"
+      "bytes": 1816,
+      "sha256": "d5c03a45e74860b1fe0f4bb2c02ead685ae5d1527bcc78b0027802553799827e"
+    },
+    {
+      "path": "backend/src/main/java/com/example/locallife/payment/PaymentCheckout.java",
+      "bytes": 7824,
+      "sha256": "69c1fd92defb7ef339e4511f726f0489000a9150294eb2ee3f19491f314cdc4f"
     },
     {
       "path": "backend/src/main/java/com/example/locallife/payment/PaymentConfiguration.java",
@@ -12314,18 +12854,53 @@
     },
     {
       "path": "backend/src/main/java/com/example/locallife/payment/PaymentController.java",
-      "bytes": 3009,
-      "sha256": "caf61da83f0cf4964bf120f6c85626194716ccd67b5d44101c1d0d043abb753b"
+      "bytes": 3552,
+      "sha256": "82d8ed6b484533371ad0eecc64ac9b10daf3a9305790a33e1c818e0d71860fc3"
+    },
+    {
+      "path": "backend/src/main/java/com/example/locallife/payment/PaymentEventStore.java",
+      "bytes": 3549,
+      "sha256": "801323b67bb834aa8e6a748596acfc884b061ac4175e3584260e7b7a773ce498"
+    },
+    {
+      "path": "backend/src/main/java/com/example/locallife/payment/PaymentFacts.java",
+      "bytes": 1039,
+      "sha256": "336769cca2ba29ffd5ed91c44bdcc2e3e68b40b5420a34812ddfc346aaa3a733"
+    },
+    {
+      "path": "backend/src/main/java/com/example/locallife/payment/PaymentInternalController.java",
+      "bytes": 2808,
+      "sha256": "08a46132be00def8dd5ffce920a7023418dbf3a42db50262f196beef1f014ba0"
     },
     {
       "path": "backend/src/main/java/com/example/locallife/payment/PaymentMapper.java",
-      "bytes": 4738,
-      "sha256": "4b3e289d48df71e3257dbf22469e6e487e9ce36bcacf35534910069193943d06"
+      "bytes": 8671,
+      "sha256": "9258cb13919219d973a44f63ed59fa655b27d8e80271b5a6a7ffd07223e4130f"
+    },
+    {
+      "path": "backend/src/main/java/com/example/locallife/payment/PaymentOrders.java",
+      "bytes": 400,
+      "sha256": "730a96a608ab4362e6b5e4eed5978c332f149d3e081f1fd2e4f318fdf9473aa6"
+    },
+    {
+      "path": "backend/src/main/java/com/example/locallife/payment/PaymentOwnerConfiguration.java",
+      "bytes": 1028,
+      "sha256": "ab083809a0b76b84ae5a4680e8abb671f0cf55e02d515ec621fa53f835508178"
+    },
+    {
+      "path": "backend/src/main/java/com/example/locallife/payment/PaymentPeer.java",
+      "bytes": 1478,
+      "sha256": "cf9175f2b627ddd9c4918830b8d236447e8cb5924ee424a0eef8b074fdd4d058"
     },
     {
       "path": "backend/src/main/java/com/example/locallife/payment/PaymentProperties.java",
-      "bytes": 467,
-      "sha256": "9277e9447c79fad06294164a5ad9fbc9de62dc50f1b1e30242b60d122f70cae3"
+      "bytes": 822,
+      "sha256": "7e37edd98c7edf36ebc060f0590ba7afe56573c3503c8db279e978fda2273f80"
+    },
+    {
+      "path": "backend/src/main/java/com/example/locallife/payment/PaymentPublisher.java",
+      "bytes": 1991,
+      "sha256": "838fdb9659decd5e06281cdff99bbd736454a5053e710711358b48b44af8993b"
     },
     {
       "path": "backend/src/main/java/com/example/locallife/payment/PaymentRecord.java",
@@ -12334,13 +12909,18 @@
     },
     {
       "path": "backend/src/main/java/com/example/locallife/payment/PaymentService.java",
-      "bytes": 10079,
-      "sha256": "f46581ab4eaa3addcb8a6f58d933aff25942c65a22d94b10fa7d2196a15f42c9"
+      "bytes": 16455,
+      "sha256": "df1527efb06e71d70ff21631a5a940d40a29323f7fb7b1d4c5514ea6c2609f0b"
     },
     {
       "path": "backend/src/main/java/com/example/locallife/payment/PaymentSignature.java",
-      "bytes": 2774,
-      "sha256": "2e68b6229f5f56ca1cf09d17810f0be76b6b35d0ab1fa8ce66f76880f2563c49"
+      "bytes": 2982,
+      "sha256": "23d7e9fcbaede851742cc6fcfb68307546827a0b3ba5f72a3f97ef9fc9cd0ed0"
+    },
+    {
+      "path": "backend/src/main/java/com/example/locallife/payment/RefundChannelReceipt.java",
+      "bytes": 874,
+      "sha256": "6f3f15bcee3d34713d291d89249ff0ca023438874fc85cefba635d85e702fd14"
     },
     {
       "path": "backend/src/main/java/com/example/locallife/payment/RefundRecord.java",
@@ -12351,6 +12931,36 @@
       "path": "backend/src/main/java/com/example/locallife/payment/RefundRequest.java",
       "bytes": 217,
       "sha256": "249b649559af8d9e9e3fe15c6c7b890acdde0e01c7988bd9bab850d4477118e1"
+    },
+    {
+      "path": "backend/src/main/java/com/example/locallife/payment/RemoteFlashPayments.java",
+      "bytes": 641,
+      "sha256": "94b2dd97380fff7b0834fbcdcbf7c6e96eec6ee216d2c47da9c09066b77b0147"
+    },
+    {
+      "path": "backend/src/main/java/com/example/locallife/payment/RemotePaymentOrders.java",
+      "bytes": 1920,
+      "sha256": "724cbfa17284f48bd53302f1b63518ec7fb0699574e0c23d2826344a6a04d7d4"
+    },
+    {
+      "path": "backend/src/main/java/com/example/locallife/payment/TradePaymentClient.java",
+      "bytes": 1764,
+      "sha256": "8cb9e8a24989158e570b801fe3ef51a80fb4e3e752eb42ea25ce7a5a2fdce4c5"
+    },
+    {
+      "path": "backend/src/main/java/com/example/locallife/payment/TradePaymentConsumer.java",
+      "bytes": 3302,
+      "sha256": "075d125911019cb952ed4a78c50d1252c081299fb50514a8bde9624d6fec1830"
+    },
+    {
+      "path": "backend/src/main/java/com/example/locallife/payment/TradePaymentOrders.java",
+      "bytes": 3803,
+      "sha256": "c278748872e4aee65fc236056e71b957362c313d06914348030bd35506821a56"
+    },
+    {
+      "path": "backend/src/main/java/com/example/locallife/product/BrowseQuoteCache.java",
+      "bytes": 7953,
+      "sha256": "5cf162caca0f928dabe4f72f678d0f90d0661e885ffe8cf305b5e42707f537f0"
     },
     {
       "path": "backend/src/main/java/com/example/locallife/product/CatalogInternalController.java",
@@ -12364,8 +12974,8 @@
     },
     {
       "path": "backend/src/main/java/com/example/locallife/product/CatalogReadBudget.java",
-      "bytes": 1529,
-      "sha256": "feeb08e6fb2058f5282efbcf8f9fde6fec8fa2ba6301965c27b6405686103b84"
+      "bytes": 1824,
+      "sha256": "4a0cfe73154bc3defd82ea93b2d8d878c5fe74ed3d758096cc3c36415f573f98"
     },
     {
       "path": "backend/src/main/java/com/example/locallife/product/CatalogSqlTimeoutInterceptor.java",
@@ -12379,8 +12989,13 @@
     },
     {
       "path": "backend/src/main/java/com/example/locallife/product/CreateProductRequest.java",
-      "bytes": 2606,
-      "sha256": "a659f3371a4c6ce8fa3321ccfa9171e4721639da6dc8ead7c0e35c5504aea9a7"
+      "bytes": 2241,
+      "sha256": "8173a7653db0b9b3175a0f9ceb133a4ffb82906fdb038b511cdc0d90b1ca160e"
+    },
+    {
+      "path": "backend/src/main/java/com/example/locallife/product/GuideCatalogController.java",
+      "bytes": 3677,
+      "sha256": "1bb585b8f14a9d1d71087c8e2fdb58e043f91da03a5c4b4b8b2859516df04e67"
     },
     {
       "path": "backend/src/main/java/com/example/locallife/product/LocalOfferService.java",
@@ -12389,8 +13004,8 @@
     },
     {
       "path": "backend/src/main/java/com/example/locallife/product/Product.java",
-      "bytes": 647,
-      "sha256": "b0224bc7719a1dee715944d952731acbaf3039848d3da2c88dab1541dee45a7e"
+      "bytes": 612,
+      "sha256": "00c47d238c2abf923bbef9f657719c15ccb650ec29645a3c050a8129b477e805"
     },
     {
       "path": "backend/src/main/java/com/example/locallife/product/ProductAdminController.java",
@@ -12399,8 +13014,8 @@
     },
     {
       "path": "backend/src/main/java/com/example/locallife/product/ProductAdminService.java",
-      "bytes": 6595,
-      "sha256": "ccc0958cccbea35d81cf8e491ddd2e0f393ed5f40f0b877ab68847f7270ced68"
+      "bytes": 6445,
+      "sha256": "7acb2c502e6bd5f1b7b2c3de195369e123a0fd0596b90872d70bb741eaa93482"
     },
     {
       "path": "backend/src/main/java/com/example/locallife/product/ProductAttribute.java",
@@ -12414,8 +13029,8 @@
     },
     {
       "path": "backend/src/main/java/com/example/locallife/product/ProductCache.java",
-      "bytes": 8032,
-      "sha256": "9306defb3bb4154a4f519e3a5859d622dcde5a9568066eecffe82ce441a75768"
+      "bytes": 10670,
+      "sha256": "6977c57568b1effa870aa8520cfd6dedf7cb3888dc833ab71cbd532de1efb01d"
     },
     {
       "path": "backend/src/main/java/com/example/locallife/product/ProductCacheLookup.java",
@@ -12424,8 +13039,8 @@
     },
     {
       "path": "backend/src/main/java/com/example/locallife/product/ProductCommerceFacts.java",
-      "bytes": 372,
-      "sha256": "a72759dcbd8c70dd0154e3b71b6c36a0bb00c9bc305ecaae7408562b479941a5"
+      "bytes": 337,
+      "sha256": "18747011c10ee6152400e8d2481650c37c1ac3b634e45821fcaec705ea600bf8"
     },
     {
       "path": "backend/src/main/java/com/example/locallife/product/ProductController.java",
@@ -12434,8 +13049,8 @@
     },
     {
       "path": "backend/src/main/java/com/example/locallife/product/ProductDetailResponse.java",
-      "bytes": 801,
-      "sha256": "e78160defb3f32e229445c2641c0dbc506fc6dd0c67a7277f0a668f820213f1b"
+      "bytes": 766,
+      "sha256": "d417d261b91ee0106f78e47c05e0fb9eacc6c2a0dde74f81e61ed58e23f56a04"
     },
     {
       "path": "backend/src/main/java/com/example/locallife/product/ProductFavoriteController.java",
@@ -12449,8 +13064,8 @@
     },
     {
       "path": "backend/src/main/java/com/example/locallife/product/ProductMapper.java",
-      "bytes": 7236,
-      "sha256": "dd54138be2a49ea5972d7a9d1f8a59e8c89024ea6dd5827b8a94be9f408bd863"
+      "bytes": 6992,
+      "sha256": "3d579fc05b98df7822d87e09977fc27556a8fe71f8fd43c08651aae0d1badedd"
     },
     {
       "path": "backend/src/main/java/com/example/locallife/product/ProductMutationReceipt.java",
@@ -12459,8 +13074,8 @@
     },
     {
       "path": "backend/src/main/java/com/example/locallife/product/ProductOfferController.java",
-      "bytes": 3052,
-      "sha256": "ec5502e4dc448db98f4bde16092f51232d84846f144af5118215054a8f020288"
+      "bytes": 5579,
+      "sha256": "ac0f2a135d76087e7a2da3f2d2a583b00c4ffde0a0763cab943514a009551851"
     },
     {
       "path": "backend/src/main/java/com/example/locallife/product/ProductPurchaseViewController.java",
@@ -12469,8 +13084,8 @@
     },
     {
       "path": "backend/src/main/java/com/example/locallife/product/ProductRepository.java",
-      "bytes": 4022,
-      "sha256": "96290f524b6a95c19c27f345803eb6661d18a5f94fcba951c6a0bff1d46aaa09"
+      "bytes": 3992,
+      "sha256": "f17322c703b54f19c40b1790a7133837a515e320ba23f474592189ff1f2230f5"
     },
     {
       "path": "backend/src/main/java/com/example/locallife/product/ProductSearchPort.java",
@@ -12484,28 +13099,33 @@
     },
     {
       "path": "backend/src/main/java/com/example/locallife/product/ProductService.java",
-      "bytes": 14591,
-      "sha256": "c5ac17fc53ac9b6e4a8320997ecf67c657daf52c3bc0c5190dd87bebd8a4dc6a"
+      "bytes": 16320,
+      "sha256": "10da28844812864edf456f2a528f346e3b9a2c99d2b9aa15a94e21a88e78fb2d"
+    },
+    {
+      "path": "backend/src/main/java/com/example/locallife/product/ProductSourceCache.java",
+      "bytes": 6410,
+      "sha256": "f438f95242a7a83d50b56b0b08cb6a70a4277894fcd1c746a7325cf2e4d37a89"
     },
     {
       "path": "backend/src/main/java/com/example/locallife/product/ProductSourceResolutionController.java",
-      "bytes": 2384,
-      "sha256": "672e078c072401cb684540773dbefa275c32f738d3e81b7f1043b440facd6006"
+      "bytes": 8851,
+      "sha256": "cf6e3b5d2ab2f6c50ed56421fe2c84ab861c4ae4a43a584bbe49eb3a5c45cc10"
     },
     {
       "path": "backend/src/main/java/com/example/locallife/product/ProductSqlProvider.java",
-      "bytes": 2102,
-      "sha256": "f67d79503bdd89538fc3aba6cce1ddc920dc86a08891d39303c780ab84cff577"
+      "bytes": 2045,
+      "sha256": "73cc35ac97e8cf337c985a3c110aa79956c5d9fa1e8b71f62f840bd1274583af"
     },
     {
       "path": "backend/src/main/java/com/example/locallife/product/ProductSummaryResponse.java",
-      "bytes": 662,
-      "sha256": "7f05305c3c87304c7edee2ef8fec7cd75fb42aaa5c9dc5b73689cf69270d220d"
+      "bytes": 627,
+      "sha256": "c60234842b4a3c7386814e921effb713b5c472db66c3989012618b6dd4ec8720"
     },
     {
       "path": "backend/src/main/java/com/example/locallife/product/ProductUpdateRequest.java",
-      "bytes": 2951,
-      "sha256": "7eecdfcc093770398c00aca4b06f3c6463079114fbc59b0c56257586878ca61c"
+      "bytes": 2775,
+      "sha256": "4d2edf26dfc8e747340d3f4c76e2be6c56ec7e9f696cc08bb5828717b2237dff"
     },
     {
       "path": "backend/src/main/java/com/example/locallife/product/ResolveProductsRequest.java",
@@ -12519,13 +13139,13 @@
     },
     {
       "path": "backend/src/main/java/com/example/locallife/recommendation/ShopRecommendationController.java",
-      "bytes": 1488,
-      "sha256": "f0aea3ae41933ccb21d2a3a320eb2b7e3e41ac1b048e0b7634a158c1538a89fc"
+      "bytes": 1557,
+      "sha256": "5f1501ac261dd76a160f090ab1899697e69f47a4ea3881785a74fe7ac7295765"
     },
     {
       "path": "backend/src/main/java/com/example/locallife/recommendation/ShopRecommendationService.java",
-      "bytes": 19226,
-      "sha256": "0da3d3849814152cea10b8730aa6516533432040757997c82ec59d89a6dd7338"
+      "bytes": 19295,
+      "sha256": "57077927be9b93f11ef943b756f6fdee3677f04604bd1e657cdbb2931e29611f"
     },
     {
       "path": "backend/src/main/java/com/example/locallife/review/CreateReviewRequest.java",
@@ -12539,8 +13159,8 @@
     },
     {
       "path": "backend/src/main/java/com/example/locallife/review/ReviewController.java",
-      "bytes": 2661,
-      "sha256": "f86907c392d2ffa7ba769accf37b4c21fd68ca02837e7b57264a1f2c47b3bb14"
+      "bytes": 2730,
+      "sha256": "5406fd64dbdb006986d3b8e91d2f524cfe0b5ba1bb3fb9aee6d8d9cc2a414119"
     },
     {
       "path": "backend/src/main/java/com/example/locallife/review/ReviewExceptionHandler.java",
@@ -12569,8 +13189,8 @@
     },
     {
       "path": "backend/src/main/java/com/example/locallife/review/ReviewService.java",
-      "bytes": 8198,
-      "sha256": "8ef69ecc9da562a8bf95d95cb788f2976c71ff3c007ba73f11811ef3bc7dbdfd"
+      "bytes": 8267,
+      "sha256": "4c107de67b9b5d03f4e0a440e2542408fd407db8934a98807860d5c0093be067"
     },
     {
       "path": "backend/src/main/java/com/example/locallife/review/ReviewVectorEventHandler.java",
@@ -12599,8 +13219,8 @@
     },
     {
       "path": "backend/src/main/java/com/example/locallife/search/CacheInvalidationConfiguration.java",
-      "bytes": 1696,
-      "sha256": "0f85d44ec58c3826ec14e99a60ea38f86bb3f8ba90f85887441e75d77fbf275b"
+      "bytes": 2109,
+      "sha256": "ad821bbb305829d3b5a92eabb5ea0f432a8519e586475871e554c045e84756a5"
     },
     {
       "path": "backend/src/main/java/com/example/locallife/search/CacheInvalidationPublisher.java",
@@ -12609,8 +13229,13 @@
     },
     {
       "path": "backend/src/main/java/com/example/locallife/search/CacheInvalidationRelay.java",
-      "bytes": 2486,
-      "sha256": "faa82bb4380cc8fc125012ed7cfc6e5bfa80611d30e0652a6c7ea9d8e3beb438"
+      "bytes": 2333,
+      "sha256": "5608916639e3b8ee1191b68919923e3c52ca7957792d6be8e6b2d1126a002dbf"
+    },
+    {
+      "path": "backend/src/main/java/com/example/locallife/search/CacheInvalidationRocketMq.java",
+      "bytes": 5524,
+      "sha256": "6487a5a2ed302f95fdbb3b69a92245af9a77c28c5662b13e2e80aacba89843d2"
     },
     {
       "path": "backend/src/main/java/com/example/locallife/search/CacheInvalidationSubscriber.java",
@@ -12618,9 +13243,14 @@
       "sha256": "3271b13150556269089d3ccc8bfa51e7d67b1677e6c90f028c5366615b64d5b2"
     },
     {
+      "path": "backend/src/main/java/com/example/locallife/search/CacheInvalidationTransport.java",
+      "bytes": 129,
+      "sha256": "2f1e155a1f37db7810833ac5c7e5cf7e1c91cb3dbbc723146f104b1e5a8592c4"
+    },
+    {
       "path": "backend/src/main/java/com/example/locallife/search/ElasticsearchGateway.java",
-      "bytes": 18222,
-      "sha256": "d33b8bc8ad9f1e9301ff4926127e9a0a1e1ea9be41cdc5b7fa61f88819575741"
+      "bytes": 18183,
+      "sha256": "7c3bab72c2fd39825f64c5da97a9b2bf75803b660104db0a3931a06edd20a0b7"
     },
     {
       "path": "backend/src/main/java/com/example/locallife/search/ElasticsearchProductSearchAdapter.java",
@@ -12631,6 +13261,11 @@
       "path": "backend/src/main/java/com/example/locallife/search/ElasticsearchShopSearchAdapter.java",
       "bytes": 750,
       "sha256": "14b23716e94276951e3a564abbbcb0fcf9eb3ddff9b81873e8f5ae8c63e18f15"
+    },
+    {
+      "path": "backend/src/main/java/com/example/locallife/search/LegacyShopIndexReconciler.java",
+      "bytes": 849,
+      "sha256": "52beb71994314ab01c1d19e6576819f16d8984735c87f8626597b5810108407b"
     },
     {
       "path": "backend/src/main/java/com/example/locallife/search/ProductChangedProjection.java",
@@ -12649,8 +13284,8 @@
     },
     {
       "path": "backend/src/main/java/com/example/locallife/search/SearchIndexReconciler.java",
-      "bytes": 4252,
-      "sha256": "20de04c665ae688c276139c3555f9d3576d49af56c20ba4d5c2aa2cd953f4666"
+      "bytes": 3791,
+      "sha256": "1457e11bf62e0e12a20216f479cd110e1886bcf70b9f78e160c246ef4111cded"
     },
     {
       "path": "backend/src/main/java/com/example/locallife/search/SearchProperties.java",
@@ -12679,8 +13314,8 @@
     },
     {
       "path": "backend/src/main/java/com/example/locallife/shop/ShopCache.java",
-      "bytes": 8223,
-      "sha256": "255ad791567d11251ee1f8e096c5b3f175051f2103fce47623f36e9d902fcdd6"
+      "bytes": 8292,
+      "sha256": "417e4ee1dd11b88da8399f809a0120fea02b263221b3dc85ca285049d33d28b4"
     },
     {
       "path": "backend/src/main/java/com/example/locallife/shop/ShopCacheLookup.java",
@@ -12689,8 +13324,8 @@
     },
     {
       "path": "backend/src/main/java/com/example/locallife/shop/ShopController.java",
-      "bytes": 2362,
-      "sha256": "391bc4021d9a1fefdfee773cbdbda9f220df68fbd3b51875b970fb031d5ec2d7"
+      "bytes": 2431,
+      "sha256": "58a0c6951a7c8f9ffea45cb07b99519dc9cdf4e149b5622ddcc092736262cc24"
     },
     {
       "path": "backend/src/main/java/com/example/locallife/shop/ShopDetailResponse.java",
@@ -12699,8 +13334,8 @@
     },
     {
       "path": "backend/src/main/java/com/example/locallife/shop/ShopGeoCache.java",
-      "bytes": 3466,
-      "sha256": "8ba37e859651e3bcc874ea2b98e969c8d214e6a3d009bba97d7b8c7ad81bc804"
+      "bytes": 3535,
+      "sha256": "69630c147fcceea6976e300ea5ba0e0b09a2568da8ccd7e83aff8d466f7b58c6"
     },
     {
       "path": "backend/src/main/java/com/example/locallife/shop/ShopMapper.java",
@@ -12724,8 +13359,8 @@
     },
     {
       "path": "backend/src/main/java/com/example/locallife/shop/ShopService.java",
-      "bytes": 12673,
-      "sha256": "43a6b0eaa7c100777829083a08bfd087f0743839e5982d51099d7447ea1fbabf"
+      "bytes": 12742,
+      "sha256": "bd9b1de51bef9d41e0a3740f9af70d342fa0c88fc00ec9f0e4d3249e2cdeace7"
     },
     {
       "path": "backend/src/main/java/com/example/locallife/shop/ShopSqlProvider.java",
@@ -12739,8 +13374,8 @@
     },
     {
       "path": "backend/src/main/java/com/example/locallife/shop/ShopTypeController.java",
-      "bytes": 1489,
-      "sha256": "dcec292e285a476bec97d9190932002c8269134bc17bdd1022adbb8998f2d344"
+      "bytes": 1558,
+      "sha256": "0f9750cbfe0c935197dff78b1d34264174ad8f6517bbf072a453660f6c95b2fc"
     },
     {
       "path": "backend/src/main/java/com/example/locallife/shop/ShopTypeMapper.java",
@@ -12799,8 +13434,8 @@
     },
     {
       "path": "backend/src/main/java/com/example/locallife/support/SupportOperations.java",
-      "bytes": 25112,
-      "sha256": "dcdc37f57cf1853e10934f5ba55be7ccf3f3eff4025c25ae261fd738967d0f10"
+      "bytes": 25259,
+      "sha256": "879b3a2ae4b4fc7d797f3046e7bf5869ecab1c2faacaabbb92c1bb8c50d00d10"
     },
     {
       "path": "backend/src/main/java/com/example/locallife/support/SupportOrderSimulator.java",
@@ -12824,8 +13459,8 @@
     },
     {
       "path": "backend/src/main/java/com/example/locallife/support/SupportService.java",
-      "bytes": 17546,
-      "sha256": "611dae967c46143075e72e273dea34ae85aa6e744f7641b76c98230420bc4ba5"
+      "bytes": 17580,
+      "sha256": "43852fb49713fd88d9a0fc4137c063e246f18ab1a956951f1600133208298ecc"
     },
     {
       "path": "backend/src/main/java/com/example/locallife/support/SupportSimulatorController.java",
@@ -12848,19 +13483,49 @@
       "sha256": "b2d7763dc28634650046da09c54712195a367f594e096d8e278341708bfb5009"
     },
     {
+      "path": "backend/src/main/java/com/example/payments/PaymentConfiguration.java",
+      "bytes": 1085,
+      "sha256": "72aef41b8dbb83f029e83421d01164fe3c52a946f7aa1d2411c6057ef96b2f16"
+    },
+    {
+      "path": "backend/src/main/java/com/example/users/UserServiceConfiguration.java",
+      "bytes": 902,
+      "sha256": "b84fccf7227f5374dbaa7d9e64701b21e3bce17d4d9d4ddc694735046496c54a"
+    },
+    {
+      "path": "backend/src/main/java/com/example/webbff/WebBffConfiguration.java",
+      "bytes": 1617,
+      "sha256": "18fa601e50180f2e4f0bbe6b7f2da1c90fb5ef2af8882b604de9dfc57f2b8caf"
+    },
+    {
       "path": "backend/src/main/resources/application-micro-catalog.yml",
-      "bytes": 523,
-      "sha256": "eee1f5da9e0cb6055cf2a8b327571893d6fbbebfd48182229ea421f8d1ddbcb9"
+      "bytes": 658,
+      "sha256": "9d4266c705ca67cab34b128f531919107acbda93605d19705a11871680cbd00e"
     },
     {
       "path": "backend/src/main/resources/application-micro-trade.yml",
-      "bytes": 992,
-      "sha256": "594de852a2e276dd4ccebeb8a218f057bb5c9a78cca8abc26dd19539e40206ab"
+      "bytes": 1060,
+      "sha256": "3daf43a053f74e1579ead25bf1639909b40df821d61afe12de9513f8bd05509f"
+    },
+    {
+      "path": "backend/src/main/resources/application-payment-service.yml",
+      "bytes": 440,
+      "sha256": "10897b1badb0bc903a9a9d95d47852e970a1afa8e8083d624f360ab593a9a02f"
+    },
+    {
+      "path": "backend/src/main/resources/application-user-service.yml",
+      "bytes": 366,
+      "sha256": "b09c2ff427a1ad280fa0064e8fac1f3f032198316436f3ec1b74b37653c19282"
+    },
+    {
+      "path": "backend/src/main/resources/application-web-bff.yml",
+      "bytes": 378,
+      "sha256": "a3a15542723b218b8d0aa5632594cfdd4d2de558ff6ebe82787820db4dac1192"
     },
     {
       "path": "backend/src/main/resources/application.yml",
-      "bytes": 6150,
-      "sha256": "64b45e60c6301992fa81a2750a5e35c94611b505f19acc01ac23ae59ebcbbfac"
+      "bytes": 7196,
+      "sha256": "12a7cd8a658e90d9c3809eb7e9526461e20ee25cc27a1e54f4758d005ee0f79a"
     },
     {
       "path": "backend/src/main/resources/db/migration/V10__product_search_projection_events.sql",
@@ -12998,9 +13663,54 @@
       "sha256": "fe76f20d1e613192b452b87c3edacaf33663becf5cf3072c9ec4efdd14695985"
     },
     {
+      "path": "backend/src/main/resources/db/migration/V35__flash_sale_remote_inventory.sql",
+      "bytes": 459,
+      "sha256": "4e20a50a47d827845cc2ea6c6ab222182aaebbfd143891fead186fa8cdbc6c5b"
+    },
+    {
+      "path": "backend/src/main/resources/db/migration/V36__product_current_price.sql",
+      "bytes": 3357,
+      "sha256": "3e08d20adae0ea56bad3b59db69903787074f859ea757cad44d693fee8bc2f28"
+    },
+    {
+      "path": "backend/src/main/resources/db/migration/V37__retire_product_snapshot_price.sql",
+      "bytes": 258,
+      "sha256": "1fb32b4952101024befe5ab1e2f3e6f7c46e4244da90f6f068c9771b288e5ed5"
+    },
+    {
+      "path": "backend/src/main/resources/db/migration/V38__flash_stock_reserve_mq.sql",
+      "bytes": 471,
+      "sha256": "7e663a759a735f0b016faddebe586e3c647058c28278e7e1bf4b059f8dbacfce"
+    },
+    {
+      "path": "backend/src/main/resources/db/migration/V39__ordinary_payment_delivery.sql",
+      "bytes": 859,
+      "sha256": "a006e2c4350453e46b6b7823efb5ee4d29311e4e6e4c0ad8864d57a6ea67137f"
+    },
+    {
       "path": "backend/src/main/resources/db/migration/V3__review_ownership.sql",
       "bytes": 260,
       "sha256": "ea417e194bae82d6264022a0031db186ab5e9b43cf9fb69f5e2f73b990a711af"
+    },
+    {
+      "path": "backend/src/main/resources/db/migration/V40__flash_payment.sql",
+      "bytes": 747,
+      "sha256": "89b370585a7c57ee6c1cb2513f47fceb41fcc7e3aa3e61f98fd574bcf0c6b2b4"
+    },
+    {
+      "path": "backend/src/main/resources/db/migration/V41__payment_channel_check.sql",
+      "bytes": 197,
+      "sha256": "8908373b351d505a504307cc04ae39a1819a952857767b44ab7a9b112ac05899"
+    },
+    {
+      "path": "backend/src/main/resources/db/migration/V42__payment_channel_refund.sql",
+      "bytes": 232,
+      "sha256": "4da19e797a162313ef9908e9cc0275912b7a2e2de1ede9bdcfdc1e140029b22b"
+    },
+    {
+      "path": "backend/src/main/resources/db/migration/V43__payment_channel_deadline.sql",
+      "bytes": 76,
+      "sha256": "6d4cf5a34afd6b338b60b8bd759a0f3fd67895a9c94464418ec63950d9600b9f"
     },
     {
       "path": "backend/src/main/resources/db/migration/V4__commerce_core.sql",
@@ -13033,6 +13743,11 @@
       "sha256": "b8712b50c9421e2b010b10d8ab43c121ddac09aab33c23ac05a4e6a4f228f7d2"
     },
     {
+      "path": "backend/src/main/resources/scripts/flash_sale_purchase.lua",
+      "bytes": 970,
+      "sha256": "0cacb0f19f1f97dffdbd61f4d69fbf9b07ab45f5b2c993abc7ba918342540feb"
+    },
+    {
       "path": "backend/src/test/java/com/example/locallife/LocalLifeApplicationTests.java",
       "bytes": 225,
       "sha256": "2dea887dda792ec3e75807a1c58b6a66ab0372f2e0bf299c7d1d60d8f5aea3a7"
@@ -13058,6 +13773,26 @@
       "sha256": "64944aac7496f6e26785e19e4043908e31b8098a43c508a1a2f74694f5a7d61b"
     },
     {
+      "path": "backend/src/test/java/com/example/locallife/browsercommerce/AgentTransactionControllerTests.java",
+      "bytes": 1955,
+      "sha256": "d5c10208ac5d42cad2f8dbd2dc08add05fecc2ea61d80ed5b9c0f56196c98bc2"
+    },
+    {
+      "path": "backend/src/test/java/com/example/locallife/browsercommerce/TransactionBackendClientTests.java",
+      "bytes": 6058,
+      "sha256": "0c81c66693355c1078c0367a034301217929093d14867789cdc30a9f4c309cc7"
+    },
+    {
+      "path": "backend/src/test/java/com/example/locallife/browsercommerce/TransactionCommandServiceTests.java",
+      "bytes": 17343,
+      "sha256": "6ff838c8055bf056910296225ff9a5124865f7ed60970e53fa722f2de83ac4a6"
+    },
+    {
+      "path": "backend/src/test/java/com/example/locallife/browsercommerce/TransactionCommandStoreRedisIT.java",
+      "bytes": 2862,
+      "sha256": "cafba1675778efcb434c2d02683cb27925f24bba50e2a30d861641644a486821"
+    },
+    {
       "path": "backend/src/test/java/com/example/locallife/catalogcontract/TradeCatalogInternalControllerTests.java",
       "bytes": 1918,
       "sha256": "0c66c3ce16b0739066a83012dc3c59d4ecbd08ea4b4c75dc05bdfa3747b1f1e4"
@@ -13069,13 +13804,13 @@
     },
     {
       "path": "backend/src/test/java/com/example/locallife/deployment/DeploymentBoundaryFilterTests.java",
-      "bytes": 3277,
-      "sha256": "61003edabe2cd1876039367094d37ae1f14211dca8147f2e55a7d7bece6b61e3"
+      "bytes": 4232,
+      "sha256": "f57c632bc5c2a9d49ad82bc3bd6be2e797ae552e6c42d09ce4bd9934532faa38"
     },
     {
       "path": "backend/src/test/java/com/example/locallife/diagnostics/BackendObserverTest.java",
-      "bytes": 9836,
-      "sha256": "ecfa91bb133ced22e48228acec0828faeebf6352d6fd485e4a70c29feb07e676"
+      "bytes": 9827,
+      "sha256": "49e9dede1c481e1b3512f2cebab2f66ec0bd9055b35f7bb23b0305507b569930"
     },
     {
       "path": "backend/src/test/java/com/example/locallife/flashsale/CreateFlashSaleCampaignRequestJsonTests.java",
@@ -13094,8 +13829,8 @@
     },
     {
       "path": "backend/src/test/java/com/example/locallife/flashsale/FlashSalePersistenceIntegrationTests.java",
-      "bytes": 8347,
-      "sha256": "cb68c130223f764707c816c4587cb5786244a05a5d17e0fb639f32a78b278f51"
+      "bytes": 9183,
+      "sha256": "8948cdb21f412535c24e4546bbc81eca826211d16b908b93d0db69f754bd3e15"
     },
     {
       "path": "backend/src/test/java/com/example/locallife/flashsale/FlashSaleRecoveryContainerIT.java",
@@ -13103,14 +13838,19 @@
       "sha256": "4d1857a0fa19046ff8d5bc8a6a43b286faa5a1a6b28471a0146afe7dfa8b694a"
     },
     {
+      "path": "backend/src/test/java/com/example/locallife/flashsale/FlashSaleRemoteInventoryTests.java",
+      "bytes": 13282,
+      "sha256": "df084c103ba476282d81606abf6fb0010528709ee281c05e7f8b503709eaf03e"
+    },
+    {
       "path": "backend/src/test/java/com/example/locallife/flashsale/FlashSaleRequestRecoveryTests.java",
-      "bytes": 1404,
-      "sha256": "a1a9dc505350191277179c156da0971b8372c5161a569032f4d91f2560895cb2"
+      "bytes": 1405,
+      "sha256": "8765e6a160c542fee360cb8657c0870251335f3fa9811ed8780b0fd1464145c8"
     },
     {
       "path": "backend/src/test/java/com/example/locallife/flashsale/FlashSaleServiceTests.java",
-      "bytes": 4439,
-      "sha256": "0820470de87f9278c1a7d48dbb4db5b4e1747be0218b00b4c5064afea56f5099"
+      "bytes": 4443,
+      "sha256": "b34726540256370d0f51854c341749752381ef5d81e2a4231a6455ceba4cc53d"
     },
     {
       "path": "backend/src/test/java/com/example/locallife/flashsale/FlashSaleStreamConsumerTests.java",
@@ -13143,6 +13883,16 @@
       "sha256": "105ae29d48bfef76df03d0ec53d4b40b7a4d6b4c5b8817794468b20a628339a6"
     },
     {
+      "path": "backend/src/test/java/com/example/locallife/identity/BrowserOrderPageIntegrationTests.java",
+      "bytes": 8798,
+      "sha256": "1527ba0eadefd6db835f9c3c5ad89eb0bbc1b6ca35719959b71c37dca43f8013"
+    },
+    {
+      "path": "backend/src/test/java/com/example/locallife/identity/BrowserSessionServiceTests.java",
+      "bytes": 13587,
+      "sha256": "739e338319abdb0b193c675a38087afa73b643c80c929499273a587ac6a90141"
+    },
+    {
       "path": "backend/src/test/java/com/example/locallife/identity/IdentityControllerTests.java",
       "bytes": 1462,
       "sha256": "0aa2cfafa3a92ade72693483144561bf714e827e2220d09d39f2aa373847fd60"
@@ -13158,14 +13908,19 @@
       "sha256": "9caca11dfbc083041bedd83b8990f0249a4a25fd3a7c34b78318a90cf0d64026"
     },
     {
+      "path": "backend/src/test/java/com/example/locallife/identity/UserServiceBoundaryTests.java",
+      "bytes": 994,
+      "sha256": "42c8df41aa5a5ffd47f6cc2a33aad5228866c00f3ee3551c573ce3cf45e75602"
+    },
+    {
       "path": "backend/src/test/java/com/example/locallife/infrastructure/BackendReliabilityContainerIT.java",
-      "bytes": 12900,
-      "sha256": "8683c49737b78099745015a68964562a76a1f1af425c1af32673a915d749f1a6"
+      "bytes": 12853,
+      "sha256": "d16648f98923209eef18a32ccb4927603f607472dee0e0c4b47362155e9d33e3"
     },
     {
       "path": "backend/src/test/java/com/example/locallife/infrastructure/RealInfrastructureContainerIT.java",
-      "bytes": 15388,
-      "sha256": "d32ec9495bf294572eed218411cc13ce9f82c9e954175d09a31c7e95b7d839f1"
+      "bytes": 15353,
+      "sha256": "1f078e73f399574e947365e43c85e4bd35f11f665afb7f6a30ae9f9295b357d1"
     },
     {
       "path": "backend/src/test/java/com/example/locallife/integration/CartRefundEventIntegrationTests.java",
@@ -13193,6 +13948,16 @@
       "sha256": "581723779acf49bbd7811399fefe0706929354aee07954d0f87c576500a943d9"
     },
     {
+      "path": "backend/src/test/java/com/example/locallife/integration/OrderExpiryRelayTests.java",
+      "bytes": 1838,
+      "sha256": "7a44d6b5f280d1249bcdef859fe587d023193603e8abdb26df6a0396cb8777e8"
+    },
+    {
+      "path": "backend/src/test/java/com/example/locallife/integration/OrderExpiryRocketMqTests.java",
+      "bytes": 2464,
+      "sha256": "3afaa9a96d5f8e7d7e85285e5ad1c8e434cc954d7288b73ce5642ab484374a22"
+    },
+    {
       "path": "backend/src/test/java/com/example/locallife/integration/OutboxInboxIntegrationTests.java",
       "bytes": 4815,
       "sha256": "0455a2bd039f95276aa34c525db63c33aeba5926ea4b55d310ad0cc7e14db7dd"
@@ -13211,6 +13976,16 @@
       "path": "backend/src/test/java/com/example/locallife/inventory/InventoryConcurrencyTests.java",
       "bytes": 3232,
       "sha256": "bd0911daadea70033ef43165296ada35681a2fd15bfbaec83f3702e30b3c8751"
+    },
+    {
+      "path": "backend/src/test/java/com/example/locallife/inventory/remote/InventoryRejectionContainerIT.java",
+      "bytes": 7549,
+      "sha256": "01cf5a4f68947366d2cfc7f6dbefde17d7423985acdb0e8bfc4c0e26f541010e"
+    },
+    {
+      "path": "backend/src/test/java/com/example/locallife/inventory/remote/RemoteInventoryClientReceiptTests.java",
+      "bytes": 3229,
+      "sha256": "24631cca95335986ff5cb9e3a144c3dd52e4c2c1e058a59c9c11fc892c85c65a"
     },
     {
       "path": "backend/src/test/java/com/example/locallife/memory/ShoppingMemoryControllerTests.java",
@@ -13288,6 +14063,11 @@
       "sha256": "bf1dc9e3be9bf0851849bd9281b0f89de9118e58e63e19731cb9594bddf06a6d"
     },
     {
+      "path": "backend/src/test/java/com/example/locallife/ordering/CommerceIsolationTests.java",
+      "bytes": 2688,
+      "sha256": "f95ab19fe31eea92c738af0b5bbeade45dd86046017eefcff85e48eac0548ab1"
+    },
+    {
       "path": "backend/src/test/java/com/example/locallife/ordering/MoneyAllocationTests.java",
       "bytes": 2066,
       "sha256": "2c30d4870793e7d2f3d3cfa93872340297b4f980e980d28d8509dfa2505c0771"
@@ -13298,19 +14078,29 @@
       "sha256": "0e343941a1e0c3ebf771858941ee15658aab051800d1add2917ba10972b24305"
     },
     {
+      "path": "backend/src/test/java/com/example/locallife/ordering/OrderCreateContentionTests.java",
+      "bytes": 1372,
+      "sha256": "f926f1d205b331d8f9e53432a6fd8567fc8ab8cbc6ec9f94888984fc2b46b85a"
+    },
+    {
+      "path": "backend/src/test/java/com/example/locallife/ordering/OrderExpiryIntegrationTests.java",
+      "bytes": 7395,
+      "sha256": "dfa529e78295cf7caceeeb8a22ca9280af45f77e273369e582121a31d798ae57"
+    },
+    {
       "path": "backend/src/test/java/com/example/locallife/ordering/OrderPageIntegrationTests.java",
       "bytes": 6165,
       "sha256": "06796ee69ecf7e4e2815344d10d47dc4c72190531387897e63e7acd6fe72bb9c"
     },
     {
       "path": "backend/src/test/java/com/example/locallife/ordering/OrderServiceIntegrationTests.java",
-      "bytes": 11278,
-      "sha256": "a53bd98bef31625013be73689d6171d06b137fb549e892aaeeee84c7d5b9edfa"
+      "bytes": 11509,
+      "sha256": "399c0190b2bc23c71dfc208becea6825c2ba8dd7bf0c8074f9ba3c4994a34e7f"
     },
     {
       "path": "backend/src/test/java/com/example/locallife/ordering/OrderingExceptionHandlerTests.java",
-      "bytes": 2804,
-      "sha256": "99de65d9207c59d4dbfec94e775eecfacccccbd7081f8d0e684caee50c7a7367"
+      "bytes": 3413,
+      "sha256": "c3e9b9131599911514dbfb1f5f3e3d29fb5b1ab480a129f0b05c68454c3bdd01"
     },
     {
       "path": "backend/src/test/java/com/example/locallife/ordering/RemoteCommerceCatalogPortTests.java",
@@ -13318,14 +14108,19 @@
       "sha256": "b38ae0784bbb3462c5f7e4ee28f0a138e0bf909593913e8f826192df89dd3fa4"
     },
     {
+      "path": "backend/src/test/java/com/example/locallife/ordering/TradeAdmissionFilterTests.java",
+      "bytes": 2169,
+      "sha256": "7343e4cf5e768ee6b189c2060da4b07b06f49ad3016cfb317ac2243071fbe7f3"
+    },
+    {
       "path": "backend/src/test/java/com/example/locallife/payment/PaymentBoundaryAuditTests.java",
-      "bytes": 7599,
-      "sha256": "c7c648008aafe41734d2227473fcac148c11b7e18b86ca78f7b6e0d8aaa00bab"
+      "bytes": 8027,
+      "sha256": "9dda6450215fcd89cf0544fd89a5bb2be1ef6f91a53deb16ae663e9a3d35bd75"
     },
     {
       "path": "backend/src/test/java/com/example/locallife/payment/PaymentServiceIntegrationTests.java",
-      "bytes": 6085,
-      "sha256": "e0da6e95d01109fd4d29a5df8e2809add58a07f4d2e9485af27a5614f5ec78c6"
+      "bytes": 8611,
+      "sha256": "d58c7aa7789c708f3401c5bbecd1212b9d3807a15e77377c0862787862b12af4"
     },
     {
       "path": "backend/src/test/java/com/example/locallife/product/CatalogReadProtectionTests.java",
@@ -13339,23 +14134,28 @@
     },
     {
       "path": "backend/src/test/java/com/example/locallife/product/ProductAdminControllerTests.java",
-      "bytes": 7229,
-      "sha256": "a86403b8a8e2e25deb46ff55b4a00d62867ccf254ace932df3db4c944f8b2057"
+      "bytes": 7154,
+      "sha256": "a9883ab337e78d42920b5f8e6bebe58d44e47649222c9d130db22208b59422a8"
     },
     {
       "path": "backend/src/test/java/com/example/locallife/product/ProductAuthorityFilteringTests.java",
-      "bytes": 4874,
-      "sha256": "0047c1c5bc816d6fbefceb0e9407cf5eed67dc566af5e8dd695af1278c9e4a6c"
+      "bytes": 4610,
+      "sha256": "a3df304adfefd1f7595bd83aea7bba6fed3d6ed92d65edd2bbe21723b520b141"
+    },
+    {
+      "path": "backend/src/test/java/com/example/locallife/product/ProductBatchOfferTests.java",
+      "bytes": 2259,
+      "sha256": "2cd380bb3e62ca1c91dce3e1961cc89fbd98e86982c36828f8441a872c815e05"
     },
     {
       "path": "backend/src/test/java/com/example/locallife/product/ProductBatchReadTests.java",
-      "bytes": 3325,
-      "sha256": "253789592043326d1cce2acca4c67024d2dd095cb68ef16965920d37e03dc836"
+      "bytes": 1862,
+      "sha256": "4beead34e2bb9aa0e390cdac35a726c4a4883ea7edb6bee45fad0a8705cfe3f1"
     },
     {
       "path": "backend/src/test/java/com/example/locallife/product/ProductCacheInvalidationTests.java",
-      "bytes": 2587,
-      "sha256": "194e5ed90626057f83e19174a8f44b871e1bfab3e24580d5872de80d2019cad7"
+      "bytes": 2576,
+      "sha256": "b5481df182047d58c3af7b6ff0b7d928183420ee719a93e6778ed5b9c4270b4d"
     },
     {
       "path": "backend/src/test/java/com/example/locallife/product/ProductControllerTests.java",
@@ -13374,8 +14174,8 @@
     },
     {
       "path": "backend/src/test/java/com/example/locallife/product/ProductOfferAbsenceTests.java",
-      "bytes": 2130,
-      "sha256": "3738fe813b06334cf7ec4c6e82044ea1fb6338fd82bfd900c8fde55b626e0e62"
+      "bytes": 1673,
+      "sha256": "94f1282386f66e35bb7778c64a168427916aa91212a551b27ed1094ba7ff7ad0"
     },
     {
       "path": "backend/src/test/java/com/example/locallife/product/ProductPublishedScopeTests.java",
@@ -13389,8 +14189,8 @@
     },
     {
       "path": "backend/src/test/java/com/example/locallife/product/ProductResolveBatchTests.java",
-      "bytes": 2980,
-      "sha256": "a41c06fdeccb5b69c96f646471727deeaed5a730c40b7c739aafbfa35a72249d"
+      "bytes": 2958,
+      "sha256": "c5f00e403897bdd07b6f4c5a86400475dee8b40c37f9ba9fc55b8ccd2fe5f852"
     },
     {
       "path": "backend/src/test/java/com/example/locallife/product/ProductSearchFallbackTests.java",
@@ -13399,28 +14199,38 @@
     },
     {
       "path": "backend/src/test/java/com/example/locallife/product/ProductServiceCacheTests.java",
-      "bytes": 3235,
-      "sha256": "e4b77fb8b0c9eed47983140d5203faa435dbb95feb6218c27ef33fa16cc7112a"
+      "bytes": 4786,
+      "sha256": "925a0123890567a6e0d6806fcd28f781f50eceb325df03c68375fe21b8d30542"
+    },
+    {
+      "path": "backend/src/test/java/com/example/locallife/product/ProductSourceBatchCacheTests.java",
+      "bytes": 16101,
+      "sha256": "e6cbacc8a1545b12fa80469e3176475ea488c01e8811941e447b8243487cb0b1"
+    },
+    {
+      "path": "backend/src/test/java/com/example/locallife/product/ProductSourceCacheTests.java",
+      "bytes": 8409,
+      "sha256": "ac3cad08f8e8821c69331b7716f72ec0f2a49a951c093d2cf7de5b65fcadb4dd"
     },
     {
       "path": "backend/src/test/java/com/example/locallife/product/ProductSourceResolutionControllerTests.java",
-      "bytes": 2607,
-      "sha256": "3cec23f071120dc33fb98bf2ac76400f5f512d6261f9f07452e0f0ce8598a203"
+      "bytes": 3834,
+      "sha256": "c4a8453f72005292d6bbfedf191484d1f2db5e17bbc75023cd4772c1b2ae5c17"
     },
     {
       "path": "backend/src/test/java/com/example/locallife/recommendation/ShopRecommendationControllerTests.java",
-      "bytes": 7325,
-      "sha256": "a1d7b791f62ede985aee8db2182c1c4d08955196c2fcd1d59acdca5c76349a26"
+      "bytes": 7395,
+      "sha256": "2bbc8c9ad35b932ed9d1370f96150ac127918ae16c1cf5c5be46ad6562fa2df6"
     },
     {
       "path": "backend/src/test/java/com/example/locallife/review/ReviewControllerTests.java",
-      "bytes": 10510,
-      "sha256": "436abaaa7610b2565ab6b4b90c686288a57befc4facf1cba678252770ea9a537"
+      "bytes": 10580,
+      "sha256": "57d9f8b23985710c8e701053b2c53455c21f2c2a366bb0889cc02999e1984be4"
     },
     {
       "path": "backend/src/test/java/com/example/locallife/review/ReviewOutboxIntegrationTests.java",
-      "bytes": 1966,
-      "sha256": "8ef651d989e023d1d1509adbe7b775d86682b6f08d92463510404f6172bb1552"
+      "bytes": 2036,
+      "sha256": "d7f0d8c93e4929d81aeb5a885df76a7259f05f772b82549f07e65706eddec627"
     },
     {
       "path": "backend/src/test/java/com/example/locallife/review/ReviewProjectionSourceTests.java",
@@ -13444,18 +14254,18 @@
     },
     {
       "path": "backend/src/test/java/com/example/locallife/search/ElasticsearchGatewayTests.java",
-      "bytes": 5118,
-      "sha256": "07137166d5a18aecac46e8d92279b94bf7123be0ab3bcf24775171aa6c4e8d4a"
+      "bytes": 5110,
+      "sha256": "841bbb87b2213d5fc2144c3db70cb94e4e269a754cf522d695daa33ab91dd7f0"
     },
     {
       "path": "backend/src/test/java/com/example/locallife/search/ProductChangedProjectionTests.java",
-      "bytes": 3751,
-      "sha256": "412fe141eeb8e6240e6d053b8ce1427dff65a7e40438f23d2be57198c7c265a1"
+      "bytes": 3739,
+      "sha256": "ffdab62be6a90a681e6d6157665a03d86423450ec5b4d4a6080568fdd70b146f"
     },
     {
       "path": "backend/src/test/java/com/example/locallife/search/SearchReconcileScopeTests.java",
-      "bytes": 1049,
-      "sha256": "45975968bcbbea867fe780598e152e8403a5758225b0eb408901be5ea3eafa31"
+      "bytes": 1108,
+      "sha256": "cf042629fc00fbcfa5757db26be154ec7cc7aacd49e8e076add3b53b09988bac"
     },
     {
       "path": "backend/src/test/java/com/example/locallife/shop/ShopCacheTests.java",
@@ -13464,8 +14274,8 @@
     },
     {
       "path": "backend/src/test/java/com/example/locallife/shop/ShopControllerTests.java",
-      "bytes": 6344,
-      "sha256": "a6742cac1f8b45d4bccb3884d404ba4507de7fd7afea029c26907fef6200ac9b"
+      "bytes": 6414,
+      "sha256": "3d03c2c009757361a0b52a8fcd051d74830b205bb6bceefb55332c78945cfdb5"
     },
     {
       "path": "backend/src/test/java/com/example/locallife/shop/ShopGeoCacheTests.java",
@@ -13479,8 +14289,8 @@
     },
     {
       "path": "backend/src/test/java/com/example/locallife/shop/ShopTypeControllerTests.java",
-      "bytes": 2209,
-      "sha256": "f45ac4fecd20c74cfc79853718a9fc6058a80cbff419f5c9f829c834c487f8eb"
+      "bytes": 2279,
+      "sha256": "199b84be2b15ecf8e8077056f05177a4c06ca92a2775790d2f41a77c6bf6d865"
     },
     {
       "path": "backend/src/test/java/com/example/locallife/support/AfterSaleLifecycleTests.java",
@@ -13514,18 +14324,18 @@
     },
     {
       "path": "backend/src/test/resources/application.yml",
-      "bytes": 894,
-      "sha256": "d06ba923e28a8b666d02beb186fd52196f3348bf6d1cd2aadc59588ef53617d9"
+      "bytes": 1010,
+      "sha256": "52d25c03b64e5edf4c986bc4521c7240be35ab94344635b69c8ce929a2d88de2"
     },
     {
       "path": "backend/src/test/resources/data.sql",
-      "bytes": 97460,
-      "sha256": "459a65efdbba77269b9c5c8220f926857e1cd23a03517046d55019e40893865c"
+      "bytes": 97399,
+      "sha256": "56cf4814416af3f3242d06d9d3faada410325d3581169a2d664a4dc2390feec8"
     },
     {
       "path": "backend/src/test/resources/schema.sql",
-      "bytes": 29433,
-      "sha256": "4eeeffe0dc182df9fd3898adc11268959e7f0b582cd8770d2d16557748df2ce5"
+      "bytes": 30186,
+      "sha256": "a39c9faf7b11b651e54c5c87573b5c972366044f70c651914f4b57e0c775f7de"
     },
     {
       "path": "backend/src/test/resources/support-remote-topology.sql",
@@ -13586,6 +14396,121 @@
       "path": "datasets/README.md",
       "bytes": 7843,
       "sha256": "8b5937d9d2dda67a4ff96cc1e3b6f4f4db4e519760dca36890dbc61b94c9cf78"
+    },
+    {
+      "path": "datasets/knowledge/jd-phone-guide/AUDIT.md",
+      "bytes": 3327,
+      "sha256": "22998a8084e95318e3f63ddd8e2c085f57681db31252ffd25731917dfac911de"
+    },
+    {
+      "path": "datasets/knowledge/jd-phone-guide/README.md",
+      "bytes": 2316,
+      "sha256": "b286e775cdf0bc1a1ee4c3f6ee01316330a15171b264ff2deca0c203052e865b"
+    },
+    {
+      "path": "datasets/knowledge/jd-phone-guide/index.json",
+      "bytes": 61112,
+      "sha256": "d6f4665d1cda0a6e89adf98346b8e7280dd0a87cda5202ecdbee3032bfebb89b"
+    },
+    {
+      "path": "datasets/knowledge/jd-phone-guide/models/apple-iphone13.md",
+      "bytes": 857,
+      "sha256": "65c7f907615610457b3979d1955b39e63074f83518687584ac8830417067ae25"
+    },
+    {
+      "path": "datasets/knowledge/jd-phone-guide/models/huawei-nova8-se-4g.md",
+      "bytes": 874,
+      "sha256": "04578da09646599fc8a482388ff5412f626a7f8ca3e41a908f6207b168cec293"
+    },
+    {
+      "path": "datasets/knowledge/jd-phone-guide/models/huawei-nova9-4g.md",
+      "bytes": 1011,
+      "sha256": "95bc6d40155ecc55df9c84248048d68d930025b1851de76066f129da42b80680"
+    },
+    {
+      "path": "datasets/knowledge/jd-phone-guide/models/iqoo-7.md",
+      "bytes": 1300,
+      "sha256": "49905cd5b98801ab4f15402bcf43fb8efb9964270e733a1bf46022558f4f5f67"
+    },
+    {
+      "path": "datasets/knowledge/jd-phone-guide/models/iqoo-8-pro.md",
+      "bytes": 978,
+      "sha256": "27f745927330629cb8d205c4bbe6c7758020e9e70d5d4b4c4dca619b2348209c"
+    },
+    {
+      "path": "datasets/knowledge/jd-phone-guide/models/iqoo-8.md",
+      "bytes": 958,
+      "sha256": "996ecd5146d684a0c5700104bfb8fabfc95bb5678d2132a77a408ab4e7e2c27e"
+    },
+    {
+      "path": "datasets/knowledge/jd-phone-guide/models/iqoo-neo5-lite.md",
+      "bytes": 1386,
+      "sha256": "be1a05019ecd2218a6ae75055023ac7d6b1cb6d56ec4e5c005371c370a80baa6"
+    },
+    {
+      "path": "datasets/knowledge/jd-phone-guide/models/iqoo-neo5.md",
+      "bytes": 971,
+      "sha256": "c1aee9e03dd24903e799600c080c95383a1f992441a93366dd74be93cf729ae6"
+    },
+    {
+      "path": "datasets/knowledge/jd-phone-guide/models/iqoo-neo5s.md",
+      "bytes": 1624,
+      "sha256": "76dddac14d4fb072986e18fd661d07ee16529ae8b333d1d90d0d083b70fa2922"
+    },
+    {
+      "path": "datasets/knowledge/jd-phone-guide/models/iqoo-u5.md",
+      "bytes": 943,
+      "sha256": "281039c09326f62564510dc563a2e8d04800f9783fbf35b93be9939beeeeef2d"
+    },
+    {
+      "path": "datasets/knowledge/jd-phone-guide/models/iqoo-z3.md",
+      "bytes": 944,
+      "sha256": "18c38936da1b86880b957062a1972c37c5ac775b6b1b76849c1100383bd527fa"
+    },
+    {
+      "path": "datasets/knowledge/jd-phone-guide/models/iqoo-z5.md",
+      "bytes": 1350,
+      "sha256": "5a9ef529d618fcceba7222de2078b66b51ce6ba9414d5e97a57627f1af99df7b"
+    },
+    {
+      "path": "datasets/knowledge/jd-phone-guide/models/iqoo-z5x.md",
+      "bytes": 948,
+      "sha256": "188d230613b383243a599c5a6c35f75a2c3f6cfb7e5111ea287ef6b4cdd3a929"
+    },
+    {
+      "path": "datasets/knowledge/jd-phone-guide/models/oppo-k9-pro.md",
+      "bytes": 1404,
+      "sha256": "573d6da17c994daf93a9b5c7a1b730f5b2ab72372717e40773d3c7036ba45a7f"
+    },
+    {
+      "path": "datasets/knowledge/jd-phone-guide/models/oppo-k9s.md",
+      "bytes": 978,
+      "sha256": "691b71617eaefea917d75e3ef5cae5928a26ddf355cca4a1bed93284bf8a44fa"
+    },
+    {
+      "path": "datasets/knowledge/jd-phone-guide/models/realme-gt-neo2.md",
+      "bytes": 1455,
+      "sha256": "ae15509deac1f6257e8eac4fbebbfc417e59fccc31f40b24b45a00594374285d"
+    },
+    {
+      "path": "datasets/knowledge/jd-phone-guide/models/redmi-k40-gaming.md",
+      "bytes": 1731,
+      "sha256": "f19692f5b4f9577248430a0db9f6005bc522d135c021a325dbb0775e07ffa89f"
+    },
+    {
+      "path": "datasets/knowledge/jd-phone-guide/models/redmi-k40.md",
+      "bytes": 1006,
+      "sha256": "54c575a736bb81c75d82b1ca20f1326519968fd7fe8760f47c5af31288925706"
+    },
+    {
+      "path": "datasets/knowledge/jd-phone-guide/models/vivo-s12.md",
+      "bytes": 946,
+      "sha256": "2bd61bbca294d84b2d4936b6630aa423e642886d87b48ee1655dbe06d1993d5c"
+    },
+    {
+      "path": "datasets/knowledge/jd-phone-guide/models/vivo-t1.md",
+      "bytes": 922,
+      "sha256": "084962d7bb6f2942389f93695db96155e64c1154e7bdcf17a5dacbda770769ac"
     },
     {
       "path": "datasets/knowledge/phone-v1/COVERAGE.md",
@@ -13676,6 +14601,11 @@
       "path": "docs/FEATURE_MAP.md",
       "bytes": 2270,
       "sha256": "fda8b37b4d1fb8966d1b1e18a1e877099fd8e7781a55609c92481bd37f34cf59"
+    },
+    {
+      "path": "docs/GUIDE_AGENT.md",
+      "bytes": 6390,
+      "sha256": "461145609567499d63508e5082ab846bbaf3fb51cdd1c88ed78579457f4a0a2a"
     },
     {
       "path": "docs/PUBLIC_RELEASE_RUNBOOK.md",
@@ -13874,18 +14804,18 @@
     },
     {
       "path": "docs/demo/agent/README.md",
-      "bytes": 2369,
-      "sha256": "64d346bc64a6fe9a4be2cc031999fb54b7899278872069396cc0eefa6d1f0694"
+      "bytes": 2757,
+      "sha256": "3d2a3acd238369f5f4928e6bafdbb0dc30bb4e71b461c056e925fdbbaa57ff20"
     },
     {
       "path": "docs/demo/backend/README.md",
-      "bytes": 2116,
-      "sha256": "d5acc07c0e9625f7d0c0bca7d89bd00002ed2e9f92fe88665a7daa602662a489"
+      "bytes": 2716,
+      "sha256": "163a2f526038e6ff6487efe6899a4fa727851afe344411ea5168d891b6b88d52"
     },
     {
       "path": "docs/demo/frontend/README.md",
-      "bytes": 1936,
-      "sha256": "e352a0519a9ce7652a7b4f7865e9130f92fa7cb94334e6830a353048de08de07"
+      "bytes": 2351,
+      "sha256": "10be5d15d742b8cf50d83e50cb87155420f44d4499dc6a07ff62432268159b63"
     },
     {
       "path": "docs/diagrams/current-architecture/README.md",
@@ -15203,6 +16133,11 @@
       "sha256": "06c34d99c7b3ee25f40e6a4d75c885621d5183b00ec00242d229c66260e2277d"
     },
     {
+      "path": "frontend/benchmarks/replay-guide-skills.mjs",
+      "bytes": 7596,
+      "sha256": "acd00fd9d4f90ea1390b57f1fe9678432324a8f2b25ededa5ce2ab6efa647cce"
+    },
+    {
       "path": "frontend/compose.yaml",
       "bytes": 318,
       "sha256": "92a15252c2e085714f115c656c0ff6b970bd09ecf1ab84e51712564054a5fa7f"
@@ -15214,13 +16149,13 @@
     },
     {
       "path": "frontend/package-lock.json",
-      "bytes": 159297,
-      "sha256": "a754e134f6be0499c82b9f2010e59aaf4eac696c34d3ec02c4c7761b5d9523fa"
+      "bytes": 169847,
+      "sha256": "39e920ceb1d6746c93225d876869ec0e6fbbe642b7d2d365d9e403e415f215fb"
     },
     {
       "path": "frontend/package.json",
-      "bytes": 866,
-      "sha256": "cfce19135f18353fba550e86358f8724dde2a32ccf5eaf258b74c7006ac26999"
+      "bytes": 890,
+      "sha256": "dc946fa4c85e0d1af91976dd6abba97d5cac0b3f986f0d37ce95c82d72edbd13"
     },
     {
       "path": "frontend/playwright.config.ts",
@@ -15243,29 +16178,44 @@
       "sha256": "b45fa506195cfcdef406ba9f0c77b36ddc1a7c224040926ec70abc2fdea7b93a"
     },
     {
+      "path": "frontend/src/AgentInspector.css",
+      "bytes": 18213,
+      "sha256": "49472771aa100720c499bac830db9e417dada7e7a9bb0e5844c00cdd80b53872"
+    },
+    {
+      "path": "frontend/src/AgentInspector.tsx",
+      "bytes": 36515,
+      "sha256": "b79b79793424ed29e1fd220c43c48df433f1b3b30aa3974f8b33efd76020be51"
+    },
+    {
       "path": "frontend/src/App.css",
       "bytes": 37912,
       "sha256": "78add8b922c19cc4a04bae6170450f71de5e87dfac3cc3df94676528ad7ac4ba"
     },
     {
       "path": "frontend/src/App.tsx",
-      "bytes": 33108,
-      "sha256": "bd0f4b16d17ff1b297b8b729a2982cde3861c1a1c69daa0b3c83b2540f6ae65e"
+      "bytes": 20007,
+      "sha256": "6034edfff3db8c4e89e6d15b2a59ad9e0b36423acf58a82a423aa9cd6256a0d6"
+    },
+    {
+      "path": "frontend/src/Auth.tsx",
+      "bytes": 6618,
+      "sha256": "172fd3b2f556be155439b5f353980e4bb3cf7941c95034c06b1cfe23c2e1962a"
     },
     {
       "path": "frontend/src/BackendObserver.css",
-      "bytes": 2647,
-      "sha256": "b4e4a0f6ec60744138125b284eb47028f34b187924e9a3a47921791304b0be65"
+      "bytes": 4028,
+      "sha256": "ede0cb301398b15800c6f6530a6d711f9cabc1770e1b84dad569ca2289066886"
     },
     {
       "path": "frontend/src/BackendObserver.tsx",
-      "bytes": 6386,
-      "sha256": "19eb0a30c7c10877a1e981a37bf62ec15c9565c41b6ea1073a98518982f59da7"
+      "bytes": 7545,
+      "sha256": "85ab9fad062b367896734d50a77a40b38380c0c71ca870af9fcc51c53a080ac0"
     },
     {
       "path": "frontend/src/Benefits.tsx",
-      "bytes": 7355,
-      "sha256": "c7864b1492b3efa51dda53f246458084d3d23779c75fbc447586ebbb9207e332"
+      "bytes": 10352,
+      "sha256": "34ebcd7091ea4f6cb988a2d9909cb52422f5fa355c5cad43544f6095db33db98"
     },
     {
       "path": "frontend/src/CatalogExecutionGraph.css",
@@ -15289,13 +16239,13 @@
     },
     {
       "path": "frontend/src/ConversationHistory.tsx",
-      "bytes": 3872,
-      "sha256": "a539ba99961baeea188c558e77e4d0956729192ad2ca46a8dfb651ad6a6b8d1a"
+      "bytes": 3880,
+      "sha256": "388ce2e653e3cc581d03deed33db69f334b6d88d6fdaf5c43f744f55496cb34b"
     },
     {
       "path": "frontend/src/CustomerAfterSales.tsx",
-      "bytes": 8788,
-      "sha256": "e3522d39399d2cd38453a12f92d1f8dc9ee6c43577ad481d08eadb824e643999"
+      "bytes": 9003,
+      "sha256": "d8b06eeb5abdbf3e52abcabb88a0fbae32d57a7cc0c76c3b93c543a646724df1"
     },
     {
       "path": "frontend/src/CustomerSupportChat.tsx",
@@ -15306,6 +16256,16 @@
       "path": "frontend/src/CustomerSupportTickets.tsx",
       "bytes": 6178,
       "sha256": "c21d4cc66a850362862bc17ac99c6a2d29c87197b65f4db3b321a1a6ec36ab2a"
+    },
+    {
+      "path": "frontend/src/DeferredMessageBody.tsx",
+      "bytes": 329,
+      "sha256": "05707d1b8c31e3efbd6537b4aeefd93b767bae18fc048fa381f0b8514565ceae"
+    },
+    {
+      "path": "frontend/src/DesktopShell.css",
+      "bytes": 9757,
+      "sha256": "781440b82e4891eae35ea791096134c98ff026ac1e72c194c2cbbaad4252db36"
     },
     {
       "path": "frontend/src/ExecutionDetail.css",
@@ -15328,9 +16288,19 @@
       "sha256": "a94042a54009514e3db67c2a80d975bd59b103d609e77b963d720577ef718cfc"
     },
     {
+      "path": "frontend/src/GuideSupport.tsx",
+      "bytes": 3781,
+      "sha256": "fec28d9ac9089c976c0e9d5786a555f88d70f5ed7ed761df72653983a46c16ec"
+    },
+    {
       "path": "frontend/src/MessageBody.tsx",
       "bytes": 569,
       "sha256": "dfb590b85e0211d5ecb58aab675097a9a8d129c0f0c72a024b83b2c1093ce0a3"
+    },
+    {
+      "path": "frontend/src/ModelExchange.tsx",
+      "bytes": 8476,
+      "sha256": "f93249e87ac3ab2c8f95c45b5d0781edcbbf7ebbbfdd6912c0b5194deebdaa5c"
     },
     {
       "path": "frontend/src/OrderAfterSales.tsx",
@@ -15338,14 +16308,49 @@
       "sha256": "bcf9060ccab43645700afeb1e3f7b38c4cc31ae5e1dcaff89f76edacf161f39f"
     },
     {
+      "path": "frontend/src/OrderDetails.tsx",
+      "bytes": 7193,
+      "sha256": "9852c769886847af77ecd8977820d925bd8b6ee8d52adc8af593288f68411a25"
+    },
+    {
+      "path": "frontend/src/PurchaseHistoryResult.tsx",
+      "bytes": 1758,
+      "sha256": "e1fea94a5a30005507c0afdc0e84c9763d235a2fe467a05aadef7e31dee35896"
+    },
+    {
       "path": "frontend/src/RecommendationMode.tsx",
       "bytes": 2350,
       "sha256": "d85e1d251e2c83ca31c8681f837c858599622fcd38d5e936afcf9e79d0458c1f"
     },
     {
+      "path": "frontend/src/RetrievalTimings.tsx",
+      "bytes": 3312,
+      "sha256": "2cb1039784a5086c386d4da63d73ae16ea2fe96b86112a5cb1fd99d2a96aaeaf"
+    },
+    {
       "path": "frontend/src/RunPanel.tsx",
       "bytes": 8684,
       "sha256": "1e6e70baf7b407b3d08be4809c2df7aaa191fb66eb4cf3e91410741b32c19d27"
+    },
+    {
+      "path": "frontend/src/SearchAgentV2.css",
+      "bytes": 13627,
+      "sha256": "df2eea37ceb2ef31f7c37eb532f6c750f0e0df696c1bcc11f5546c78c41ed068"
+    },
+    {
+      "path": "frontend/src/SearchAgentV2.tsx",
+      "bytes": 26123,
+      "sha256": "8fceaa65d0fe9c120599b94c8b92ad5232c8b02ae9de420943cd37d8be2aea47"
+    },
+    {
+      "path": "frontend/src/SearchDiagnostics.css",
+      "bytes": 3339,
+      "sha256": "b55c27003e2bc7b11e9ae413c0b4df5dba0e099f71286e3c2f64f458f31870a5"
+    },
+    {
+      "path": "frontend/src/SearchDiagnostics.tsx",
+      "bytes": 7925,
+      "sha256": "e280f77ed8c8d2de02f3805cb8cba524bb78263619b0e7092b7f2fe864168ffb"
     },
     {
       "path": "frontend/src/Shop.css",
@@ -15354,13 +16359,28 @@
     },
     {
       "path": "frontend/src/Shop.tsx",
-      "bytes": 49951,
-      "sha256": "ea6526b2f493c841c26825fb0bd4b877c9e03b9c7240e544d49a5ba6d4373a76"
+      "bytes": 54323,
+      "sha256": "e968be6d700fca5ba6ba0ba70f0e66770c0bd0ee12610c182235cf34275fec38"
     },
     {
       "path": "frontend/src/ShopDrawer.tsx",
       "bytes": 693,
       "sha256": "f3b67a1e84715cc741cc4bd2bd2376e86b039b44678c7bcbacf6a93076d86fc4"
+    },
+    {
+      "path": "frontend/src/ShopOrders.tsx",
+      "bytes": 3518,
+      "sha256": "75a7689ee2a7b9a406db734871b2a5ab9cb9cc5962ec8323514e42040bf71504"
+    },
+    {
+      "path": "frontend/src/ShopProductCard.tsx",
+      "bytes": 4031,
+      "sha256": "f278c8b2593158eef5fda31c16b40c87a51e4f2da49985fcab60a49d639407e6"
+    },
+    {
+      "path": "frontend/src/TurnHistory.tsx",
+      "bytes": 7847,
+      "sha256": "5f8dc0163a2faef25d6d34d0ea5f5fec67ea57bf9661744bbc14a8231139ff3f"
     },
     {
       "path": "frontend/src/assets/hero.png",
@@ -15389,8 +16409,8 @@
     },
     {
       "path": "frontend/src/lib/api.ts",
-      "bytes": 4109,
-      "sha256": "deaa79fea31c37beee83f6b1031d5bb860f5106cbe04cdb85b2b0af7161a67de"
+      "bytes": 5280,
+      "sha256": "0624c0bdce9b1a2e3a98248595cf24f4c4b55f85e3ae8034f1cc25597eaea6e8"
     },
     {
       "path": "frontend/src/lib/backendObserver.test.ts",
@@ -15399,18 +16419,23 @@
     },
     {
       "path": "frontend/src/lib/backendObserver.ts",
-      "bytes": 1441,
-      "sha256": "8fe72062d353928b71e2cfbb8dc57338fbf994cc3e5ba742b32b28bd865330fc"
+      "bytes": 1660,
+      "sha256": "c0ab057dfbfa4b08a43a09628d8d274085b92f05a6ae1b467fc78c634a3c5147"
     },
     {
       "path": "frontend/src/lib/benefits.test.ts",
-      "bytes": 1173,
-      "sha256": "5a69d22e497aedaa4935f235c7a5fc94332c5ab5e3cd57c2e6324528919b7425"
+      "bytes": 1207,
+      "sha256": "0430b2dd8ff52e65a1d41b30705fe69fc769ebd037cc1a1e2e7e5102dfced5c5"
     },
     {
       "path": "frontend/src/lib/benefits.ts",
       "bytes": 1204,
       "sha256": "ec32e742ee523c1d98f2a7bb1bd4daff79a69908e6c01f993019afdb95a84c2c"
+    },
+    {
+      "path": "frontend/src/lib/browserBoundary.test.ts",
+      "bytes": 4655,
+      "sha256": "276638500ef59f8d574da4992cc389a3a1a0a3f2ac879db0d0f2dc6e1e7c4fb2"
     },
     {
       "path": "frontend/src/lib/catalogFlow.test.ts",
@@ -15428,14 +16453,19 @@
       "sha256": "541077908cde684123841ac791e8fd780bcda22fc7134eb4375fa9cb1bceb8d3"
     },
     {
+      "path": "frontend/src/lib/eventStreamRequest.ts",
+      "bytes": 1169,
+      "sha256": "4244f916fbe675fe91546fd75c8d99098c9c3295a7c6d7400de3bb6a3e8d1a92"
+    },
+    {
       "path": "frontend/src/lib/explainExecution.test.ts",
       "bytes": 845,
       "sha256": "6c901c5c740a4660a34a844a38adf7c1c4da02eb8bd82f9bccd719bfc2850a05"
     },
     {
       "path": "frontend/src/lib/explainExecution.ts",
-      "bytes": 4687,
-      "sha256": "4134cd6b932edd5b168e9c64b7dd5211d92b54a531cf54b4256a6448b7c68edf"
+      "bytes": 4574,
+      "sha256": "6be0e637d380923db442e438b76f47d8b51730c8ff7f25306fc31ecfe49e7381"
     },
     {
       "path": "frontend/src/lib/identity.ts",
@@ -15444,23 +16474,23 @@
     },
     {
       "path": "frontend/src/lib/learningCatalog.test.ts",
-      "bytes": 5782,
-      "sha256": "f1ccc6cc8d7bb27b909c62292ef66875a17ccbf5f479e04b0a6eb2881e7d86ae"
+      "bytes": 6258,
+      "sha256": "0e10eb7d99c89d5b4d7cdd4907b58d0faa4dce3147824df07c6cc27c3baeec8f"
     },
     {
       "path": "frontend/src/lib/learningCatalog.ts",
-      "bytes": 61628,
-      "sha256": "c15419b89caae327d5321c04eda831b5282623fb9507fc10fee1c26269d09881"
+      "bytes": 75510,
+      "sha256": "3d3ac47341cd29468bdbc36585c7f0c41ef608a8bc1f7e4b4b6d8fc74e3c729c"
     },
     {
       "path": "frontend/src/lib/learningFlow.test.ts",
-      "bytes": 5623,
-      "sha256": "3d7f58489b3706f18bf1ecd69fd1c71f0df8f489fa24cd5862255ccd9761ca84"
+      "bytes": 6460,
+      "sha256": "3f4509d3c9e80b612ef81cb2e897b84a5870711d4ee0d85d4ba4d1bbb8befd68"
     },
     {
       "path": "frontend/src/lib/learningFlow.ts",
-      "bytes": 19950,
-      "sha256": "c4ae13caa451c9e7dc8d3112a939478573131f0e0291d8fb23d0a88f67d888de"
+      "bytes": 21307,
+      "sha256": "12b0d76821c1b35c60b3bc4bb181463b5ee006e0dd928ed518cb060c3b633543"
     },
     {
       "path": "frontend/src/lib/message-body.test.tsx",
@@ -15469,18 +16499,18 @@
     },
     {
       "path": "frontend/src/lib/orders.test.ts",
-      "bytes": 3242,
-      "sha256": "9da8f15008ed5f73dedd83c482a3874d4b74ac21b57201dcae118952ec6c9560"
+      "bytes": 3493,
+      "sha256": "0d774f15b2cc46cfc218587f4585262ef98349e2b691b622fd67c5becd5fb7da"
     },
     {
       "path": "frontend/src/lib/orders.ts",
-      "bytes": 4699,
-      "sha256": "ec1c0c6b0662011274af1179969fbaa59ec681582c17cda776620aeb3120b73a"
+      "bytes": 4718,
+      "sha256": "5285957e389f41a59fa5d08308032499c9eb43d90be9bf0d3077ff9f5494e965"
     },
     {
       "path": "frontend/src/lib/proxy.test.ts",
-      "bytes": 668,
-      "sha256": "63cb9655ffed30d4061d292142207cb8ed4341e75bafe3dbfbff9c5da4147074"
+      "bytes": 684,
+      "sha256": "68a08251bd41f4f53f413c5c7941a70f4aa20ae043dbb97045e47fccc5aa7460"
     },
     {
       "path": "frontend/src/lib/requestJourney.test.ts",
@@ -15498,6 +16528,21 @@
       "sha256": "f1d8d6979306c3f4819d51073d88daf57ce7a8123c255d8c15796334983223c5"
     },
     {
+      "path": "frontend/src/lib/searchAgentStream.test.ts",
+      "bytes": 3270,
+      "sha256": "240bcf836d31a34f35d348168f5398ad35bd7856404d7cf2aab20b289f445240"
+    },
+    {
+      "path": "frontend/src/lib/searchAgentStream.ts",
+      "bytes": 3123,
+      "sha256": "7d7c97e2be452d9b6e5de8b9ab7c3490518fd0a63171c4db0924068e112acc1c"
+    },
+    {
+      "path": "frontend/src/lib/searchAgentView.ts",
+      "bytes": 4275,
+      "sha256": "a17125a0f38c2b39cdb167e5ade93a690e468a50045cbf8914b8455cdcd67115"
+    },
+    {
       "path": "frontend/src/lib/support.test.ts",
       "bytes": 2266,
       "sha256": "d220dff65973c74931a7565122d728fffaaf2845ca2c50180e5a39c5422578f3"
@@ -15508,39 +16553,54 @@
       "sha256": "389c3c25a16ee6f0bf7e18507041864a188f96abb515ae7a49e304d92cd8f7d1"
     },
     {
+      "path": "frontend/src/lib/tabOrder.ts",
+      "bytes": 2505,
+      "sha256": "5e69eabb18547ec5c093f9ed20fb375c7a5b50f996c689e592c21740c2d60bc2"
+    },
+    {
+      "path": "frontend/src/lib/useOrderRecovery.ts",
+      "bytes": 3519,
+      "sha256": "27d626937a6509fa3512e98e7a82af79a7df290d65cc0213e5a40762310a0c14"
+    },
+    {
       "path": "frontend/src/lib/workspace.test.ts",
       "bytes": 3345,
       "sha256": "92401970851ef46cc316051438f1404d6e0b3f9ffdcbb9072d584437f31a8f4b"
     },
     {
       "path": "frontend/src/lib/workspace.ts",
-      "bytes": 10555,
-      "sha256": "792b23689e4c9f61e658a67c9bf7175d9eb43fdd583eac37d9ccaa3b18026a38"
+      "bytes": 11963,
+      "sha256": "9a7a0525e8b017d7611a873f101e9cbfcef1085faf6547fdb43ec6cf8d3aa2d7"
     },
     {
       "path": "frontend/src/lib/workspaceStream.test.ts",
-      "bytes": 6327,
-      "sha256": "9a4c9a49ad36b4991d6fc0506942ccb75ce75411c8d9fe56ccde0452d4765984"
+      "bytes": 7933,
+      "sha256": "ef778be6b5eaee5d32fd160ea0e7208c5b28058a661a0df96590ee4bcaa1d112"
     },
     {
       "path": "frontend/src/lib/workspaceStream.ts",
-      "bytes": 5146,
-      "sha256": "501773e4c3bf2e0fe440162b1296c570cbd6fb7f04607a8a4488a7bb2c65c18f"
+      "bytes": 5283,
+      "sha256": "266be054e77c497177f50aea1fcfd644d0af4f140a5d1548d813600f085542d9"
     },
     {
       "path": "frontend/src/main.tsx",
-      "bytes": 406,
-      "sha256": "7054a6d1d5765c696f2c4869daef45d0d3a66fb8003c070ec34e7d6678439fcb"
+      "bytes": 583,
+      "sha256": "bef2f369e8540b057e09abfd72c085fcc800008f16b36173ee58b4e290469314"
     },
     {
       "path": "frontend/tests/backend-explainer.spec.ts",
-      "bytes": 3595,
-      "sha256": "04b586f79e80fc989f2e8e2be46270d47b1fe720740730fce22d3099c964ad2c"
+      "bytes": 4203,
+      "sha256": "70860c50502c2f36d1e2094bcf19487ebc77d95cbf88b65a85a02070906ad5ee"
     },
     {
       "path": "frontend/tests/backend-observer.spec.ts",
       "bytes": 4649,
       "sha256": "474e0b24bb3028fce22d444c5a2f1800d559e8cc96977b052fc2ac56d10be45e"
+    },
+    {
+      "path": "frontend/tests/browser-session-multitab-live.spec.ts",
+      "bytes": 4056,
+      "sha256": "34f5b1394b1f5183f4069242679b88b9b660b32b918d959455d7cd4a9598ac41"
     },
     {
       "path": "frontend/tests/catalog-execution.spec.ts",
@@ -15569,13 +16629,23 @@
     },
     {
       "path": "frontend/tests/chat-streaming.spec.ts",
-      "bytes": 3737,
-      "sha256": "ef4a359f5161a9b392c884eea20504f0b7a8d6a9250e51c1dfa83ce159708e7e"
+      "bytes": 3796,
+      "sha256": "c0dd55733813be5ad078019f18cb36216a1efd2a95ce88dbcd9342bde56eb52f"
     },
     {
       "path": "frontend/tests/click-journey.spec.ts",
       "bytes": 8115,
       "sha256": "295b008422ba36d5ea67efa34a9e1601bcb063d089d92a43d21f147f785b1102"
+    },
+    {
+      "path": "frontend/tests/confirmation-key-live.spec.ts",
+      "bytes": 5825,
+      "sha256": "579356864bf5331ff7d4aba0309525b5c951679331a725913487904155fb66c9"
+    },
+    {
+      "path": "frontend/tests/confirmation-key-production.spec.ts",
+      "bytes": 3164,
+      "sha256": "1ff0a203b0528e842844ada6f64ce26776182f7c7ac3a9f151cb47fe8388787b"
     },
     {
       "path": "frontend/tests/controls-live.spec.ts",
@@ -15603,6 +16673,16 @@
       "sha256": "6dd420102ac70dc7952c9ba0c9201e6a20b34ae6179835c2d34e34c4c03152d1"
     },
     {
+      "path": "frontend/tests/flash-sale-inventory.spec.ts",
+      "bytes": 3158,
+      "sha256": "11ff75f337adf9a683df5350cecaa0691d43054aabc551b383a79410d6b443d6"
+    },
+    {
+      "path": "frontend/tests/flash-sale-live.spec.ts",
+      "bytes": 2795,
+      "sha256": "de0ea16e2ac5c2a36d95ee7620778f548d157e2eba3eba773a64974f4c605e16"
+    },
+    {
       "path": "frontend/tests/four-repairs.spec.ts",
       "bytes": 10354,
       "sha256": "fd6c34e94e8e4127830098bdde56eefc0dec1d03dc2929b30a49e69bfb779d44"
@@ -15616,6 +16696,16 @@
       "path": "frontend/tests/full-catalog-public.spec.ts",
       "bytes": 1811,
       "sha256": "4c102e82d4c7f7be9e87c954c091cbb6c0636b68dc0cb2d87b6f23c7cf03b530"
+    },
+    {
+      "path": "frontend/tests/guide-stream-recovery.spec.ts",
+      "bytes": 8005,
+      "sha256": "edb52d54ce2f9531d9e0ff3d6136ed6f5083e7cd08ac51697259b0dc53349987"
+    },
+    {
+      "path": "frontend/tests/guide-transaction-boundary.spec.ts",
+      "bytes": 3541,
+      "sha256": "615de04f010ec953e76b3f954f945c2dc865575b6784f62f4e0aac3abf0d1825"
     },
     {
       "path": "frontend/tests/learning-flow.spec.ts",
@@ -15638,9 +16728,49 @@
       "sha256": "794dc9ae8714440150651da66fa222778ff0774528cf30207d18508d27ea01c6"
     },
     {
+      "path": "frontend/tests/order-recovery-live.spec.ts",
+      "bytes": 5707,
+      "sha256": "042616f20b98cf526c5efc29ec3ffe96c56b2b25b6c860f3fbb4c117be6b6516"
+    },
+    {
+      "path": "frontend/tests/order-recovery.spec.ts",
+      "bytes": 7146,
+      "sha256": "ccee526ae28bb51a5ec53b82f09cb6cc9fc2c4759a3916a5c6526df0501ef0fd"
+    },
+    {
       "path": "frontend/tests/orders.spec.ts",
       "bytes": 16929,
       "sha256": "8024da2423924d95ebc6eee3d440bd49fbd907d9748118e78f7aa80d6b574b72"
+    },
+    {
+      "path": "frontend/tests/payment-capability-recovery.spec.ts",
+      "bytes": 3142,
+      "sha256": "bf45b2ea008b15928e57c1d38584b3e133ec829682a41f41cc1787e43e615dc9"
+    },
+    {
+      "path": "frontend/tests/refactor-acceptance.spec.ts",
+      "bytes": 2231,
+      "sha256": "8d7facfd288e0a62851dfbebb21fca1410a5be10b88104b86130308446fc59ae"
+    },
+    {
+      "path": "frontend/tests/search-agent-v2-commerce-live.spec.ts",
+      "bytes": 10468,
+      "sha256": "cbc404ed8e9fee09467c8184a4789bc1a548da90cdd9597568b3cde90b752aa7"
+    },
+    {
+      "path": "frontend/tests/search-agent-v2-fast-finish.spec.ts",
+      "bytes": 4049,
+      "sha256": "5e3fd4874678f5167ec5a72dfad31e3072d1c51da71dfe4956fea36e58ba1259"
+    },
+    {
+      "path": "frontend/tests/search-agent-v2-fast-live.spec.ts",
+      "bytes": 10931,
+      "sha256": "308167f59f9b567be14f69cc165e3af6a1e662098065214f18e487584d706fd5"
+    },
+    {
+      "path": "frontend/tests/search-agent-v2-fast-resume.spec.ts",
+      "bytes": 7908,
+      "sha256": "d7b7e841ccdaedf20333f705168d957bb68d8211585d4fb92e6cc939412de666"
     },
     {
       "path": "frontend/tests/session-recovery.spec.ts",
@@ -15673,6 +16803,16 @@
       "sha256": "e9e7c28d292e32065d35a15dfb0efd12b4dd341ab4fd0391eb8f24f8f47fddce"
     },
     {
+      "path": "frontend/tests/tab-checkout-live.spec.ts",
+      "bytes": 4494,
+      "sha256": "aa64101961db4f526a3b41853b0413fb5f6736e2ab5b87152bf3464c2539909f"
+    },
+    {
+      "path": "frontend/tests/transaction-backend-observer.spec.ts",
+      "bytes": 12758,
+      "sha256": "e6c9c712a4f2344bae7fc197dceb47f9d8ffd892c0985cc733b031a7534a6a8b"
+    },
+    {
       "path": "frontend/tests/workspace-sse.spec.ts",
       "bytes": 4463,
       "sha256": "7efb0ffc7fa93cf54c051c3343b68ccc152ad19b470c6b192dc5cc595de1c9e0"
@@ -15694,8 +16834,48 @@
     },
     {
       "path": "frontend/vite.config.ts",
-      "bytes": 1058,
-      "sha256": "c26734bdbe613b4f53203812682cbdfe6daff745f47eb40cad910ba34e3ef554"
+      "bytes": 1169,
+      "sha256": "63e7090be59f2e7c6f0f06f89ab13ced04d9b207a8af9e67377964410afdb6c7"
+    },
+    {
+      "path": "jd-phone-backend/.gitignore",
+      "bytes": 13,
+      "sha256": "3723dc6a4ad0012b40ad5d9123b098b20e42e767d06bc80bc4f0782523f3f6d7"
+    },
+    {
+      "path": "jd-phone-backend/catalog.go",
+      "bytes": 6161,
+      "sha256": "7202222400066b5574eb266daa6253531ad0cf66c60314fba7d1d86c289e6e6a"
+    },
+    {
+      "path": "jd-phone-backend/go.mod",
+      "bytes": 887,
+      "sha256": "4046b28ab8f5d760f0fbc56449d6f7815c43b7c6c3ef9865af19bc064d11757f"
+    },
+    {
+      "path": "jd-phone-backend/go.sum",
+      "bytes": 5758,
+      "sha256": "2874f8886c2870568b9dc6cd7932b9156a70cf5eb845428e5fcd46f018126d6f"
+    },
+    {
+      "path": "jd-phone-backend/import.go",
+      "bytes": 3862,
+      "sha256": "f7493b7c78868c3f80b63c05442a7172958cc23abfc13c2590887f357d441ec1"
+    },
+    {
+      "path": "jd-phone-backend/import_test.go",
+      "bytes": 2957,
+      "sha256": "8a8a40a5f004e1ae4df989c79e79c1739f80d9ce3b42656e43cac38bd6023710"
+    },
+    {
+      "path": "jd-phone-backend/main.go",
+      "bytes": 2447,
+      "sha256": "11f476a62b198a7f251d9bbe0c1981e2d8aabdf83fd3526f603f31dee3ec0572"
+    },
+    {
+      "path": "jd-phone-backend/导购系统提示词全文.md",
+      "bytes": 19218,
+      "sha256": "07416b8b39675a063e0187e6c948a48249e4dd41b8f3dda86e467377721f1e92"
     },
     {
       "path": "observability/prometheus.yml",
@@ -15976,6 +17156,11 @@
       "path": "scripts/build_catalog_metadata_repair.py",
       "bytes": 8780,
       "sha256": "37e2eb9dbda6106652028fe96084df4086cdc67535bd625902e26b43c391f919"
+    },
+    {
+      "path": "scripts/build_jd_phone_wiki.py",
+      "bytes": 12289,
+      "sha256": "fcf523d58dd318e2846ba78e411ad602eb710214701aea9153e6b3a04f573bcf"
     },
     {
       "path": "scripts/build_kuaisearch_strict_phone_semantic_review_and_worsening_v1.py",
@@ -17009,13 +18194,13 @@
     },
     {
       "path": "scripts/public-release-scope.json",
-      "bytes": 1215,
-      "sha256": "8bfe804e54d914c70fbd49fc8e52824d95b71e26e0e14479bc1d79a0b2d51e08"
+      "bytes": 6213,
+      "sha256": "932007ab03d4e86c154fd462b6f0091a04c69da820c3f91a918a66f0df18b737"
     },
     {
       "path": "scripts/public_release.py",
-      "bytes": 22794,
-      "sha256": "d9a60025d7c5279bbb193e565dd6b49bbd185ff04212eeef0e040fd98a37ebfa"
+      "bytes": 26678,
+      "sha256": "779306d47b98577d863cf371690aebc7b7e275965a95e424fff3dcde19a5528f"
     },
     {
       "path": "scripts/reliability-lab-20260910/broker.py",
@@ -17174,8 +18359,8 @@
     },
     {
       "path": "scripts/tests/test_public_release.py",
-      "bytes": 7151,
-      "sha256": "08ca9e410d548a954b045302584c22c42088bbcf19da4920e6015a4183745fe6"
+      "bytes": 9149,
+      "sha256": "488169df32f28ee723f0cfa3f95ca8e4530cee248ad93961491b4ff96314772a"
     },
     {
       "path": "scripts/trace_shopping_flow.py",
@@ -17238,6 +18423,21 @@
       "sha256": "654b5c8cade5785f00f503670cda4f29c9f4b7368dfcade9125508f9ba9104d3"
     },
     {
+      "path": "scripts/verify_guide_agent_transport.py",
+      "bytes": 4889,
+      "sha256": "6f235b9fd79bb36afd23e6224983839943703a12a765d2717a517ddddbae3c37"
+    },
+    {
+      "path": "scripts/verify_guide_java_mcp.py",
+      "bytes": 5694,
+      "sha256": "01396e59529d762b3bdacdb35c0f60fdcc69e606d88cd212ee269f3556246b16"
+    },
+    {
+      "path": "scripts/verify_guide_phone_loop.py",
+      "bytes": 12714,
+      "sha256": "e7258e5582c89036b0a5353892a4e3080305e405a2357815d2ae70ae87948f78"
+    },
+    {
       "path": "scripts/verify_phone_budget_table_20260913.py",
       "bytes": 3923,
       "sha256": "ed989d5b2b75a1c8b410c0237c33b0f4eabc5260059539949fe15da0c849965e"
@@ -17296,6 +18496,161 @@
       "path": "scripts/watch-shopping-memory-v14-catalog.ps1",
       "bytes": 5023,
       "sha256": "f3f43758e22498cd9e4f3e1db1b2864957be2fd9ec84a37502622cf67fd9e39b"
+    },
+    {
+      "path": "tests/guide_fault_matrix/GuideBoundaryTests.java",
+      "bytes": 3438,
+      "sha256": "ad7b1c0ba57878bd12ec7aad5ce049265d31dac1c261e60e8b0d671d48b894da"
+    },
+    {
+      "path": "tests/guide_fault_matrix/LedgerMatrix.java",
+      "bytes": 5639,
+      "sha256": "a0df4fce14572f0266aea824a28b48746aab25291ed6ade4efca4aaa1b1e81f0"
+    },
+    {
+      "path": "tests/guide_fault_matrix/README.md",
+      "bytes": 951,
+      "sha256": "4a0ac111c92558c4fcf0d0add2b765945385ffc5601190d1f9f5cddd937578f7"
+    },
+    {
+      "path": "tests/guide_fault_matrix/run_agent.py",
+      "bytes": 3683,
+      "sha256": "c1ac9235f6a3e9ceb850e1c66c452fad67ff1f2a33af5489f8e7c92457b66ed9"
+    },
+    {
+      "path": "tests/guide_fault_matrix/run_java.ps1",
+      "bytes": 1250,
+      "sha256": "11e7fd238a8fcc85e87e5b179d4e37700c1546d82c75b989f3ff56f8bc7605ce"
+    },
+    {
+      "path": "tests/guide_fault_matrix/summarize.py",
+      "bytes": 1545,
+      "sha256": "5c4ff4ed1ace55441280385f94d8ca6ff7c8d4052d920369a23937cbfa296442"
+    },
+    {
+      "path": "tests/test_guide_account_preferences.py",
+      "bytes": 4505,
+      "sha256": "cd2a7a0eacb8b746caeb59aafbbe6393e65dbd2b258292a1866172aa2d10480c"
+    },
+    {
+      "path": "tests/test_guide_conversation_store.py",
+      "bytes": 2012,
+      "sha256": "33f0417b06495648a0750321f7fac64f4f6b5445c0f0e924cdd9b2db04a7e540"
+    },
+    {
+      "path": "tests/test_guide_phone_wiki.py",
+      "bytes": 10750,
+      "sha256": "c7b84d1255fcd8164807613200b181e2f35e11628d316501044f987b8eee9520"
+    },
+    {
+      "path": "tests/test_guide_selection.py",
+      "bytes": 2639,
+      "sha256": "5ed5348ac75800ea6d927070cdd5541062abbf15607e7fa175811839ec503de8"
+    },
+    {
+      "path": "tests/test_guide_skills_planning.py",
+      "bytes": 6332,
+      "sha256": "a8b03a6128765a0da403e3870d0d3636170cecd64a2f00ba1b620331acea9880"
+    },
+    {
+      "path": "tests/test_guide_transaction_boundary.py",
+      "bytes": 1885,
+      "sha256": "6e2b89fd3782ebc96f02faceac2cb7b49a7801c7bf2af469ac7dab5582727b0a"
+    },
+    {
+      "path": "tests/test_search_agent_v2_api.py",
+      "bytes": 4257,
+      "sha256": "0aa1e3584324f48f48fdaaa5e74bb23fe7a7110a8193b7f3f226af48d5f4f8e4"
+    },
+    {
+      "path": "tests/test_search_agent_v2_catalog_scope.py",
+      "bytes": 1057,
+      "sha256": "6aef6a340806fc789996a49c0d83a8c67beb8688a9ee33aa5764c332af106d8d"
+    },
+    {
+      "path": "tests/test_search_agent_v2_commerce.py",
+      "bytes": 22348,
+      "sha256": "e59b0437a09e01d9fddbdecbd51a99d76de966c3e71f38e1a24bb0c016eabdfb"
+    },
+    {
+      "path": "tests/test_search_agent_v2_context.py",
+      "bytes": 4743,
+      "sha256": "940fb98b417a67610a6fd61e244200d9cb82588df78b6bebf6f6b2520609a341"
+    },
+    {
+      "path": "tests/test_search_agent_v2_core.py",
+      "bytes": 7545,
+      "sha256": "4751e6f079af29de88364f6bc837997c46b4d118081b8ca3fd8bafe8893e360a"
+    },
+    {
+      "path": "tests/test_search_agent_v2_diagnostics.py",
+      "bytes": 4094,
+      "sha256": "e16db3c07c20f5c011bcd340446e6dfc80a8c521fcb94161421a53e86daf8363"
+    },
+    {
+      "path": "tests/test_search_agent_v2_drafts.py",
+      "bytes": 487,
+      "sha256": "e547af78df293b4efc6a575272a3714a4e2146c2dc068fa831190ea8eb0945dd"
+    },
+    {
+      "path": "tests/test_search_agent_v2_facts.py",
+      "bytes": 3186,
+      "sha256": "d0592adcf70fb57dd7231882ce2f1cb7126fa274dfa49d306e4e931177b000ce"
+    },
+    {
+      "path": "tests/test_search_agent_v2_fast.py",
+      "bytes": 11845,
+      "sha256": "b6548f1ac9e7e48a68232fa2d02e1b73c2f97cc22e84d540d7733bb349a50384"
+    },
+    {
+      "path": "tests/test_search_agent_v2_grounding.py",
+      "bytes": 19593,
+      "sha256": "e08d7d27edac891b054cafa3db0cdf9de73fb259be1c14c4fbff77e79681d43d"
+    },
+    {
+      "path": "tests/test_search_agent_v2_java_mcp.py",
+      "bytes": 6863,
+      "sha256": "3abc7a9fd6f70994e92089bdfa253bdd22154e2338a15e820ecc8ff15bb8914a"
+    },
+    {
+      "path": "tests/test_search_agent_v2_purchase_history.py",
+      "bytes": 2267,
+      "sha256": "112f12703f564142c2ece740b94f12dc4ec3dee3eef1d8e5017bc720da440def"
+    },
+    {
+      "path": "tests/test_search_agent_v2_recovery.py",
+      "bytes": 9823,
+      "sha256": "29c48724539112891256e6364d9c09539f2a6d894914e2e75e4690c7c2192af7"
+    },
+    {
+      "path": "tests/test_search_agent_v2_runtime.py",
+      "bytes": 28019,
+      "sha256": "8e22238e3fcbf17b1db0140921975fa2882344be49be0650322b725596669687"
+    },
+    {
+      "path": "tests/test_search_agent_v2_telemetry.py",
+      "bytes": 5509,
+      "sha256": "bc9b9a04b9080bca9ef934a16272f8338a5d9b77c50317b1eedc584177bd8661"
+    },
+    {
+      "path": "tests/test_search_agent_v2_tool_cache.py",
+      "bytes": 2261,
+      "sha256": "523b180e30bf57be20db8a585327ee2c082372090df6bb9c90bd6bb16b3b45bd"
+    },
+    {
+      "path": "tests/test_search_agent_v2_tool_contract.py",
+      "bytes": 16479,
+      "sha256": "c3e0a3246293ffe59ebeb576cf8015eb633bf478d6e9d9c60ceea2a07f13487b"
+    },
+    {
+      "path": "tests/test_search_agent_v2_turn_trace.py",
+      "bytes": 12496,
+      "sha256": "65cf2cddc8b92dd3c213f1c943711fb71383de3da4ca54d6b0ba1c2bf65bf02d"
+    },
+    {
+      "path": "tests/verify_guide_process_recovery.py",
+      "bytes": 8371,
+      "sha256": "44f6ca6d55ea5fa92fbeefce5a4754307002a19a9cd149224485e21cc032a4ac"
     }
   ]
 }

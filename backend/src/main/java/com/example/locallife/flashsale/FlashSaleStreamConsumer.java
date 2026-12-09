@@ -220,8 +220,7 @@ class FlashSaleStreamConsumer {
                     failure, required(fields, "orderId"), campaignId, userId
             );
             if (compensate) {
-                redisGateway.compensate(campaignId, userId, required(fields, "orderId"));
-                persistenceService.compensationCompleted(required(fields, "orderId"));
+                persistenceService.compensate(required(fields, "orderId"), campaignId, userId);
             }
             acknowledge(record);
         } catch (Exception deadLetterFailure) {

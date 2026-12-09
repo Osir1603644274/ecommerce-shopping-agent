@@ -21,13 +21,14 @@ import java.util.Optional;
 import java.util.UUID;
 import java.util.concurrent.ThreadLocalRandom;
 import java.util.concurrent.TimeUnit;
+import java.util.concurrent.atomic.AtomicLong;
 
 @Component
 @ConditionalOnProperty(prefix = "local-life.cache.product", name = "enabled", havingValue = "true", matchIfMissing = true)
 public class ProductCache {
     private static final Logger log = LoggerFactory.getLogger(ProductCache.class);
     public static final String INVALIDATION_CHANNEL = "local-life.cache-invalidation.v1";
-    private static final String KEY_PREFIX = "local-life:product:detail:v1:";
+    private static final String KEY_PREFIX = "local-life:product:detail:v2:";
     private static final String LOCK_KEY_PREFIX = "local-life:lock:product:detail:";
     private static final DefaultRedisScript<Long> UNLOCK_SCRIPT = new DefaultRedisScript<>(
             """
@@ -44,6 +45,19 @@ public class ProductCache {
     private final Duration emptyTtl;
     private final Duration lockTtl;
     private final Cache<Long, ProductCacheLookup> localCache;
+    private final Cache<Long, ProductCacheLookup> fallback = Caffeine.newBuilder()
+            .maximumSize(2_048).expireAfterWrite(Duration.ofSeconds(2)).build();
+    private final AtomicLong retryRedisAt = new AtomicLong();
+    private static final long COOLDOWN = TimeUnit.SECONDS.toNanos(1);
+    @Value("${local-life.cache.product.slow-redis-ms:75}")
+    private long slowRedisMillis = 75;
+    // Bounded even for expired/missing products. A collision only skips an unrelated fill.
+    private final long[] generations = new long[256];
+    private static final DefaultRedisScript<Long> FILL_IF_OWNER = new DefaultRedisScript<>("""
+            if redis.call('get', KEYS[1]) ~= ARGV[1] then return 0 end
+            redis.call('psetex', KEYS[2], ARGV[2], ARGV[3])
+            return 1
+            """, Long.class);
     private final MeterRegistry meters;
 
     public ProductCache(
@@ -84,22 +98,39 @@ public class ProductCache {
             record("l1", local.isHit() ? "hit" : "empty");
             return local;
         }
+        ProductCacheLookup recent = fallback.getIfPresent(id);
+        if (recent != null) {
+            record("fallback", "hit");
+            return recent;
+        }
+        long started = System.nanoTime();
+        long retryAt = retryRedisAt.get();
+        long probeDeadline = started + COOLDOWN;
+        if (retryAt != 0 && (started - retryAt < 0 || !retryRedisAt.compareAndSet(retryAt, probeDeadline))) {
+            return ProductCacheLookup.miss();
+        }
+        long generation = generation(id);
         try {
             String json = redisTemplate.opsForValue().get(key(id));
+            if (System.nanoTime() - started >= TimeUnit.MILLISECONDS.toNanos(slowRedisMillis)) {
+                backOffRedis();
+            } else if (retryAt != 0) {
+                retryRedisAt.compareAndSet(probeDeadline, 0);
+            }
             if (json == null) {
                 record("l2", "miss");
                 return ProductCacheLookup.miss();
             }
             if (json.isBlank()) {
                 ProductCacheLookup empty = ProductCacheLookup.empty();
-                localCache.put(id, empty);
+                putLocal(id, generation, empty);
                 record("l2", "empty");
                 return empty;
             }
             ProductCacheLookup hit = ProductCacheLookup.hit(
                     objectMapper.readValue(json, ProductDetailResponse.class)
             );
-            localCache.put(id, hit);
+            putLocal(id, generation, hit);
             record("l2", "hit");
             return hit;
         } catch (JsonProcessingException ex) {
@@ -107,48 +138,71 @@ public class ProductCache {
             record("l2", "corrupt");
             return ProductCacheLookup.miss();
         } catch (RuntimeException ex) {
+            backOffRedis();
             log.warn("Failed to read product cache for id={}", id, ex);
             record("l2", "error");
             return ProductCacheLookup.miss();
         }
     }
 
-    public void putDetail(Long id, ProductDetailResponse detail) {
+    private void backOffRedis() {
+        retryRedisAt.set(System.nanoTime() + COOLDOWN);
+    }
+
+    boolean bypassRedis() {
+        return retryRedisAt.get() != 0;
+    }
+
+    synchronized void rememberFallback(Long id, long observed, ProductDetailResponse value) {
+        if (generation(id) == observed) fallback.put(id, ProductCacheLookup.hit(value));
+    }
+
+    synchronized long generation(Long id) {
+        return generations[Long.hashCode(id) & 255];
+    }
+
+    private synchronized void putLocal(Long id, long observed, ProductCacheLookup value) {
+        if (generation(id) == observed) localCache.put(id, value);
+    }
+
+    void finishRebuild(Long id, String owner, long generation, Optional<ProductDetailResponse> result) {
         try {
-            redisTemplate.opsForValue().set(
-                    key(id),
-                    objectMapper.writeValueAsString(detail),
-                    jitter(detailTtl)
-            );
-            localCache.put(id, ProductCacheLookup.hit(detail));
+            String json = result.isPresent() ? objectMapper.writeValueAsString(result.get()) : "";
+            long ttl = jitter(result.isPresent() ? detailTtl : emptyTtl).toMillis();
+            Long written = redisTemplate.execute(FILL_IF_OWNER, List.of(lockKey(id), key(id)),
+                    owner, Long.toString(ttl), json);
+            if (Long.valueOf(1L).equals(written)) {
+                putLocal(id, generation, result.map(ProductCacheLookup::hit).orElseGet(ProductCacheLookup::empty));
+            }
         } catch (JsonProcessingException | RuntimeException ex) {
             log.warn("Failed to write product cache for id={}", id, ex);
         }
     }
 
-    public void putEmpty(Long id) {
-        try {
-            redisTemplate.opsForValue().set(key(id), "", jitter(emptyTtl));
-            localCache.put(id, ProductCacheLookup.empty());
-        } catch (RuntimeException ex) {
-            log.warn("Failed to write empty product cache for id={}", id, ex);
-        }
+    public static List<String> invalidationKeys(long id) {
+        return List.of(key(id), BrowseQuoteCache.key(id), lockKey(id));
     }
 
     public void deleteDetail(Long id) {
-        localCache.invalidate(id);
+        invalidateLocal(id);
         try {
-            redisTemplate.delete(key(id));
+            redisTemplate.delete(invalidationKeys(id));
         } catch (RuntimeException ex) {
             log.warn("Failed to delete product cache for id={}", id, ex);
         }
     }
 
-    public void invalidateLocal(Long id) {
+    public synchronized void invalidateLocal(Long id) {
+        generations[Long.hashCode(id) & 255]++;
+        fallback.invalidate(id);
         localCache.invalidate(id);
     }
 
-    public void invalidateAllLocal() { localCache.invalidateAll(); }
+    public synchronized void invalidateAllLocal() {
+        for (int i = 0; i < generations.length; i++) generations[i]++;
+        fallback.invalidateAll();
+        localCache.invalidateAll();
+    }
 
     public Optional<String> tryLockDetail(Long id) {
         String ownerToken = UUID.randomUUID().toString();

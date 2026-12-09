@@ -117,7 +117,7 @@ async def run(body:DemoRun,request:Request,response:Response):
             if receipt['commandSha256']!=command_digest:raise HTTPException(409,'请求标识已被其他内容使用')
             return await snapshot(key)
         if any(m.get('requestId')==body.request_id for m in state['messages']):raise HTTPException(409,'该请求已处理')
-        if state.get('checkout',{} ) and state['checkout'].get('pending'):raise HTTPException(409,'请先处理未决交易')
+        await ws._require_settled_checkout(request)
         current=state.get('recommendationDemo') or {};revision=current.get('revision',0)
         if revision!=body.expected_revision:raise HTTPException(409,'推荐需求版本已变化，请刷新')
         began=time.perf_counter()

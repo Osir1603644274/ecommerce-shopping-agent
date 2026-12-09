@@ -27,6 +27,8 @@ class DeploymentBoundaryFilter extends OncePerRequestFilter {
     );
     private static final List<String> TRADE_PATHS = List.of(
             "/api/auth", "/api/identity", "/api/orders", "/api/inventory",
+            "/api/browser", "/api/transaction-commands", "/internal/browser-session", "/internal/payment-orders",
+            "/api/after-sales", "/api/support", "/api/admin/support-simulator",
             "/api/payments", "/api/flash-sales", "/api/coupons", "/api/memory", "/api/admin/fulfillment"
     );
 
@@ -51,7 +53,8 @@ class DeploymentBoundaryFilter extends OncePerRequestFilter {
             write(response, HttpServletResponse.SC_NOT_FOUND, "该服务不拥有此接口");
             return;
         }
-        if (path.startsWith("/internal/") && properties.requireInternalToken()
+        // This exact endpoint has its own independent Agent-to-browser-session secret.
+        if (path.startsWith("/internal/") && !path.equals("/internal/browser-session/resolve") && properties.requireInternalToken()
                 && !secureEquals(request.getHeader("X-Internal-Service-Token"),
                 properties.internalToken())) {
             write(response, HttpServletResponse.SC_FORBIDDEN, "内部服务凭证无效");

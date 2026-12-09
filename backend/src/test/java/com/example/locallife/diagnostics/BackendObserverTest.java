@@ -118,8 +118,8 @@ class BackendObserverTest {
         assertTrue(source.get("snippet").toString().contains("@Select"));
         assertTrue(source.get("snippet").toString().contains("FROM product WHERE id"));
         assertFalse(source.get("snippet").toString().contains("@Insert"));
-        assertTrue(BackendTraceSource.lookup("com.example.locallife.product.ProductOfferController","get").get("snippet").toString().contains("offers.find(id)"));
-        assertTrue(BackendTraceSource.lookup("com.example.locallife.product.LocalOfferService","find").get("snippet").toString().contains("FROM product_local_offer"));
+        assertTrue(BackendTraceSource.lookup("com.example.locallife.product.ProductOfferController","get").get("snippet").toString().contains("p.priceMinor()"));
+        assertFalse(BackendTraceSource.lookup("com.example.locallife.product.ProductOfferController","get").get("snippet").toString().contains("offers.find"));
         BackendTrace.begin("GET","/api/products/1");
         BackendTrace.mark("rate_limit","Redis ZSET + Lua","allowed");
         assertTrue(BackendTrace.current().events.get(0).source.containsKey("snippet"));

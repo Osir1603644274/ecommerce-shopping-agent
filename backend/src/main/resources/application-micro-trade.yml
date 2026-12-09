@@ -25,6 +25,9 @@ spring:
         path:
           default: /actuator/health
 local-life:
+  order:
+    expiry-delay-enabled: true
+    expiry-scan-delay: PT5M
   deployment:
     role: trade
     require-internal-token: true

@@ -9,7 +9,8 @@ test('answer content paints before EOF; draft stays editable; pause keeps text',
   await page.addInitScript(()=>{
     const original=window.fetch
     window.fetch=async(input,init)=>{
-      if(String(input).includes('/control/events?'))return new Response(new ReadableStream({start(controller){
+      const url=input instanceof Request ? input.url : String(input)
+      if(url.includes('/control/events?'))return new Response(new ReadableStream({start(controller){
         (window as unknown as {emit:(data:unknown)=>void}).emit=data=>controller.enqueue(new TextEncoder().encode('data: '+JSON.stringify(data)+'\n\n'))
       }}),{headers:{'Content-Type':'text/event-stream'}})
       return original(input,init)

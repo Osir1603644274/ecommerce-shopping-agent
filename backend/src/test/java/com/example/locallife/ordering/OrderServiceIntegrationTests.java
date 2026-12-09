@@ -76,10 +76,13 @@ class OrderServiceIntegrationTests {
         assertThat(replay.id()).isEqualTo(first.id());
         assertThat(replay.status()).isEqualTo(OrderStatus.PENDING_PAYMENT.name());
         assertThat(replay.payableMinor()).isEqualTo(499800L);
+        assertThat(jdbcTemplate.queryForList(
+                "SELECT paid_minor FROM order_line_allocation WHERE order_id=? AND item_id=? AND quantity=?",
+                Long.class, first.id(), 1001L, 2)).containsExactly(499800L);
         assertThat(replay.items()).singleElement()
                 .satisfies(item -> {
                     assertThat(item.unitPriceMinor()).isEqualTo(249900L);
-                    assertThat(item.evidenceJson()).contains("\"priceStatus\":\"verified\"");
+                    assertThat(item.evidenceJson()).contains("\"priceKind\":\"local_simulated\"");
                 });
         InventoryStock stock = inventoryService.getStock("PRODUCT", 1001L);
         assertThat(stock.availableQuantity()).isEqualTo(3);
@@ -118,7 +121,7 @@ class OrderServiceIntegrationTests {
         assertThat(preview.totalMinor()).isEqualTo(499800L);
         assertThat(preview.payableMinor()).isEqualTo(499800L);
         assertThat(preview.availableQuantity()).isEqualTo(5);
-        assertThat(preview.priceEvidence()).contains("\"priceStatus\":\"verified\"");
+        assertThat(preview.priceEvidence()).contains("\"priceKind\":\"local_simulated\"");
         assertThat(orderService.listMine(userId)).isEmpty();
         InventoryStock stock = inventoryService.getStock("PRODUCT", 1001L);
         assertThat(stock.availableQuantity()).isEqualTo(5);
@@ -194,13 +197,13 @@ class OrderServiceIntegrationTests {
     }
 
     @Test
-    void unverifiedProductPriceCannotBecomeTransactionPrice() {
+    void missingProductPriceCannotBecomeTransactionPrice() {
         assertThatThrownBy(() -> orderService.create(
                 new CreateOrderRequest("PRODUCT", 1002L, 1, null),
                 userId,
                 "checkout-unverified"
         )).isInstanceOf(InvalidBusinessStateException.class)
-                .hasMessageContaining("已验证快照价格");
+                .hasMessageContaining("有效售价");
     }
 
     @Test

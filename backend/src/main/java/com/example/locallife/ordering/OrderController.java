@@ -21,10 +21,12 @@ import java.util.List;
 public class OrderController {
     private final OrderService service;
     private final OrderPageService pages;
+    private final OrdinaryOrderCreation creation;
 
-    public OrderController(OrderService service, OrderPageService pages) {
+    public OrderController(OrderService service, OrderPageService pages, OrdinaryOrderCreation creation) {
         this.service = service;
         this.pages = pages;
+        this.creation = creation;
     }
 
     @PostMapping
@@ -33,9 +35,20 @@ public class OrderController {
             @RequestHeader(name = "Idempotency-Key", required = false) String idempotencyKey,
             Authentication authentication
     ) {
-        return ResponseEntity.status(HttpStatus.CREATED)
-                .body(ApiResponse.ok(service.create(
-                        request, authentication.getName(), idempotencyKey)));
+        for(int attempt=0;attempt<3;attempt++) {
+            try {
+                // This controller is outside the transaction. Every invocation
+                // enters the service proxy with a fresh transaction/snapshot.
+                return ResponseEntity.status(HttpStatus.CREATED)
+                    .body(ApiResponse.ok(creation.create(request,authentication.getName(),idempotencyKey)));
+            } catch(OrderCreateContentionException exception) {
+                if(attempt==2)throw new com.example.locallife.common.BusinessConflictException(
+                    "订单正在并发处理，请使用原幂等键查询或重试");
+                java.util.concurrent.locks.LockSupport.parkNanos(
+                    java.util.concurrent.ThreadLocalRandom.current().nextLong(20,61)*1_000_000L);
+            }
+        }
+        throw new IllegalStateException("unreachable");
     }
 
     @PostMapping("/preview")

@@ -486,20 +486,20 @@ VALUES
 MERGE INTO product (
     id, source, source_item_id, title, brand, seller,
     category_l1, category_l2, category_l3,
-    snapshot_price_minor, currency, price_status, attribute_text,
+    price_minor, currency, attribute_text,
     data_nature, dataset_revision, source_license, provenance_url
 ) KEY(id) VALUES
     (1001, 'kuaisearch', 'fixture-phone-1', '远航 P1 5G 手机 12GB+256GB 5000mAh', '远航', '数码演示店',
      '手机/数码/电脑办公', '手机通讯', '智能手机',
-     249900, 'CNY', 'verified', '12GB内存,256GB存储,5000mAh电池,5G',
+     249900, 'CNY', '12GB内存,256GB存储,5000mAh电池,5G',
      'test_fixture', 'fixture-v1', 'MIT', 'https://huggingface.co/datasets/benchen4395/KuaiSearch'),
     (1002, 'kuaisearch', 'fixture-laptop-1', '轻舟 Air 14 笔记本 16GB 1TB 1.28kg', '轻舟', '电脑演示店',
      '手机/数码/电脑办公', '电脑整机', '笔记本电脑',
-     NULL, NULL, 'unverified', '16GB内存,1TB固态硬盘,14英寸,1.28kg',
+     NULL, NULL, '16GB内存,1TB固态硬盘,14英寸,1.28kg',
      'test_fixture', 'fixture-v1', 'MIT', 'https://huggingface.co/datasets/benchen4395/KuaiSearch'),
     (1003, 'kuaisearch', 'fixture-headphone-1', '回声 H3 无线降噪耳机 40小时续航', '回声', '影音演示店',
      '手机/数码/电脑办公', '影音娱乐', '蓝牙耳机',
-     59900, 'CNY', 'verified', '主动降噪,40小时续航,无线连接',
+     59900, 'CNY', '主动降噪,40小时续航,无线连接',
      'test_fixture', 'fixture-v1', 'MIT', 'https://huggingface.co/datasets/benchen4395/KuaiSearch');
 
 MERGE INTO product_attribute (

@@ -1,0 +1,27 @@
+spring:
+  application:
+    name: commerce-payment
+  flyway:
+    enabled: false
+  cloud:
+    discovery:
+      enabled: false
+management:
+  endpoint:
+    health:
+      group:
+        readiness:
+          include: readinessState,db,redis
+  health:
+    defaults:
+      enabled: false
+    db:
+      enabled: true
+    redis:
+      enabled: true
+    ping:
+      enabled: true
+
+ordinary-payment:
+  role: payment
+  trade-urls: ${PAYMENT_TRADE_URLS}

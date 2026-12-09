@@ -4,7 +4,7 @@ from typing import Annotated, Literal
 from fastapi import APIRouter, Header, HTTPException, Path, Query, Request, Response
 from pydantic import BaseModel, ConfigDict, Field
 
-from . import commerce_demo as auth
+from . import browser_identity as auth
 from .commerce_workspace import _identity, _load, _save, _lock
 from .browser_ids import browser_ids
 
@@ -133,6 +133,42 @@ async def reply(id: Identifier, body: Reply, key: Key, request: Request, respons
 class SupportChat(Body):
     message: str = Field(min_length=1, max_length=2000)
     request_id: str = Field(alias="requestId", pattern=r"^[a-zA-Z0-9_-]{16,64}$")
+
+
+class GuideHandoff(Body):
+    question: str = Field(min_length=1, max_length=1800)
+
+
+@router.post("/orders/{id}/handoff")
+async def guide_handoff(id: Identifier, body: GuideHandoff, request: Request, response: Response):
+    from ..customer_support.policy_mcp import read_policy
+    from ..customer_support.planner import SupportPlan
+    from ..customer_support.runtime import execute_plan
+    import uuid
+
+    _, _, session = await _identity(request, response, authenticated=True)
+
+    async def java(method, path, **kwargs):
+        return await auth._java(method, path, access_token=session["accessToken"], **kwargs)
+
+    order = await java("GET", f"/api/orders/{id}")
+    if str(order.get("id")) != id:
+        raise HTTPException(502, "订单记录不匹配")
+    # This handoff is for return-policy questions. Include the policy vocabulary
+    # for conversational queries such as “拆了包装还能退吗”.
+    retrieval = await read_policy(body.question + " 退货退款 签收 期限")
+    selected = [row["id"] for row in retrieval["citations"][:2]]
+    answer = await execute_plan(
+        SupportPlan(intent="policy", subject="general_policy", policy_ids=selected),
+        order=order, retrieval=retrieval, java=java, run_id=str(uuid.uuid4()),
+        tool_receipts=[], question=body.question,
+    )
+    if any(word in body.question for word in ("拆封", "包装", "拆了")) and not any(
+        "拆封" in row["text"] for row in answer["citations"]
+    ):
+        answer["answer"] += "\n现有条款未说明拆封后的退货条件，需要核实。"
+    return {"orderId": id, "agent": "customer_support", "tool": "search_return_policy",
+            "transport": "MCP", "answer": answer["answer"], "citations": answer["citations"]}
 
 
 def conversation_public(state):

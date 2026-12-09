@@ -15,6 +15,10 @@ class FlashSaleRequestStore {
     private final JdbcTemplate jdbc;
     @org.springframework.beans.factory.annotation.Value("${local-life.flash-sale.sql-recovery-age-seconds:300}")
     private long recoveryAgeSeconds = 300;
+    @org.springframework.beans.factory.annotation.Value("${local-life.inventory.remote-enabled:false}")
+    private boolean remoteInventory;
+    @org.springframework.beans.factory.annotation.Value("${local-life.flash-sale.inventory-transport:http}")
+    private FlashSaleStockTransport inventoryTransport = FlashSaleStockTransport.HTTP;
 
     FlashSaleRequestStore(JdbcTemplate jdbc) { this.jdbc = jdbc; }
 
@@ -27,16 +31,37 @@ class FlashSaleRequestStore {
         return existing.get(0)[0];
     }
 
-    // The HTTP caller returns QUEUED only after this independent transaction commits.
-    @Transactional(propagation = Propagation.REQUIRES_NEW)
+    // Join the admission transaction to keep the campaign lock until this insert commits.
+    @Transactional
     public String accept(String id, long campaign, String user, long amount) {
         List<String> existing = jdbc.query(
                 "SELECT id FROM flash_sale_request WHERE campaign_id=? AND user_id=?",
                 (rs, row) -> rs.getString(1), campaign, user);
         if (!existing.isEmpty()) return existing.get(0);
-        jdbc.update("INSERT INTO flash_sale_request(id,campaign_id,user_id,amount_minor) VALUES(?,?,?,?)",
-                id, campaign, user, amount);
+        jdbc.update("""
+                INSERT INTO flash_sale_request(id,campaign_id,user_id,amount_minor,inventory_managed,inventory_expires_at,inventory_reserve_state)
+                VALUES(?,?,?,?,?,?,?)
+                """, id, campaign, user, amount, remoteInventory,
+                LocalDateTime.now(ZoneOffset.UTC).plusMinutes(15).withNano(0),
+                remoteInventory && inventoryTransport == FlashSaleStockTransport.ROCKETMQ ? "NEW" : null);
         return id;
+    }
+
+    InventoryRequest inventoryRequest(String id) {
+        return jdbc.query("""
+                SELECT id,campaign_id,user_id,amount_minor,status,inventory_managed,inventory_expires_at,inventory_reserve_state
+                FROM flash_sale_request WHERE id=? FOR UPDATE
+                """, (rs,n) -> new InventoryRequest(rs.getString(1),rs.getLong(2),rs.getString(3),rs.getLong(4),
+                rs.getString(5),rs.getBoolean(6),rs.getObject(7,LocalDateTime.class),rs.getString(8)), id)
+                .stream().findFirst().orElse(null);
+    }
+
+    record InventoryRequest(String id, long campaignId, String userId, long amountMinor,
+                            String status, boolean managed, LocalDateTime expiresAt, String reserveState) { }
+
+    java.util.Set<String> managedOrders(String user) {
+        return new java.util.HashSet<>(jdbc.query("SELECT id FROM flash_sale_request WHERE user_id=? AND inventory_managed=TRUE",
+                (rs,n)->rs.getString(1),user));
     }
 
     void assertNotDead(String id) {
@@ -65,9 +90,11 @@ class FlashSaleRequestStore {
         return jdbc.query("""
                 SELECT id,campaign_id,user_id,amount_minor,attempts,status FROM flash_sale_request
                 WHERE status IN ('PENDING','COMPENSATING') AND next_attempt_at<=? AND (status='COMPENSATING' OR created_at<=?)
+                AND (status='COMPENSATING' OR inventory_reserve_state IS NULL OR inventory_reserve_state NOT IN ('READY','SENT')
+                     OR inventory_expires_at<=?)
                 ORDER BY next_attempt_at,created_at LIMIT 100
                 """, (rs, row) -> new Request(rs.getString(1), rs.getLong(2), rs.getString(3),
-                rs.getLong(4), rs.getInt(5), rs.getString(6)), now, now.minusSeconds(recoveryAgeSeconds));
+                rs.getLong(4), rs.getInt(5), rs.getString(6)), now, now.minusSeconds(recoveryAgeSeconds),now);
     }
 
     @Transactional(propagation = Propagation.REQUIRES_NEW)

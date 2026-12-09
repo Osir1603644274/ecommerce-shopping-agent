@@ -98,10 +98,12 @@ def safe_source(path: Path) -> bool:
     )
 
 
-def copy_source(path: Path, stage: Path) -> None:
+def copy_source(path: Path, stage: Path, *, publish_as: Path | None = None) -> None:
     if not safe_source(path):
         die(f"source file is unsafe or too large: {path.relative_to(ROOT)}")
-    destination = stage / path.relative_to(ROOT)
+    destination = stage / (publish_as if publish_as is not None else path.relative_to(ROOT))
+    if not destination.resolve().is_relative_to(stage.resolve()):
+        die("public destination escapes the staged snapshot")
     destination.parent.mkdir(parents=True, exist_ok=True)
     data = path.read_bytes()
     if path.suffix.lower() in TEXT or path.name in SPECIAL:
@@ -119,14 +121,14 @@ def source_walk(root: Path):
             yield Path(current) / name
 
 
-def sync_tree(relative: str, stage: Path) -> None:
+def sync_tree(relative: str, stage: Path, *, merge=False) -> None:
     source = ROOT / relative
     if not source.is_dir() or source.is_symlink():
         die(f"configured source tree is missing: {relative}")
     destination = (stage / relative).resolve()
     if not destination.is_relative_to(stage.resolve()):
         die(f"unsafe stage tree: {relative}")
-    if destination.exists():
+    if destination.exists() and not merge:
         shutil.rmtree(destination)
     for path in source_walk(source):
         if path.suffix.lower() in TEXT | BINARY or path.name in SPECIAL:
@@ -194,8 +196,12 @@ def run_checks(stage: Path, scope: dict) -> dict:
     for relative in tests:
         if not (stage / relative).is_file():
             die(f"configured test is absent from snapshot: {relative}")
-    if tests:
-        commands.append([sys.executable, "-B", "-m", "pytest", "-q", *tests, "-p", "no:cacheprovider"])
+    # The legacy suite prepends agent/ to sys.path. Keep its scripts package
+    # separate from the repository-level scripts imported by V2.
+    for legacy in (True, False):
+        group = [path for path in tests if path.startswith("agent/tests/") == legacy]
+        if group:
+            commands.append([sys.executable, "-B", "-m", "pytest", "-q", *group, "-p", "no:cacheprovider"])
     environment = dict(os.environ)
     environment["PYTHONDONTWRITEBYTECODE"] = "1"
     for command in commands:
@@ -310,6 +316,8 @@ def build_stage(base: Path, stage: Path, scope: dict) -> int:
     shutil.copytree(base, stage)
     for relative in scope["syncTrees"]:
         sync_tree(relative, stage)
+    for relative in scope.get("mergeTrees", []):
+        sync_tree(relative, stage, merge=True)
     for relative in scope["codeOverlays"]:
         source = ROOT / relative
         if not source.is_dir():
@@ -333,12 +341,43 @@ def build_stage(base: Path, stage: Path, scope: dict) -> int:
         source = ROOT / relative
         if source.is_file():
             copy_source(source, stage)
-    for folder, suffixes in (("db", {".sql", ".sh"}), ("observability", {".yml", ".yaml", ".json"})):
+    allowed_docs = {"README.md": "docs/demo/module-guides/README.public.md", **{
+        f"docs/demo/{name}/README.md": f"docs/demo/module-guides/{name}/README.md"
+        for name in ("agent", "backend", "frontend")}}
+    for target, source in scope.get("moduleDocs", {}).items():
+        if target not in allowed_docs or source != allowed_docs[target]:
+            die(f"unapproved public module document: {target}")
+        copy_source(ROOT / source, stage, publish_as=Path(target))
+    infrastructure = (("db", {".sql", ".sh"}), ("observability", {".yml", ".yaml", ".json"}))
+    for folder, suffixes in (infrastructure if scope.get("includeInfrastructure", True) else ()):
         root = ROOT / folder
         if root.is_dir():
             for path in source_walk(root):
                 if path.suffix.lower() in suffixes:
                     copy_source(path, stage)
+    replacements = redact_and_scan(stage)
+    write_manifest(stage)
+    return replacements
+
+
+def build_showcase_stage(base: Path, stage: Path, scope: dict) -> int:
+    """Overlay the explicitly listed presentation files on the verified public code."""
+    mapping = scope.get("showcaseFiles") or {}
+    if "README.md" not in mapping:
+        die("showcase requires a public README")
+    shutil.copytree(base, stage)
+    for target, source in mapping.items():
+        relative = Path(target)
+        document = ROOT / source
+        if relative.is_absolute() or ".." in relative.parts or not (
+            target == "README.md" or relative.parts[:2] == ("docs", "demo")
+        ):
+            die(f"unexpected public showcase target: {target}")
+        if (not document.resolve().is_relative_to((ROOT / "docs" / "demo").resolve())
+                or document.suffix.lower() != relative.suffix.lower()
+                or relative.suffix.lower() not in {".md", ".png", ".jpg", ".mp4"}):
+            die(f"unexpected showcase source: {source}")
+        copy_source(document, stage, publish_as=relative)
     replacements = redact_and_scan(stage)
     write_manifest(stage)
     return replacements
@@ -357,7 +396,8 @@ def plan(args) -> None:
     run = WORK / "runs" / run_id
     run.mkdir(parents=True, exist_ok=False)
     stage = run / "stage"
-    replacements = build_stage(base, stage, scope)
+    builder = build_showcase_stage if args.showcase else build_stage
+    replacements = builder(base, stage, scope)
     current = hashes(stage)
     changed, removed = diff_files(previous, current)
     result = {"schemaVersion": "public-release-plan-v1", "repository": scope["repository"], "baseSha": remote, "stage": str(stage), "files": current, "changed": changed, "removed": removed, "allowDelete": bool(args.allow_delete), "redactedFiles": replacements}
@@ -391,6 +431,15 @@ def published_identity(gh: GitHub, sha: str, base: str, tree: str) -> None:
         die("remote commit tree or parent differs from the plan")
 
 
+def verify_tree(gh, tree, uploaded, removed):
+    listing = gh.api(f"git/trees/{tree}?recursive=1")
+    if listing.get("truncated") or listing.get("sha") != tree:
+        die("cannot verify complete remote tree")
+    blobs = {item["path"]: item["sha"] for item in listing["tree"] if item["type"] == "blob"}
+    if any(blobs.get(n) != s for n, s in uploaded.items()) or any(n in blobs for n in removed):
+        die("remote tree differs from approved files")
+
+
 def publish(args) -> None:
     data, run, stage = plan_inputs(Path(args.plan))
     scope, state = scope_and_state()
@@ -407,12 +456,17 @@ def publish(args) -> None:
     entries = []
     uploaded = {}
     order = sorted(data["changed"], key=lambda name: (name == MANIFEST, (stage / name).stat().st_size))
+    bulk = len(order) >= 20
     for index, name in enumerate(order, 1):
         content = (stage / name).read_bytes()
         try:
             payload = {"content": content.decode("utf-8"), "encoding": "utf-8"}
         except UnicodeDecodeError:
             payload = {"content": base64.b64encode(content).decode(), "encoding": "base64"}
+        if bulk and payload["encoding"] == "utf-8":
+            entries.append({"path": name, "mode": "100644", "type": "blob", "content": payload["content"]})
+            uploaded[name] = git_blob_sha(content)
+            continue
         blob = gh.api("git/blobs", payload)
         if blob["sha"] != git_blob_sha(content):
             die(f"uploaded blob hash mismatch: {name}")
@@ -420,7 +474,18 @@ def publish(args) -> None:
         uploaded[name] = blob["sha"]
         print(f"BLOB {index}/{len(order)}", flush=True)
     entries.extend({"path": name, "mode": "100644", "type": "blob", "sha": None} for name in data["removed"])
-    tree = gh.api("git/trees", {"base_tree": base_commit["tree"]["sha"], "tree": entries})["sha"]
+    tree = base_commit["tree"]["sha"]
+    batch, size = [], 0
+    for entry in entries:
+        cost = len(json.dumps(entry).encode())
+        if batch and size + cost > 2_000_000:
+            tree = gh.api("git/trees", {"base_tree": tree, "tree": batch})["sha"]
+            batch, size = [], 0
+        batch.append(entry)
+        size += cost
+    tree = gh.api("git/trees", {"base_tree": tree, "tree": batch})["sha"]
+    if bulk:
+        verify_tree(gh, tree, uploaded, data["removed"])
     commit = gh.api("git/commits", {"message": args.message, "tree": tree, "parents": [data["baseSha"]]})
     write_json(run / "pending.json", {"sha": commit["sha"], "tree": tree, "uploaded": uploaded})
     if gh.main_sha() != data["baseSha"]:
@@ -446,11 +511,17 @@ def verify(args) -> None:
     if gh.main_sha() != pending["sha"]:
         die("GitHub main does not point to the planned commit")
     published_identity(gh, pending["sha"], data["baseSha"], pending["tree"])
-    for name, expected_sha in pending["uploaded"].items():
+    def verify_blob(item):
+        name, expected_sha = item
         response = gh.api("git/blobs/" + expected_sha)
         content = base64.b64decode(response["content"])
         if git_blob_sha(content) != expected_sha or sha256(content) != data["files"][name]:
             die(f"remote blob verification failed: {name}")
+    from concurrent.futures import ThreadPoolExecutor
+    with ThreadPoolExecutor(max_workers=4) as pool:
+        for index, _ in enumerate(pool.map(verify_blob, pending["uploaded"].items()), 1):
+            if index % 50 == 0:
+                print(f"VERIFIED {index}/{len(pending['uploaded'])}", flush=True)
     deadline = time.monotonic() + 120
     while True:
         actions = gh.api(f"actions/runs?head_sha={pending['sha']}&per_page=20")
@@ -480,6 +551,7 @@ def main() -> None:
     initial.add_argument("--replace", action="store_true")
     proposal = sub.add_parser("plan", help="build and validate an immutable publication plan")
     proposal.add_argument("--allow-delete", action="store_true")
+    proposal.add_argument("--showcase", action="store_true", help="overlay only the listed public presentation files")
     sending = sub.add_parser("publish", help="publish an audited plan")
     sending.add_argument("--plan", required=True)
     sending.add_argument("--message", required=True)

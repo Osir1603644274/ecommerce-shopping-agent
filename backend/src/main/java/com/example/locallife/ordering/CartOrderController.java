@@ -9,11 +9,11 @@ import org.springframework.web.bind.annotation.*;
 @RestController
 @RequestMapping("/api/orders/cart")
 public class CartOrderController {
-    private final CartOrderService service;
-    public CartOrderController(CartOrderService service) { this.service = service; }
+    private final OrdinaryOrderCreation service;
+    public CartOrderController(OrdinaryOrderCreation service) { this.service = service; }
     @PostMapping
     public ResponseEntity<ApiResponse<OrderResponse>> create(@Valid @RequestBody CreateCartOrderRequest request,
             @RequestHeader(name="Idempotency-Key",required=false) String key, Authentication authentication) {
-        return ResponseEntity.status(HttpStatus.CREATED).body(ApiResponse.ok(service.create(request, authentication.getName(), key)));
+        return ResponseEntity.status(HttpStatus.CREATED).body(ApiResponse.ok(service.createCart(request, authentication.getName(), key)));
     }
 }

@@ -11,7 +11,7 @@ import type { SupportCase, SupportPreview, SupportType } from './lib/support'
 type Balance = { itemId: ProductId; quantity: number; refundedQuantity: number }
 type Card = SupportPreview & { label: string; conversion: boolean; quantity: number; title: string; specification: string | null }
 
-export function CustomerAfterSales({ order, balance, csrf, received }: { order: Order; balance: Balance[]; csrf: string; received: boolean }) {
+export function CustomerAfterSales({ order, balance, csrf, received, fromGuide = false }: { order: Order; balance: Balance[]; csrf: string; received: boolean; fromGuide?: boolean }) {
   const [cases, setCases] = useState<SupportCase[]>([]), [revision, setRevision] = useState(0)
   const [item, setItem] = useState(String(order.items[0]?.itemId ?? '')), [quantity, setQuantity] = useState(1)
   const [type, setType] = useState<SupportType>('RETURN_REFUND'), [reason, setReason] = useState('')
@@ -48,11 +48,12 @@ export function CustomerAfterSales({ order, balance, csrf, received }: { order: 
   const refresh = () => setRevision(v => v + 1)
   return <section className="customer-after-sales" aria-label="客服售后中心">
     <h3>客服售后中心</h3>
-    <CustomerSupportChat orderId={order.id} csrf={csrf} onPreview={setCard} />
+    {!fromGuide && <CustomerSupportChat orderId={order.id} csrf={csrf} onPreview={setCard} />}
     {error && <p role="alert">{error}。如请求中断，请先刷新进度，再用原操作重试。</p>}
     {notice && <p role="status">{notice}</p>}
     <p className="muted">签收后七天内申请，具体资格和金额由订单记录核对。仅退款需审核，退货与换货需仓库验收。</p>
-    {received && !active && <fieldset disabled={busy}>
+    {received && !active && !balance.length && <p>这笔订单缺少可核验的金额分摊记录，请提交信息核实工单。</p>}
+    {received && !active && balance.length > 0 && <fieldset disabled={busy}>
       <legend>申请售后</legend>
       <label>商品 <select value={item} onChange={e => { setItem(e.target.value); setQuantity(1); setCard(null) }}>
         {order.items.filter(row => row.itemType === 'PRODUCT').map(row => <option key={String(row.itemId)} value={String(row.itemId)}>{row.titleSnapshot}</option>)}

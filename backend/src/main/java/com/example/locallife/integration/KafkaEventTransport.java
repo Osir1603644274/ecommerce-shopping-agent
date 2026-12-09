@@ -11,7 +11,7 @@ import java.time.Duration;
 @Component
 @ConditionalOnExpression(
         "${local-life.messaging.enabled:true}"
-                + " and '${local-life.messaging.transport:kafka}' == 'kafka'"
+                + " and '${local-life.messaging.transport:rocketmq}' == 'kafka'"
 )
 class KafkaEventTransport implements EventTransport {
     private final KafkaTemplate<String, String> kafkaTemplate;

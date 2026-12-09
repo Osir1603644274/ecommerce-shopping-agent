@@ -28,7 +28,10 @@ def _deny_all_io(monkeypatch):
             raise AssertionError(f"Redis must not be reached: {name}")
 
     monkeypatch.setattr(httpx, "AsyncClient", ForbiddenClient)
-    monkeypatch.setattr(transactions, "_redis_client", ForbiddenRedis())
+    import redis.asyncio
+    def no_redis(*args, **kwargs):
+        raise AssertionError("Python transaction adapter must not construct Redis")
+    monkeypatch.setattr(redis.asyncio, "from_url", no_redis)
 
 
 def test_raw_authorization_session_and_body_like_values_never_mint_transaction_context(monkeypatch):

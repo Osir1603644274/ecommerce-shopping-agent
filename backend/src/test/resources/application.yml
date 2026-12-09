@@ -1,3 +1,9 @@
+seata:
+  enabled: false
+  enable-auto-data-source-proxy: false
+  client:
+    http:
+      interceptor-enabled: false
 spring:
   datasource:
     url: jdbc:h2:mem:local_life_test;MODE=MySQL;DATABASE_TO_LOWER=TRUE;CASE_INSENSITIVE_IDENTIFIERS=TRUE

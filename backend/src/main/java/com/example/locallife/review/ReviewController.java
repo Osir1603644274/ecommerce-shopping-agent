@@ -17,6 +17,7 @@ import org.springframework.web.bind.annotation.RestController;
 
 import java.util.List;
 
+@org.springframework.context.annotation.Profile("legacy-local-life")
 @RestController
 @RequestMapping("/api/reviews")
 public class ReviewController {

@@ -76,8 +76,11 @@ class PaymentServiceIntegrationTests {
 
         PaymentRecord first = paymentService.processCallback(
                 payment.provider(), callback, signature);
+        PaymentCallbackRequest redelivered = new PaymentCallbackRequest(
+                callback.eventId(), callback.paymentNo(), callback.providerTradeNo(),
+                callback.amountMinor(), callback.status(), callback.timestamp() + 1);
         PaymentRecord replay = paymentService.processCallback(
-                payment.provider(), callback, signature);
+                payment.provider(), redelivered, paymentSignature.sign(redelivered));
 
         assertThat(first.status()).isEqualTo("SUCCESS");
         assertThat(replay.id()).isEqualTo(first.id());
@@ -118,6 +121,27 @@ class PaymentServiceIntegrationTests {
     }
 
     @Test
+    void signedCurrencyMustMatchThePaymentAndSurviveRedelivery() {
+        var payment = paymentService.create(order.id(), userId);
+        long stamp = Instant.now().getEpochSecond();
+        var cny = new PaymentCallbackRequest("currency-test",payment.paymentNo(),"channel-1",
+                payment.amountMinor(),"SUCCESS",stamp,"CNY");
+        var other = new PaymentCallbackRequest(cny.eventId(),cny.paymentNo(),cny.providerTradeNo(),
+                cny.amountMinor(),cny.status(),stamp,"USD");
+        assertThatThrownBy(() -> paymentService.processCallback(payment.provider(),other,paymentSignature.sign(cny)))
+                .isInstanceOf(ForbiddenOperationException.class).hasMessageContaining("签名");
+        assertThatThrownBy(() -> paymentService.processCallback(payment.provider(),other,paymentSignature.sign(other)))
+                .isInstanceOf(ForbiddenOperationException.class).hasMessageContaining("币种");
+        assertThat(paymentService.getByOrderId(order.id(),userId).status()).isEqualTo("CREATED");
+        paymentService.processCallback(payment.provider(),cny,paymentSignature.sign(cny));
+        var retry = new PaymentCallbackRequest(cny.eventId(),cny.paymentNo(),cny.providerTradeNo(),
+                cny.amountMinor(),cny.status(),stamp+1,"CNY");
+        assertThat(paymentService.processCallback(payment.provider(),retry,paymentSignature.sign(retry)).status())
+                .isEqualTo("SUCCESS");
+        assertThat(inventoryService.getStock("PRODUCT",1001L).soldQuantity()).isEqualTo(1);
+    }
+
+    @Test
     void callbackRejectsInvalidSignatureBeforeChangingState() {
         PaymentRecord payment = paymentService.create(order.id(), userId);
         PaymentCallbackRequest callback = new PaymentCallbackRequest(
@@ -136,7 +160,19 @@ class PaymentServiceIntegrationTests {
     }
 
     @Test
-    void refundHasExplicitProcessingAndSuccessStates() {
+    void allocatedOrderCannotUseLegacyFullRefund() {
+        PaymentRecord payment = paymentService.create(order.id(), userId);
+        paymentService.simulateSuccess(payment.id(), userId);
+        assertThatThrownBy(() -> paymentService.requestRefund(order.id(), userId, "全额退款"))
+                .isInstanceOf(com.example.locallife.common.BusinessConflictException.class)
+                .hasMessageContaining("按数量退款");
+    }
+
+    @Test
+    void legacyOrderWithoutLineAllocationsHasExplicitRefundStates() {
+        // Orders persisted before line allocations were introduced use the full-refund endpoint.
+        assertThat(jdbcTemplate.update("DELETE FROM order_line_allocation WHERE order_id=?", order.id()))
+                .isEqualTo(1);
         PaymentRecord payment = paymentService.create(order.id(), userId);
         paymentService.simulateSuccess(payment.id(), userId);
 

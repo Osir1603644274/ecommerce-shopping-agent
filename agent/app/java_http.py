@@ -12,7 +12,7 @@ class NoCookies(DefaultCookiePolicy):
 async def start_java_client():
     global _client
     if _client is None:
-        _client = httpx.AsyncClient(timeout=5.0, follow_redirects=False,
+        _client = httpx.AsyncClient(timeout=5.0, follow_redirects=False,trust_env=False,
             cookies=CookieJar(policy=NoCookies()),
             limits=httpx.Limits(max_connections=100,max_keepalive_connections=20))
 
@@ -34,4 +34,4 @@ async def java_connection(timeout=5.0):
         yield _DeadlineClient(_client,timeout)
     else:
         # Standalone tests/callers without FastAPI lifespan own their short-lived client.
-        async with httpx.AsyncClient(timeout=timeout) as client:yield client
+        async with httpx.AsyncClient(timeout=timeout,trust_env=False) as client:yield client

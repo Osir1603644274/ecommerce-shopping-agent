@@ -7,6 +7,7 @@ export default defineConfig(({ mode }) => {
   const env = loadEnv(mode, fileURLToPath(new URL('.', import.meta.url)), '')
   const target = env.COMMERCE_BFF_URL || 'http://127.0.0.1:8000'
   const proxy = {
+    '/api/browser': { target: env.COMMERCE_JAVA_GATEWAY_URL || 'http://127.0.0.1:8080', changeOrigin: false },
     // Preserve browser Host and Origin together; keep the BFF same-origin guard.
     '/api/commerce-demo': { target, changeOrigin: false },
     '/commerce-demo': { target, changeOrigin: false },

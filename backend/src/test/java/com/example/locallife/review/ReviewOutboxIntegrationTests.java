@@ -15,6 +15,7 @@ import static org.mockito.Mockito.verifyNoInteractions;
 
 @SpringBootTest(properties = "agent.review-sync.mode=outbox")
 @Transactional
+@org.springframework.test.context.ActiveProfiles("legacy-local-life")
 class ReviewOutboxIntegrationTests {
     @Autowired
     private ReviewService reviewService;

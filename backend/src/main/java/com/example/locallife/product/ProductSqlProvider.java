@@ -37,13 +37,13 @@ public final class ProductSqlProvider {
             sql.append(" AND LOWER(brand) = LOWER(#{brand})");
         }
         if (parameters.get("minPriceMinor") != null || parameters.get("maxPriceMinor") != null) {
-            sql.append(" AND price_status = 'verified' AND snapshot_price_minor IS NOT NULL");
+            sql.append(" AND price_minor IS NOT NULL");
         }
         if (parameters.get("minPriceMinor") != null) {
-            sql.append(" AND snapshot_price_minor >= #{minPriceMinor}");
+            sql.append(" AND price_minor >= #{minPriceMinor}");
         }
         if (parameters.get("maxPriceMinor") != null) {
-            sql.append(" AND snapshot_price_minor <= #{maxPriceMinor}");
+            sql.append(" AND price_minor <= #{maxPriceMinor}");
         }
         return sql.append(" ORDER BY id LIMIT #{limit}").toString();
     }

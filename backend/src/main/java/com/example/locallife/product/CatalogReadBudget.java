@@ -31,6 +31,12 @@ public final class CatalogReadBudget implements AutoCloseable {
             apply(statement);
         }, mapper);
     }
+    public static <T> List<T> query(JdbcTemplate jdbc,String sql,RowMapper<T> mapper,Object... parameters) {
+        return jdbc.query(sql,statement->{
+            for(int i=0;i<parameters.length;i++)statement.setObject(i+1,parameters[i]);
+            apply(statement);
+        },mapper);
+    }
     @Override public void close() {
         if (previous == null) SECONDS.remove(); else SECONDS.set(previous);
     }

@@ -1,0 +1,23 @@
+spring:
+  application:
+    name: commerce-user
+  flyway:
+    enabled: false
+  cloud:
+    discovery:
+      enabled: false
+management:
+  endpoint:
+    health:
+      group:
+        readiness:
+          include: readinessState,db,redis
+  health:
+    defaults:
+      enabled: false
+    db:
+      enabled: true
+    redis:
+      enabled: true
+    ping:
+      enabled: true

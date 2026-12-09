@@ -15,14 +15,15 @@ import java.util.*;
 
 @Service
 public class PartialRefundService {
+    private final com.example.locallife.payment.PaymentFacts payments;
     private final JdbcTemplate jdbc;
     private final OrderService orders;
     private final InventoryService inventory;
     private final FulfillmentLifecycle fulfillment;
     private final OutboxService outbox;
-    public PartialRefundService(JdbcTemplate jdbc,OrderService orders,InventoryService inventory,
+    public PartialRefundService(com.example.locallife.payment.PaymentFacts payments,JdbcTemplate jdbc,OrderService orders,InventoryService inventory,
                                 FulfillmentLifecycle fulfillment,OutboxService outbox) {
-        this.jdbc=jdbc;this.orders=orders;this.inventory=inventory;this.fulfillment=fulfillment;this.outbox=outbox;
+        this.payments=payments;this.jdbc=jdbc;this.orders=orders;this.inventory=inventory;this.fulfillment=fulfillment;this.outbox=outbox;
     }
 
     @Transactional
@@ -53,11 +54,9 @@ public class PartialRefundService {
         if(!"PAID".equals(order.status())) throw new BusinessConflictException("只有已支付订单支持按数量退款");
         if(jdbc.queryForObject("SELECT COUNT(*) FROM partial_refund WHERE order_id=? AND status='PROCESSING'",Integer.class,orderId)>0)
             throw new BusinessConflictException("此订单已有退款处理中，请先对账");
-        if(jdbc.queryForObject("SELECT COUNT(*) FROM refund_record WHERE order_id=?",Integer.class,orderId)>0)
-            throw new BusinessConflictException("不能混用整单与按数量退款");
-        var payment=jdbc.query("SELECT id,amount_minor,currency FROM payment_record WHERE order_id=? AND status='SUCCESS'",
-                (rs,n)->new Paid(rs.getString(1),rs.getLong(2),rs.getString(3)),orderId).stream().findFirst()
-                .orElseThrow(()->new BusinessConflictException("无成功支付可供退款"));
+        var payment=payments.forOrder(orderId);
+        if(payment.wholeRefund()) throw new BusinessConflictException("不能混用整单与按数量退款");
+        if(payment.id()==null) throw new BusinessConflictException("无成功支付可供退款");
         var balances=balances(orderId);
         if(balances.isEmpty()) throw new BusinessConflictException("仅新购物车订单支持按数量退款");
         var selected=new ArrayList<PartialRefundView.Item>();
@@ -74,13 +73,13 @@ public class PartialRefundService {
         long refunded=balances.stream().mapToLong(Balance::refundedMinor).sum();
         if(request.expectedAmountMinor()!=null && request.expectedAmountMinor()!=amount)
             throw new BusinessConflictException("可退金额已变化，请重新预览并确认");
-        if(amount>payment.amount-refunded) throw new BusinessConflictException("累计退款超过成功支付金额");
+        if(amount>payment.amount()-refunded) throw new BusinessConflictException("累计退款超过成功支付金额");
         fulfillment.holdCartRefund(orderId);
         String id=UUID.randomUUID().toString();
         jdbc.update("""
             INSERT INTO partial_refund(id,order_id,payment_id,user_id,idempotency_key,request_hash,amount_minor,currency,reason,status)
             VALUES(?,?,?,?,?,?,?,?,?,'PROCESSING')
-            """,id,orderId,payment.id,user,key.strip(),hash,amount,payment.currency,request.reason().strip());
+            """,id,orderId,payment.id(),user,key.strip(),hash,amount,payment.currency(),request.reason().strip());
         for(var item:selected) jdbc.update("INSERT INTO partial_refund_item(refund_id,item_id,quantity,amount_minor) VALUES(?,?,?,?)",
                 id,item.itemId(),item.quantity(),item.amountMinor());
         return get(id,user);
@@ -187,6 +186,5 @@ public class PartialRefundService {
         catch(java.security.NoSuchAlgorithmException e) { throw new IllegalStateException(e); }
     }
     public record Balance(Long itemId,Long stockId,int quantity,long subtotalMinor,long discountMinor,long paidMinor,int refundedQuantity,long refundedMinor) { }
-    private record Paid(String id,long amount,String currency) { }
     private record Receipt(String number,long amount,String currency,String requestHash,String paymentId,String expectedHash,String expectedPayment) { }
 }

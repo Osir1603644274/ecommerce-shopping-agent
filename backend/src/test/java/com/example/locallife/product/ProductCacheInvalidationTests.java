@@ -23,7 +23,7 @@ class ProductCacheInvalidationTests {
         ObjectMapper mapper = new ObjectMapper();
         ProductDetailResponse oldDetail = detail("旧标题", 1L);
         ProductDetailResponse freshDetail = detail("新标题", 2L);
-        when(values.get("local-life:product:detail:v1:1001"))
+        when(values.get("local-life:product:detail:v2:1001"))
                 .thenReturn(mapper.writeValueAsString(oldDetail))
                 .thenReturn(mapper.writeValueAsString(freshDetail));
         ProductCache cache = new ProductCache(redis, mapper, 60, 2, 10,
@@ -43,14 +43,14 @@ class ProductCacheInvalidationTests {
 
         cache.deleteDetail(1001L);
 
-        verify(redis).delete("local-life:product:detail:v1:1001");
+        verify(redis).delete(ProductCache.invalidationKeys(1001L));
         org.mockito.Mockito.verify(redis,org.mockito.Mockito.never()).convertAndSend(org.mockito.ArgumentMatchers.anyString(),org.mockito.ArgumentMatchers.any());
     }
 
     private static ProductDetailResponse detail(String title, Long entityVersion) {
         return new ProductDetailResponse(
                 1001L, "test", "1001", title, "品牌", "商家",
-                "手机", null, null, 249900L, "CNY", "verified", "ACTIVE",
+                "手机", null, null, 249900L, "CNY", "ACTIVE",
                 entityVersion, 5, 1L, "", "snapshot", "test-v1", "test",
                 "https://example.test/1001", null, java.util.List.of()
         );

@@ -5,8 +5,6 @@ import com.example.locallife.common.ResourceNotFoundException;
 import com.example.locallife.ordering.CommerceItemSnapshot;
 import com.example.locallife.product.Product;
 import com.example.locallife.product.ProductRepository;
-import com.example.locallife.shop.Shop;
-import com.example.locallife.shop.ShopRepository;
 import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import org.springframework.stereotype.Service;
@@ -16,9 +14,8 @@ import java.util.Map;
 @Service
 public class CommerceCatalogReadService {
     private final ProductRepository products;
-    private final ShopRepository shops;
+    private final org.springframework.beans.factory.ObjectProvider<LegacyLocalDealCatalog> legacy;
     private final ObjectMapper json;
-    private final com.example.locallife.product.LocalOfferService offers;
     private com.example.locallife.support.SaleSpecificationRegistry supportSpecifications;
 
     @org.springframework.beans.factory.annotation.Autowired
@@ -26,21 +23,9 @@ public class CommerceCatalogReadService {
         this.supportSpecifications=registry;
     }
 
-    public CommerceCatalogReadService(
-            ProductRepository products,
-            ShopRepository shops,
-            ObjectMapper json
-    ) {
-        this(products, shops, json, null);
-    }
-
-    @org.springframework.beans.factory.annotation.Autowired
-    public CommerceCatalogReadService(ProductRepository products, ShopRepository shops, ObjectMapper json,
-            com.example.locallife.product.LocalOfferService offers) {
-        this.products = products;
-        this.shops = shops;
-        this.json = json;
-        this.offers = offers;
+    public CommerceCatalogReadService(ProductRepository products, ObjectMapper json,
+            org.springframework.beans.factory.ObjectProvider<LegacyLocalDealCatalog> legacy) {
+        this.products=products; this.json=json; this.legacy=legacy;
     }
 
     public CommerceItemSnapshot requireItem(String rawItemType, Long itemId) {
@@ -49,7 +34,9 @@ public class CommerceCatalogReadService {
             return product(itemId);
         }
         if ("LOCAL_DEAL".equals(itemType)) {
-            return shop(itemId);
+            var adapter=legacy.getIfAvailable();
+            if(adapter!=null) return adapter.requireItem(itemId);
+            throw new InvalidBusinessStateException("当前电商入口仅支持 PRODUCT 新建订单");
         }
         throw new InvalidBusinessStateException("仅支持 PRODUCT 或 LOCAL_DEAL");
     }
@@ -60,39 +47,19 @@ public class CommerceCatalogReadService {
         if (!"ACTIVE".equals(product.lifecycleStatus())) {
             throw new InvalidBusinessStateException("商品已退出在售目录，不能创建新订单");
         }
-        var local = offers == null ? null : offers.find(itemId).orElse(null);
-        if (local != null) {
-            return new CommerceItemSnapshot("PRODUCT",product.id(),product.title(),local.priceMinor(),
-                    local.currency(),local.version(),productEvidence(product,"local_simulated"));
-        }
-        if (product.snapshotPriceMinor() == null
-                || !"verified".equalsIgnoreCase(product.priceStatus())) {
-            throw new InvalidBusinessStateException("商品缺少已验证快照价格，不能创建订单");
+        if (product.priceMinor() == null || product.priceMinor() <= 0) {
+            throw new InvalidBusinessStateException("商品缺少有效售价，不能创建订单");
         }
         long version = product.entityVersion() == null ? 0 : product.entityVersion();
         return new CommerceItemSnapshot(
-                "PRODUCT", product.id(), product.title(), product.snapshotPriceMinor(),
+                "PRODUCT", product.id(), product.title(), product.priceMinor(),
                 product.currency(), version,
-                productEvidence(product, product.priceStatus())
+                productEvidence(product, "local_simulated")
         );
     }
 
-    private CommerceItemSnapshot shop(Long itemId) {
-        Shop shop = shops.findById(itemId)
-                .orElseThrow(() -> new ResourceNotFoundException("本地生活商品不存在"));
-        if (shop.avgPrice() == null || shop.avgPrice() < 0) {
-            throw new InvalidBusinessStateException("本地生活商品缺少有效价格");
-        }
-        return new CommerceItemSnapshot(
-                "LOCAL_DEAL", shop.id(), shop.name() + " 到店消费",
-                Math.multiplyExact(shop.avgPrice().longValue(), 100L), "CNY", 0,
-                evidence("local_deal", shop.source(), shop.sourceEntityId(),
-                        "shop_avg_price", shop.localizationVersion())
-        );
-    }
-
-    private String productEvidence(Product product,String priceStatus) {
-        String result=evidence("product",product.source(),product.provenanceUrl(),priceStatus,product.datasetRevision());
+    private String productEvidence(Product product,String priceKind) {
+        String result=evidence("product",product.source(),product.provenanceUrl(),priceKind,product.datasetRevision());
         return supportSpecifications==null?result:supportSpecifications.enrich(product.id(),result);
     }
 
@@ -100,7 +67,7 @@ public class CommerceCatalogReadService {
             String type,
             String source,
             String provenance,
-            String priceStatus,
+            String priceKind,
             String revision
     ) {
         try {
@@ -108,7 +75,7 @@ public class CommerceCatalogReadService {
                     "type", safe(type),
                     "source", safe(source),
                     "provenance", safe(provenance),
-                    "priceStatus", safe(priceStatus),
+                    "priceKind", safe(priceKind),
                     "revision", safe(revision)
             ));
         } catch (JsonProcessingException exception) {

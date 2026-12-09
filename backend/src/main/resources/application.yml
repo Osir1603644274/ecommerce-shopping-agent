@@ -1,3 +1,26 @@
+seata:
+  enabled: ${ORDINARY_XA_ENABLED:false}
+  application-id: ${SERVICE_INSTANCE_ID:ordinary-trade}
+  tx-service-group: ordinary_xa
+  enable-auto-data-source-proxy: false
+  data-source-proxy-mode: XA
+  service:
+    vgroup-mapping:
+      ordinary_xa: default
+    grouplist:
+      default: ${SEATA_SERVER:shop-seata:8091}
+  registry:
+    type: file
+  config:
+    type: file
+  client:
+    http:
+      interceptor-enabled: false
+    rm:
+      xa:
+        branch-execution-timeout: 10000
+    tm:
+      default-global-transaction-timeout: 20000
 server:
   port: ${SERVER_PORT:8080}
   shutdown: graceful
@@ -110,8 +133,10 @@ local-life:
     reconcile-limit: ${SEARCH_RECONCILE_LIMIT:1500}
   messaging:
     enabled: ${MESSAGING_ENABLED:true}
-    transport: ${MESSAGING_TRANSPORT:kafka}
-    topic: ${DOMAIN_EVENT_TOPIC:local-life.domain-events.v1}
+    transport: ${MESSAGING_TRANSPORT:rocketmq}
+    rocketmq:
+      nameserver: ${ROCKETMQ_NAMESERVER:localhost:9876}
+    topic: ${DOMAIN_EVENT_TOPIC:local-life-domain-events-v1}
     redis-stream: ${DOMAIN_EVENT_REDIS_STREAM:stream.domain-events}
     consumer-group: ${DOMAIN_EVENT_CONSUMER_GROUP:local-life-backend}
     consumer-id: ${DOMAIN_EVENT_CONSUMER_ID:domain-event-projection}
@@ -121,8 +146,12 @@ local-life:
   flash-sale:
     enabled: ${FLASH_SALE_ENABLED:true}
     transport: rocketmq
+    inventory-transport: ${LOCAL_LIFE_FLASH_SALE_INVENTORY_TRANSPORT:http}
+    inventory-command-topic: ${LOCAL_LIFE_FLASH_SALE_INVENTORY_COMMAND_TOPIC:flash-stock-reserve-v1}
+    inventory-receipt-topic: ${LOCAL_LIFE_FLASH_SALE_INVENTORY_RECEIPT_TOPIC:flash-stock-receipts-v1}
+    inventory-receipt-group: ${LOCAL_LIFE_FLASH_SALE_INVENTORY_RECEIPT_GROUP:flash-stock-receipts-group-v1}
     rocketmq:
-      nameserver: ${ROCKETMQ_NAMESERVER:localhost:9876}
+      nameserver: ${LOCAL_LIFE_FLASH_SALE_ROCKETMQ_NAMESERVER:${ROCKETMQ_NAMESERVER:localhost:9876}}
       topic: ${ROCKETMQ_FLASH_SALE_TOPIC:flash-sale-orders-v1}
     stream: ${FLASH_SALE_STREAM:stream.flash-sale-orders}
     consumer-group: ${FLASH_SALE_CONSUMER_GROUP:flash-sale-order-group}

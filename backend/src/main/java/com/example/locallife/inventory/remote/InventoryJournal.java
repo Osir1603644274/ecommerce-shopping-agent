@@ -1,6 +1,7 @@
 package com.example.locallife.inventory.remote;
 
 import com.example.locallife.integration.OutboxService;
+import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
 import org.springframework.jdbc.core.JdbcTemplate;
@@ -33,10 +34,15 @@ public class InventoryJournal implements com.example.locallife.inventory.Invento
         insert(jdbc,command,"PENDING");
         outbox.appendIdempotent("inventory-notify:"+command.commandId(),"INVENTORY",command.orderId(),EVENT,Map.of("commandId",command.commandId()));
     }
-    public void observeTry(StockCommand command,Object receipt){
-        intents.write(connection->connection.update("UPDATE inventory_command_journal SET response_json=? WHERE command_id=? AND status='TRY'",encode(receipt),command.commandId()));
+    public void observeTry(StockCommand command, JsonNode receipt) {
+        // Only a verified rejection is final before the order transaction finishes.
+        String status = "REJECTED".equals(receipt.path("status").asText()) ? "REJECTED" : "TRY";
+        intents.write(connection -> connection.update("""
+                UPDATE inventory_command_journal SET response_json=?, status=?
+                WHERE command_id=? AND status='TRY'
+                """, encode(receipt), status, command.commandId()));
     }
     public boolean settled(String orderId){
-        return jdbc.queryForObject("SELECT COUNT(*) FROM inventory_command_journal WHERE order_id=? AND status NOT IN ('ACK','CANCELLED')",Integer.class,orderId)==0;
+        return jdbc.queryForObject("SELECT COUNT(*) FROM inventory_command_journal WHERE order_id=? AND status NOT IN ('ACK','CANCELLED','REJECTED')",Integer.class,orderId)==0;
     }
 }

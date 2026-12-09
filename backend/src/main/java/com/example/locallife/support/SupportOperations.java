@@ -17,12 +17,13 @@ import static com.example.locallife.support.AfterSaleLifecycle.*;
 /** Applies verified receipts under the shared order lock. Provider persistence is a separate transaction. */
 @Service
 public class SupportOperations {
+    private final com.example.locallife.payment.PaymentFacts payments;
     private final JdbcTemplate jdbc;private final ObjectMapper json;private final SupportService cases;
     private final SupportReceiptSimulator receipts;private final OutboxService outbox;private final boolean enabled;
     private final com.example.locallife.inventory.ReplacementInventory replacementInventory;
-    public SupportOperations(JdbcTemplate jdbc,ObjectMapper json,SupportService cases,SupportReceiptSimulator receipts,
+    public SupportOperations(com.example.locallife.payment.PaymentFacts payments,JdbcTemplate jdbc,ObjectMapper json,SupportService cases,SupportReceiptSimulator receipts,
             OutboxService outbox,com.example.locallife.inventory.ReplacementInventory replacementInventory,@Value("${local-life.support.enabled:false}") boolean enabled) {
-        this.jdbc=jdbc;this.json=json;this.cases=cases;this.receipts=receipts;this.outbox=outbox;this.enabled=enabled;
+        this.payments=payments;this.jdbc=jdbc;this.json=json;this.cases=cases;this.receipts=receipts;this.outbox=outbox;this.enabled=enabled;
         this.replacementInventory=replacementInventory;
     }
 
@@ -242,8 +243,9 @@ public class SupportOperations {
                 Math.addExact(((Number)line.get("refunded_quantity")).intValue(),exchanged),current.quantity());
         if(expected!=current.amountMinor()) throw conflict("退款分摊已改变");
         long already=jdbc.queryForObject("SELECT COALESCE(SUM(refunded_minor),0) FROM order_line_allocation WHERE order_id=?",Long.class,current.orderId());
-        Long paid=jdbc.queryForObject("SELECT amount_minor FROM payment_record WHERE id=? AND order_id=? AND status='SUCCESS'",Long.class,
-                command.get("payment_id"),current.orderId());
+        var facts=payments.forOrder(current.orderId());
+        if(facts.id()==null || !facts.id().equals(command.get("payment_id"))) throw conflict("支付记录不匹配");
+        long paid=facts.amount();
         if(current.amountMinor()>paid-already) throw conflict("退款超过成功支付余额");
         if(jdbc.update("""
             UPDATE order_line_allocation SET refunded_quantity=refunded_quantity+?,refunded_minor=refunded_minor+?
@@ -257,7 +259,8 @@ public class SupportOperations {
                 "caseId",current.id(),"receiptId",receiptId,"amountMinor",current.amountMinor(),"currency",current.currency()));
     }
     private void createRefundCommand(SupportService.CaseView current) {
-        var payment=jdbc.queryForObject("SELECT id FROM payment_record WHERE order_id=? AND status='SUCCESS'",String.class,current.orderId());
+        var payment=payments.forOrder(current.orderId()).id();
+        if(payment==null) throw conflict("无成功支付可供退款");
         String hash=SupportReceiptSimulator.hash(current.id()+"\n"+payment+"\n"+current.amountMinor()+"\n"+current.currency());
         jdbc.update("INSERT INTO support_refund_command(case_id,payment_id,request_hash,amount_minor,currency,created_at) VALUES(?,?,?,?,?,?)",
                 current.id(),payment,hash,current.amountMinor(),current.currency(),Timestamp.from(Instant.now()));

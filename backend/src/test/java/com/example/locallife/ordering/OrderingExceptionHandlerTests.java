@@ -10,6 +10,15 @@ import static org.mockito.Mockito.mock;
 
 class OrderingExceptionHandlerTests {
     @Test
+    void unresolvedInventoryIsRetryableWithoutClaimingTheCommandFailed() {
+        var handler = new OrderingExceptionHandler(new SimpleMeterRegistry());
+        var response = handler.handleInventoryUnavailable(
+                new com.example.locallife.inventory.remote.InventoryUnavailableException("private transport detail"));
+        assertThat(response.getStatusCode().value()).isEqualTo(503);
+        assertThat(response.getHeaders().getFirst("Retry-After")).isEqualTo("1");
+        assertThat(response.getBody().message()).contains("保留原请求编号").doesNotContain("private");
+    }
+    @Test
     void openCatalogCircuitMapsToServiceUnavailable() {
         SimpleMeterRegistry meterRegistry = new SimpleMeterRegistry();
         OrderingExceptionHandler handler = new OrderingExceptionHandler(meterRegistry);

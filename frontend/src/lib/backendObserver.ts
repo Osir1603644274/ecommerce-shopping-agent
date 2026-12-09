@@ -1,4 +1,9 @@
-export type ObservationCause = { label: string; trigger: 'user' | 'effect' | 'poll'; code?: string }
+export type ObservationCause = {
+  label: string
+  trigger: 'user' | 'effect' | 'poll'
+  code?: string
+  transactionScope?: number
+}
 export type ObservedRequest = { id: number; method: string; path: string; status: number; durationMs: number; ticket: string | null; startedAt: string; finishedAt: string; cause?: ObservationCause }
 let enabled = false
 let sequence = 0
@@ -11,7 +16,8 @@ export function configureObserver(value: boolean) {
   enabled = value; epoch++; entries = []; listeners.forEach(fn => fn())
 }
 export function startObservation(path: string, method: string, cause?: ObservationCause) {
-  if (!enabled || path.startsWith('/backend-traces')) return null
+  if (!enabled || path.startsWith('/backend-traces') || path === '/search-agent-v2/state' || path === '/search-agent-v2/model-readiness'
+    || path.startsWith('/search-agent-v2/system/') || path.startsWith('/search-agent-v2/diagnostics/')) return null
   const started = performance.now(), currentEpoch = epoch, id = ++sequence
   const startedAt = new Date().toISOString()
   const safePath = path.split('?')[0].replace(/\/[0-9a-f-]{8,}(?=\/|$)|\/\d+(?=\/|$)/gi, '/:id')

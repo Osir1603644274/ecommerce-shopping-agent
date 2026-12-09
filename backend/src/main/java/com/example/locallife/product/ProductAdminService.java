@@ -100,12 +100,11 @@ public class ProductAdminService {
     }
 
     private static void validatePriceState(Product current, ProductUpdateRequest request) {
-        String status = request.priceStatus() == null ? current.priceStatus() : request.priceStatus();
-        Long price = request.snapshotPriceMinor() == null
-                ? current.snapshotPriceMinor() : request.snapshotPriceMinor();
+        Long price = request.priceMinor() == null
+                ? current.priceMinor() : request.priceMinor();
         String currency = request.currency() == null ? current.currency() : request.currency();
-        if ("verified".equals(status) && (price == null || currency == null || currency.isBlank())) {
-            throw new InvalidBusinessStateException("已核验价格必须同时包含金额和币种");
+        if (price == null || price <= 0 || currency == null || currency.isBlank()) {
+            throw new InvalidBusinessStateException("当前售价必须为正数并包含币种");
         }
     }
 

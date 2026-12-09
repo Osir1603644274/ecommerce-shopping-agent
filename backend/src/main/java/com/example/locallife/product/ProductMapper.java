@@ -14,7 +14,7 @@ interface ProductMapper {
 
     String COLUMNS = """
             id, source, source_item_id, title, brand, seller, category_l1, category_l2,
-            category_l3, snapshot_price_minor, currency, price_status, lifecycle_status,
+            category_l3, price_minor, currency, lifecycle_status,
             entity_version, attribute_text,
             data_nature, dataset_revision, source_license, provenance_url, imported_at
             """;
@@ -46,13 +46,13 @@ interface ProductMapper {
             INSERT INTO product(
                 id, source, source_item_id, title, brand, seller,
                 category_l1, category_l2, category_l3,
-                snapshot_price_minor, currency, price_status,
+                price_minor, currency,
                 lifecycle_status, entity_version, attribute_text,
                 data_nature, dataset_revision, source_license, provenance_url
             ) VALUES (
                 #{id}, #{source}, #{sourceItemId}, #{title}, #{brand}, #{seller},
                 #{categoryL1}, #{categoryL2}, #{categoryL3},
-                #{snapshotPriceMinor}, #{currency}, #{priceStatus},
+                #{priceMinor}, #{currency},
                 'ACTIVE', 1, #{attributeText},
                 #{dataNature}, #{datasetRevision}, #{sourceLicense}, #{provenanceUrl}
             )
@@ -91,7 +91,7 @@ interface ProductMapper {
     List<ProductAttribute> findAttributes(@Param("productId") Long productId);
 
     @Select("""
-            SELECT p.id AS product_id, p.snapshot_price_minor, p.price_status,
+            SELECT p.id AS product_id, p.price_minor,
                    p.lifecycle_status, p.entity_version,
                    stock.available_quantity, stock.version AS inventory_version
             FROM product p
@@ -103,7 +103,7 @@ interface ProductMapper {
 
     @Select("""
             <script>
-            SELECT p.id AS product_id, p.snapshot_price_minor, p.price_status,
+            SELECT p.id AS product_id, p.price_minor,
                    p.lifecycle_status, p.entity_version,
                    stock.available_quantity, stock.version AS inventory_version
             FROM product p
@@ -125,9 +125,8 @@ interface ProductMapper {
                 <if test="request.categoryL1 != null">category_l1 = #{request.categoryL1},</if>
                 <if test="request.categoryL2 != null">category_l2 = #{request.categoryL2},</if>
                 <if test="request.categoryL3 != null">category_l3 = #{request.categoryL3},</if>
-                <if test="request.snapshotPriceMinor != null">snapshot_price_minor = #{request.snapshotPriceMinor},</if>
+                <if test="request.priceMinor != null">price_minor = #{request.priceMinor},</if>
                 <if test="request.currency != null">currency = #{request.currency},</if>
-                <if test="request.priceStatus != null">price_status = #{request.priceStatus},</if>
                 <if test="request.attributeText != null">attribute_text = #{request.attributeText},</if>
                 entity_version = entity_version + 1,
                 updated_at = CURRENT_TIMESTAMP

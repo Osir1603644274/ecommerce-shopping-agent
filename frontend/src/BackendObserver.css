@@ -1,5 +1,39 @@
 .backend-observer { margin: 24px 0; padding: 20px; border: 1px solid #eadfd5; border-radius: 16px; background: #fffaf5; overflow-wrap: anywhere; }
 .backend-observer label { display: flex; align-items: center; gap: 10px; font-weight: 600; }
+.transaction-java-details { margin-top: 16px; border: 1px solid #e5e5e5; border-radius: 14px; background: #fff; }
+.transaction-java-details > summary {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 14px 16px;
+  border-radius: inherit;
+  color: #333;
+  cursor: pointer;
+  font-size: 14px;
+  list-style: none;
+}
+.transaction-java-details > summary::-webkit-details-marker { display: none; }
+.transaction-java-details > summary:hover { background: #fafafa; }
+.transaction-java-details > summary:focus-visible { outline: 2px solid #454c47; outline-offset: -2px; }
+.transaction-java-chevron { margin-left: auto; color: #64716c; }
+.transaction-java-details[open] .transaction-java-chevron { transform: rotate(180deg); }
+.transaction-java-details .backend-observer {
+  margin: 0;
+  border: 0;
+  border-top: 1px solid #eee;
+  border-radius: 0 0 14px 14px;
+  background: #fff;
+}
+.transaction-java-details .learning-layout { grid-template-columns: minmax(0, 1fr); }
+.transaction-java-details .learning-detail { position: static; }
+.transaction-java-details .backend-request-list button {
+  display: grid;
+  gap: 2px;
+  justify-items: start;
+  min-width: min(140px, 100%);
+}
+.transaction-java-details .backend-request-list button small { margin: 0; }
+.transaction-java-details .backend-request-list button[aria-pressed="true"] { border-color: #78877e; background: #f3f6f4; }
 .backend-observer p, .backend-observer small { color: #64716c; font-size: 13px; line-height: 1.7; }
 .backend-request-list { display: flex; gap: 8px; overflow: auto; padding: 6px 0 14px; max-height: 180px; flex-wrap: wrap; }
 .backend-request-list button { font-size: 12px; text-align: left; max-width: 100%; }

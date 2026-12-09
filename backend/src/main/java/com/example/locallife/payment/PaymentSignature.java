@@ -30,14 +30,23 @@ public class PaymentSignature {
     }
 
     public void verify(PaymentCallbackRequest request, String signature) {
+        verify(request.timestamp(),request.signedPayload(request.timestamp()),signature);
+    }
+
+    public void verify(RefundChannelReceipt receipt, String signature) {
+        verify(receipt.timestamp(),receipt.signedPayload(),signature);
+    }
+
+    private void verify(long timestamp,String payload,String signature) {
         if (properties.callbackSecret() == null || properties.callbackSecret().isBlank()) {
             throw new IllegalStateException("PAYMENT_CALLBACK_SECRET 未配置，拒绝接收支付回调");
         }
         long now = Instant.now(clock).getEpochSecond();
-        if (Math.abs(now - request.timestamp()) > properties.callbackTolerance().toSeconds()) {
+        long tolerance=properties.callbackTolerance().toSeconds();
+        if (timestamp < now-tolerance || timestamp > now+tolerance) {
             throw new ForbiddenOperationException("支付回调已过期");
         }
-        String expected = sign(request);
+        String expected = signPayload(payload);
         if (signature == null || !MessageDigest.isEqual(
                 expected.getBytes(StandardCharsets.US_ASCII),
                 signature.getBytes(StandardCharsets.US_ASCII))) {
@@ -46,16 +55,13 @@ public class PaymentSignature {
     }
 
     public String sign(PaymentCallbackRequest request) {
+        return signPayload(request.signedPayload(request.timestamp()));
+    }
+
+    private String signPayload(String canonical) {
         if (properties.callbackSecret() == null || properties.callbackSecret().isBlank()) {
             throw new InvalidBusinessStateException("支付回调密钥未配置");
         }
-        String canonical = String.join("|",
-                request.eventId(),
-                request.paymentNo(),
-                request.providerTradeNo(),
-                request.amountMinor().toString(),
-                request.status(),
-                request.timestamp().toString());
         try {
             Mac mac = Mac.getInstance("HmacSHA256");
             mac.init(new SecretKeySpec(

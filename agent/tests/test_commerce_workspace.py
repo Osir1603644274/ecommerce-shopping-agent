@@ -53,10 +53,31 @@ def setup(monkeypatch, tmp_path):
     store = Redis()
     monkeypatch.setattr(auth, "_client", store)
     monkeypatch.setattr(auth.settings, "commerce_demo_enabled", True)
+    # Identity is now a Java RPC. This fixture supplies that authority's response;
+    # it does not exercise a Python login/refresh implementation.
+    async def java_identity(token, csrf):
+        from fastapi import HTTPException
+        raw = store.values.get('fixture:java-session:' + (token or ''))
+        if not raw:
+            raise HTTPException(401, 'authentication required')
+        value = json.loads(raw)
+        if not csrf or value['csrfDigest'] != auth._digest(csrf):
+            raise HTTPException(403, 'csrf validation failed')
+        value['userId'] = value['username']
+        return value
+    monkeypatch.setattr(auth, '_load_session', java_identity)
+    from app.api import browser_proxy
+    forward = browser_proxy.forward
+    async def no_checkout(request, path, body=None, *, method=None):
+        if path == '/transactions/current':
+            assert method == 'GET'
+            return {'checkout': None}
+        return await forward(request, path, body, method=method)
+    monkeypatch.setattr(browser_proxy, 'forward', no_checkout)
     app = FastAPI(); app.include_router(ws.router)
     def login(client, user):
         token = "session-" + user
-        store.values[auth._session_key(token)] = json.dumps({
+        store.values['fixture:java-session:' + token] = json.dumps({
             "accessToken": "private-" + user, "refreshToken": "refresh-" + user,
             "username": user, "csrfDigest": auth._digest("csrf-" + user),
             "sessionBinding": auth._digest(token), "accessExpiresAtEpoch": 4102444800,
@@ -91,22 +112,21 @@ async def test_catalog_epoch_archives_without_deleting_old_workspace(setup, monk
 
 
 @async_test
-async def test_refund_preview_is_bound_to_session_and_requires_next_confirmation(setup, monkeypatch):
+async def test_refund_preview_is_only_a_java_proxy(setup, monkeypatch):
+    from app.api import browser_proxy
     app, store, login = setup
-    async def dispatch(order_id, items, reason):
-        from app.transaction_agent.runtime import _REQUEST
-        context = _REQUEST.get()
-        assert context.authorization == 'Bearer private-alice' and context.browser_confirmation
-        assert (order_id, items, reason) == ('owned-order', [{'itemId':123,'quantity':1}], 'not needed')
-        return ToolTrace(tool='preview_refund',ok=True,detail={'confirmationId':'cfm-abcdefghijkl','action':'create_refund'})
-    monkeypatch.setattr(ws, 'dispatch_refund_preview', dispatch)
+    calls=[]
+    async def forward(request,path,body=None):
+        calls.append((path,body))
+        assert request.cookies[auth.COOKIE_NAME]=='session-alice'
+        return {'proposal':{'confirmationId':'cfm-abcdefghijkl','action':'create_refund'},'pending':False,'outcome':None}
+    monkeypatch.setattr(browser_proxy,'forward',forward)
     async with client(app) as c:
-        login(c, 'alice'); await c.get('/api/commerce-demo/workspace')
-        r = await c.post('/api/commerce-demo/workspace/refund-preview', json={
-            'orderId':'owned-order','items':[{'itemId':123,'quantity':1}],'reason':'not needed'})
-        assert r.status_code == 200 and not r.json()['checkout']['pending']
-        assert r.json()['checkout']['outcome'] is None
-        assert 'private-alice' not in r.text
+        login(c,'alice'); await c.get('/api/commerce-demo/workspace')
+        result=await c.post('/api/commerce-demo/workspace/refund-preview',json={'orderId':'owned-order','items':[{'itemId':123,'quantity':1}],'reason':'not needed'})
+        assert result.status_code==200 and not result.json()['checkout']['pending']
+        assert calls==[('/transactions/refund-preview',{'orderId':'owned-order','items':[{'itemId':123,'quantity':1}],'reason':'not needed'})]
+        assert json.loads(store.values[state_key(store,':user:'+auth._digest('alice'))])['checkout'] is None
 
 
 @async_test
@@ -146,7 +166,13 @@ async def test_guest_login_adopts_once_and_other_account_never_sees_history(setu
 
 
 @async_test
-async def test_guest_write_requires_csrf_and_cannot_favorite(setup):
+async def test_guest_write_requires_csrf_and_cannot_favorite(setup,monkeypatch):
+    from app.api import browser_proxy
+    from fastapi import HTTPException
+    async def java_guest(request,path,body=None):
+        assert auth.COOKIE_NAME not in request.cookies
+        raise HTTPException(401,'authentication required')
+    monkeypatch.setattr(browser_proxy,'forward',java_guest)
     app, _, _ = setup
     async with client(app) as c:
         r = await c.get("/api/commerce-demo/workspace")
@@ -175,16 +201,24 @@ async def test_arbitrary_selection_and_owner_fields_rejected(setup):
 
 
 @async_test
-async def test_favorite_uses_server_token_not_body_identity(setup, monkeypatch):
-    app, _, login = setup
-    async def java(method, path, **kw):
-        assert method == "PUT" and path == "/api/product-favorites/123"
-        assert kw == {"access_token":"private-alice"}
-        return {"saved":True}
-    monkeypatch.setattr(auth, "_java", java)
+async def test_favorite_proxy_does_not_forward_frontend_bearer(setup, monkeypatch):
+    from app.api import browser_proxy
+    from contextlib import asynccontextmanager
+    app, _, login=setup
+    seen=[]
+    def handle(request):
+        seen.append(request)
+        assert 'authorization' not in request.headers
+        assert request.headers['cookie']=='commerce_demo_session=session-alice'
+        return httpx.Response(200,json={'saved':True})
+    @asynccontextmanager
+    async def connection(**kwargs):
+        async with httpx.AsyncClient(transport=httpx.MockTransport(handle)) as c: yield c
+    monkeypatch.setattr(browser_proxy,'java_connection',connection)
     async with client(app) as c:
-        login(c, "alice"); await c.get("/api/commerce-demo/workspace")
-        assert (await c.put("/api/commerce-demo/workspace/favorites/123", headers={"Authorization":"Bearer victim"})).json() == {"saved":True}
+        login(c,'alice')
+        result=await c.put('/api/commerce-demo/workspace/favorites/123',headers={'Authorization':'Bearer victim'})
+        assert result.json()=={'saved':True} and len(seen)==1
 
 
 @pytest.mark.parametrize("category,price,stock,expected", [("二手手机",100,2,True),("耳机",100,2,False),("二手手机",None,2,False),("二手手机",100,0,False)])
@@ -192,68 +226,53 @@ async def test_favorite_uses_server_token_not_body_identity(setup, monkeypatch):
 async def test_card_authority_gate(monkeypatch, category, price, stock, expected):
     async def java(*a, **kw):
         return {"title":"phone", "priceStatus":"verified", "categoryL3":category,
-                "snapshotPriceMinor":price,"availableQuantity":stock}
+                "priceMinor":price,"availableQuantity":stock}
     monkeypatch.setattr(auth, "_java", java)
     assert (await ws._card(123))["purchasable"] is expected
 
 
 @async_test
-async def test_preview_receipt_is_durable_and_confirmation_id_must_match(setup, monkeypatch):
-    app, store, login = setup
-    async def card(_): return {"id":123,"title":"phone","purchasable":True}
-    async def preview(*args): return ToolTrace(tool="preview",ok=True,detail={"confirmationId":"cfm-abcdefghijkl", "action":"create_order", "confirmationPhrase":"确认下单"})
-    called=[]
-    async def confirm(action, confirmation):
-        state = json.loads(store.values[state_key(store, ":user:" + auth._digest("alice"))])
-        assert state["checkout"]["pending"] is True
-        called.append((action,confirmation))
-        return ToolTrace(tool="create_order",ok=True,detail={"result":{"id":"order-1"}})
-    monkeypatch.setattr(ws,"_card",card)
-    monkeypatch.setattr(ws,"dispatch_order_preview",preview); monkeypatch.setattr(ws,"dispatch_confirmed_handoff",confirm)
+async def test_confirmation_result_is_returned_without_python_receipt_state(setup,monkeypatch):
+    from app.api import browser_proxy
+    from fastapi import HTTPException
+    app,store,login=setup;calls=[]
+    async def forward(request,path,body=None):
+        calls.append((path,body))
+        if body['confirmationId']!='cfm-abcdefghijkl': raise HTTPException(409,'确认卡已更新')
+        return {'proposal':{'confirmationId':'cfm-abcdefghijkl'},'pending':False,'outcome':{'result':{'id':'order-1'}}}
+    monkeypatch.setattr(browser_proxy,'forward',forward)
     async with client(app) as c:
-        login(c,"alice"); await c.get("/api/commerce-demo/workspace")
-        key = state_key(store, ":user:" + auth._digest("alice"))
-        state = json.loads(store.values[key])
-        state["messages"] = [{"role":"assistant", "content":"phone", "requestId":"fixture-card", "cards":[{"id":123}]}]
-        store.values[key] = json.dumps(state)
-        assert (await c.post("/api/commerce-demo/workspace/selection",json={"productId":123})).status_code == 200
-        assert (await c.post("/api/commerce-demo/workspace/preview",json={"productId":123})).status_code == 200
-        assert (await c.post("/api/commerce-demo/workspace/confirm",json={"confirmationId":"cfm-wrongvalue123"})).status_code == 409
-        assert not called
-        r=await c.post("/api/commerce-demo/workspace/confirm",json={"confirmationId":"cfm-abcdefghijkl"})
-        assert r.json()["checkout"]["outcome"]["result"]["id"] == "order-1"
-        assert len(called)==1 and "scopeId" not in r.text
+        login(c,'alice');await c.get('/api/commerce-demo/workspace')
+        assert (await c.post('/api/commerce-demo/workspace/confirm',json={'confirmationId':'cfm-wrongvalue123'})).status_code==409
+        r=await c.post('/api/commerce-demo/workspace/confirm',json={'confirmationId':'cfm-abcdefghijkl'})
+        assert r.json()['checkout']['outcome']['result']['id']=='order-1'
+        assert len(calls)==2 and json.loads(store.values[state_key(store,':user:'+auth._digest('alice'))])['checkout'] is None
 
 
 @async_test
-async def test_readonly_reconcile_does_not_dispatch_write(setup, monkeypatch):
-    app, store, login=setup
-    async def read(action, confirmation): return ToolTrace(tool="status",ok=True,detail={"status":"unknown"})
-    monkeypatch.setattr(ws,"dispatch_confirmation_status",read)
+async def test_readonly_reconcile_only_forwards_to_java_read_recovery(setup,monkeypatch):
+    from app.api import browser_proxy
+    app,store,login=setup;paths=[]
+    async def forward(request,path,body=None):
+        paths.append(path); return {'proposal':{},'pending':True,'outcome':{'status':'unknown'}}
+    monkeypatch.setattr(browser_proxy,'forward',forward)
     async with client(app) as c:
-        login(c,"alice"); await c.get("/api/commerce-demo/workspace")
-        key=state_key(store, ":user:"+auth._digest("alice")); state=json.loads(store.values[key])
-        state["checkout"]={"taskId":"task","revision":1,"scopeId":"scope","pending":True,"proposal":{"action":"create_order","confirmationId":"cfm-abcdefghijkl","confirmationPhrase":"确认下单"}}
-        store.values[key]=json.dumps(state)
-        r=await c.post("/api/commerce-demo/workspace/reconcile",json={"confirmationId":"cfm-abcdefghijkl"})
-        assert r.json()["checkout"]["pending"] is True
+        login(c,'alice');await c.get('/api/commerce-demo/workspace')
+        r=await c.post('/api/commerce-demo/workspace/reconcile',json={'confirmationId':'cfm-abcdefghijkl'})
+        assert r.json()['checkout']['pending'] and paths==['/transactions/reconcile']
 
 
 @async_test
-async def test_missing_recovery_record_cannot_clear_uncertain_effect(setup, monkeypatch):
-    app, store, login = setup
-    async def read(action, confirmation):
-        return ToolTrace(tool="status",ok=False,detail={"code":"confirmation_missing_or_expired","message":"确认已过期，请先查看我的订单。"})
-    monkeypatch.setattr(ws, "dispatch_confirmation_status", read)
+async def test_java_unknown_is_not_reclassified_or_replayed_by_python(setup,monkeypatch):
+    from app.api import browser_proxy
+    app,store,login=setup;paths=[]
+    async def forward(request,path,body=None):
+        paths.append(path);return {'proposal':{},'pending':True,'outcome':{'status':'unknown','message':'请回查'}}
+    monkeypatch.setattr(browser_proxy,'forward',forward)
     async with client(app) as c:
-        login(c,"alice"); await c.get("/api/commerce-demo/workspace")
-        key=state_key(store, ":user:"+auth._digest("alice")); state=json.loads(store.values[key])
-        state["checkout"]={"taskId":"task","revision":1,"scopeId":"scope","pending":True,"proposal":{"action":"create_order","confirmationId":"cfm-abcdefghijkl","confirmationPhrase":"确认下单"}}
-        store.values[key]=json.dumps(state)
-        r=await c.post("/api/commerce-demo/workspace/reconcile",json={"confirmationId":"cfm-abcdefghijkl"})
-        assert r.json()["checkout"]["pending"] is True
-        assert r.json()["checkout"]["outcome"]["status"] == "unknown"
-        assert (await c.post("/api/commerce-demo/workspace/preview",json={"productId":123})).status_code == 409
+        login(c,'alice');await c.get('/api/commerce-demo/workspace')
+        r=await c.post('/api/commerce-demo/workspace/confirm',json={'confirmationId':'cfm-abcdefghijkl'})
+        assert r.json()['checkout']['outcome']['status']=='unknown' and paths==['/transactions/confirm']
 
 
 @async_test
@@ -271,15 +290,14 @@ async def test_historical_card_rechecks_catalog_and_uses_human_selection_context
     async def card(product_id):
         calls.append(product_id)
         return {"id":product_id,"title":"latest phone","priceMinor":200,"available":2,"purchasable":True}
-    async def preview(*args):
-        from app.transaction_agent.runtime import _REQUEST
-        context = _REQUEST.get()
-        assert context.task_id.startswith("browser-order-")
-        assert context.candidate_scope_id.startswith("browser-selection-")
-        assert args == (123, 2, None)
-        return ToolTrace(tool="preview",ok=True,detail={"confirmationId":"cfm-abcdefghijkl", "preview":{"unitPriceMinor":250,"availableQuantity":3,"currency":"CNY","title":"authority phone"}})
+    from app.api import browser_proxy
+    async def preview(request,path,body=None,*,method=None):
+        if path == '/transactions/current':
+            return {'checkout': None}
+        assert path=='/transactions/preview' and body=={'productId':123,'quantity':2}
+        return {'proposal':{'confirmationId':'cfm-abcdefghijkl','preview':{'unitPriceMinor':250,'availableQuantity':3}},'pending':False,'outcome':None}
     monkeypatch.setattr(ws, "_card", card)
-    monkeypatch.setattr(ws, "dispatch_order_preview", preview)
+    monkeypatch.setattr(browser_proxy, "forward", preview)
     async with client(app) as c:
         login(c,"alice"); await c.get("/api/commerce-demo/workspace")
         key = state_key(store, ":user:" + auth._digest("alice"))
@@ -293,9 +311,8 @@ async def test_historical_card_rechecks_catalog_and_uses_human_selection_context
         r = await c.post("/api/commerce-demo/workspace/preview",json={"productId":123,"quantity":2})
         assert r.status_code == 200
         assert calls == [123]
-        assert r.json()["selection"]["product"]["priceMinor"] == 250
-        assert r.json()["selection"]["product"]["available"] == 3
-        assert (await c.post("/api/commerce-demo/workspace/preview",json={"productId":456})).status_code == 409
+        assert r.json()['checkout']['proposal']['preview']['unitPriceMinor']==250
+        assert r.json()['selection']['product']['priceMinor']==200  # display snapshot, not quote authority
 
 
 @async_test
@@ -307,12 +324,16 @@ async def test_favorite_selection_is_owner_scoped_and_stock_is_revalidated(setup
         return [{"id":123}] if kw["access_token"] == "private-alice" else []
     async def card(product_id):
         return {"id":product_id,"title":"phone","purchasable":stock[0] > 0}
-    async def preview(*args):
-        assert stock[0] == 0
-        return ToolTrace(tool="preview", ok=False, detail={"code":"order_preview_rejected", "message":"库存不足"})
+    from app.api import browser_proxy
+    from fastapi import HTTPException
+    async def preview(request,path,body=None,*,method=None):
+        if path == '/transactions/current':
+            return {'checkout': None}
+        assert stock[0]==0 and path=='/transactions/preview'
+        raise HTTPException(409,'库存不足')
     monkeypatch.setattr(auth, "_java", java)
     monkeypatch.setattr(ws, "_card", card)
-    monkeypatch.setattr(ws, "dispatch_order_preview", preview)
+    monkeypatch.setattr(browser_proxy, "forward", preview)
     async with client(app) as c:
         login(c,"bob"); await c.get("/api/commerce-demo/workspace")
         assert (await c.post("/api/commerce-demo/workspace/selection",json={"productId":123})).status_code == 409

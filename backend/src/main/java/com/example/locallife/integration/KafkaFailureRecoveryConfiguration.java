@@ -10,7 +10,7 @@ import org.springframework.util.backoff.FixedBackOff;
 @Configuration
 @ConditionalOnExpression(
         "${local-life.messaging.enabled:true}"
-                + " and '${local-life.messaging.transport:kafka}' == 'kafka'"
+                + " and '${local-life.messaging.transport:rocketmq}' == 'kafka'"
 )
 class KafkaFailureRecoveryConfiguration {
 

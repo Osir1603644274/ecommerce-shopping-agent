@@ -1,0 +1,1469 @@
+{
+  "bindings": {
+    "jd:100009989503": "iqoo-7",
+    "jd:100011218625": "redmi-k40",
+    "jd:100011414185": "iqoo-neo5-lite",
+    "jd:100014128449": "iqoo-z5",
+    "jd:100014352501": "apple-iphone13",
+    "jd:100014352525": "apple-iphone13",
+    "jd:100014352543": "apple-iphone13",
+    "jd:100014438283": "huawei-nova9-4g",
+    "jd:100014445625": "realme-gt-neo2",
+    "jd:100014581613": "vivo-t1",
+    "jd:100014951045": "oppo-k9s",
+    "jd:100016376331": "huawei-nova8-se-4g",
+    "jd:100016864319": "iqoo-neo5s",
+    "jd:100017405448": "iqoo-7",
+    "jd:100018640796": "redmi-k40",
+    "jd:100018640834": "redmi-k40",
+    "jd:100018640836": "redmi-k40",
+    "jd:100018640844": "redmi-k40",
+    "jd:100018902008": "iqoo-neo5",
+    "jd:100018902024": "iqoo-neo5",
+    "jd:100021205488": "redmi-k40-gaming",
+    "jd:100021211862": "redmi-k40-gaming",
+    "jd:100021594672": "iqoo-neo5-lite",
+    "jd:100021594694": "iqoo-neo5-lite",
+    "jd:100021594704": "iqoo-neo5-lite",
+    "jd:100022108766": "iqoo-z3",
+    "jd:100024540640": "iqoo-8-pro",
+    "jd:100024540670": "iqoo-8",
+    "jd:100024540706": "iqoo-8-pro",
+    "jd:100026330682": "iqoo-z5",
+    "jd:100026379080": "oppo-k9-pro",
+    "jd:100026667872": "apple-iphone13",
+    "jd:100026667880": "apple-iphone13",
+    "jd:100026667884": "apple-iphone13",
+    "jd:100026667896": "apple-iphone13",
+    "jd:100026667910": "apple-iphone13",
+    "jd:100026796998": "huawei-nova9-4g",
+    "jd:100026797012": "huawei-nova9-4g",
+    "jd:100026797032": "huawei-nova9-4g",
+    "jd:100027638300": "iqoo-z5x",
+    "jd:100029707272": "huawei-nova8-se-4g",
+    "jd:100029782958": "vivo-s12",
+    "jd:100030677466": "iqoo-u5",
+    "jd:10034531327942": "iqoo-8",
+    "jd:10035736086423": "apple-iphone13",
+    "jd:10041276140645": "iqoo-neo5s",
+    "jd:10041895859687": "iqoo-neo5s",
+    "jd:10042160721383": "vivo-s12"
+  },
+  "date": "2026-12-09",
+  "identity_sha256": {
+    "jd:100009989503": "4fa150ac4e3db5135b26e0a0c8bff5342365554963f1d2c508e14137a55eb875",
+    "jd:100011218625": "04bbc830b80be0a87e3a0b3276aed136db65220bc756d618c6b5968e30733394",
+    "jd:100011414185": "d9824080683333af00b766d8d8ae4409ef7696b7e6d3c726732c80ed62e103e5",
+    "jd:100014128449": "2346dd5214ff1fa7d4af01b66964798f0bc5a9594999c793eb329e335122884f",
+    "jd:100014352501": "d5d42f8d764e40b2f7c970939b26ad366c4d9f52917265285b8ff4a8d4124f35",
+    "jd:100014352525": "d5d42f8d764e40b2f7c970939b26ad366c4d9f52917265285b8ff4a8d4124f35",
+    "jd:100014352543": "d5d42f8d764e40b2f7c970939b26ad366c4d9f52917265285b8ff4a8d4124f35",
+    "jd:100014438283": "1875df7449ba909d2aa5740d893f7cb38f89cbe7349ecf05fcc7e43544a82f4d",
+    "jd:100014445625": "e8fa34131a64aaf5eabd9ba74cced48949678062e4d2e7ddd78ca573bc5c070a",
+    "jd:100014581613": "d3d6d508fbe4c8b57e9cc609c6bec0d5becc34aebf6b748c93cfc83763f5a6c7",
+    "jd:100014951045": "2ef3ef42649afdc3dea03022effad9bb86125f82e0aaef7f0cd2d31a163b082d",
+    "jd:100016376331": "697a4ef274efb38caf855059af239f8be9910b4aeb99f2943db511cfa95e9e04",
+    "jd:100016864319": "1d57ef80c28fbd8616bcf0491b9841ee063f249166fb6c50428b6815d324b43c",
+    "jd:100017405448": "4fa150ac4e3db5135b26e0a0c8bff5342365554963f1d2c508e14137a55eb875",
+    "jd:100018640796": "04bbc830b80be0a87e3a0b3276aed136db65220bc756d618c6b5968e30733394",
+    "jd:100018640834": "04bbc830b80be0a87e3a0b3276aed136db65220bc756d618c6b5968e30733394",
+    "jd:100018640836": "04bbc830b80be0a87e3a0b3276aed136db65220bc756d618c6b5968e30733394",
+    "jd:100018640844": "04bbc830b80be0a87e3a0b3276aed136db65220bc756d618c6b5968e30733394",
+    "jd:100018902008": "7d953c8ef3b54f84b353545e80bdb2274badb916bc9dd7d64d1bb8352de60e6b",
+    "jd:100018902024": "7d953c8ef3b54f84b353545e80bdb2274badb916bc9dd7d64d1bb8352de60e6b",
+    "jd:100021205488": "e898faa6201bee2c17b93f9d0f94c2264bd441535310be4d178f9e304dedf45f",
+    "jd:100021211862": "e898faa6201bee2c17b93f9d0f94c2264bd441535310be4d178f9e304dedf45f",
+    "jd:100021594672": "d9824080683333af00b766d8d8ae4409ef7696b7e6d3c726732c80ed62e103e5",
+    "jd:100021594694": "d9824080683333af00b766d8d8ae4409ef7696b7e6d3c726732c80ed62e103e5",
+    "jd:100021594704": "d9824080683333af00b766d8d8ae4409ef7696b7e6d3c726732c80ed62e103e5",
+    "jd:100022108766": "c2064735a0edcd5906d66aee7e0c98885298a9db8e870b4927817e863707a92f",
+    "jd:100024540640": "b9f1fc603ff492528bd04d49df176fb9083bd7ef36f1aea0b28904698210046c",
+    "jd:100024540670": "4dd8c923dddd568dadc118aed4806dadbf3647ccb17e588c3b8b573ac8aa9329",
+    "jd:100024540706": "b9f1fc603ff492528bd04d49df176fb9083bd7ef36f1aea0b28904698210046c",
+    "jd:100026330682": "2346dd5214ff1fa7d4af01b66964798f0bc5a9594999c793eb329e335122884f",
+    "jd:100026379080": "64549a3b62c380ea7f787eb5d874eb26b999f5629a76e5437030271261c2c74d",
+    "jd:100026667872": "d5d42f8d764e40b2f7c970939b26ad366c4d9f52917265285b8ff4a8d4124f35",
+    "jd:100026667880": "d5d42f8d764e40b2f7c970939b26ad366c4d9f52917265285b8ff4a8d4124f35",
+    "jd:100026667884": "d5d42f8d764e40b2f7c970939b26ad366c4d9f52917265285b8ff4a8d4124f35",
+    "jd:100026667896": "d5d42f8d764e40b2f7c970939b26ad366c4d9f52917265285b8ff4a8d4124f35",
+    "jd:100026667910": "d5d42f8d764e40b2f7c970939b26ad366c4d9f52917265285b8ff4a8d4124f35",
+    "jd:100026796998": "1875df7449ba909d2aa5740d893f7cb38f89cbe7349ecf05fcc7e43544a82f4d",
+    "jd:100026797012": "1875df7449ba909d2aa5740d893f7cb38f89cbe7349ecf05fcc7e43544a82f4d",
+    "jd:100026797032": "1875df7449ba909d2aa5740d893f7cb38f89cbe7349ecf05fcc7e43544a82f4d",
+    "jd:100027638300": "8492e11db02134356645e9a0b982481aa4964a263e43ac8b97e98bf4a26dc9cc",
+    "jd:100029707272": "697a4ef274efb38caf855059af239f8be9910b4aeb99f2943db511cfa95e9e04",
+    "jd:100029782958": "a569f1db529f68a45de1a2c2e7dbbc8d51a87a48bcf52f846593caf6b975e5b5",
+    "jd:100030677466": "7d3647f2aa22f01c799db26a1286c0e9a6f3a8ad85c0ce64e8645a86aced441a",
+    "jd:10034531327942": "4dd8c923dddd568dadc118aed4806dadbf3647ccb17e588c3b8b573ac8aa9329",
+    "jd:10035736086423": "7cbd5e3faf64c7d0ac44ac3bce381f316135fa80e69c554f5fd393d3c8a92d3b",
+    "jd:10041276140645": "0a9f825edf80b5f6e6c48e5f1b2da8c7055ec625d828f9506f4e302f43db940f",
+    "jd:10041895859687": "17472922326644b81fb38bc9b27491f45ffee5c3123de032b21c948fdb7ed784",
+    "jd:10042160721383": "3c79baae1d07996fda632f707086dd3c04beabdd19c6d1ffb852a40401e2682f"
+  },
+  "models": [
+    {
+      "aliases": [
+        "vivo iQOO 7"
+      ],
+      "document": "models/iqoo-7.md",
+      "facts": [
+        {
+          "authority": "official_spec",
+          "checked_on": "2026-12-09",
+          "conditions": "型号资料，未鉴定实物",
+          "field": "chip",
+          "source_url": "https://www.vivo.com.cn/vivo/param/iqoo7",
+          "value": "骁龙 888"
+        },
+        {
+          "authority": "official_spec",
+          "checked_on": "2026-12-09",
+          "conditions": "标示容量，双电芯按等效容量记录，不代表实测续航",
+          "field": "battery",
+          "source_url": "https://www.vivo.com.cn/vivo/param/iqoo7",
+          "value": "4000 mAh"
+        },
+        {
+          "authority": "official_spec",
+          "checked_on": "2026-12-09",
+          "conditions": "屏幕支持上限，不代表游戏帧率",
+          "field": "refresh_rate",
+          "source_url": "https://www.vivo.com.cn/vivo/param/iqoo7",
+          "value": "120 Hz"
+        },
+        {
+          "authority": "independent_test",
+          "checked_on": "2026-12-09",
+          "conditions": "《和平精英》流畅画质、极限帧率，Monster 模式，20 分钟，系统 1.8.16，资料发表于 2021-01-11",
+          "field": "gaming_fps",
+          "published_on": "2021-01-11",
+          "source_url": "https://www.ithome.com/0/529/485.htm",
+          "value": "平均 59.7 fps"
+        },
+        {
+          "authority": "independent_test",
+          "checked_on": "2026-12-09",
+          "conditions": "《和平精英》最高画质、最高亮度及性能模式，30 分钟，资料发表于 2021-01-11",
+          "field": "battery_test",
+          "published_on": "2021-01-11",
+          "source_url": "https://www.ithome.com/0/529/485.htm",
+          "value": "电量下降 12%"
+        }
+      ],
+      "item_ids": [
+        "jd:100009989503",
+        "jd:100017405448"
+      ],
+      "missing": [
+        "surface_temperature"
+      ],
+      "model_key": "iqoo-7",
+      "name": "iQOO 7"
+    },
+    {
+      "aliases": [
+        "vivo iQOO 8"
+      ],
+      "document": "models/iqoo-8.md",
+      "facts": [
+        {
+          "authority": "official_spec",
+          "checked_on": "2026-12-09",
+          "conditions": "型号资料，未鉴定实物",
+          "field": "chip",
+          "source_url": "https://www.vivo.com.cn/vivo/param/iqoo8",
+          "value": "骁龙 888"
+        },
+        {
+          "authority": "official_spec",
+          "checked_on": "2026-12-09",
+          "conditions": "标示容量，双电芯按等效容量记录，不代表实测续航",
+          "field": "battery",
+          "source_url": "https://www.vivo.com.cn/vivo/param/iqoo8",
+          "value": "4350 mAh"
+        },
+        {
+          "authority": "official_spec",
+          "checked_on": "2026-12-09",
+          "conditions": "屏幕支持上限，不代表游戏帧率",
+          "field": "refresh_rate",
+          "source_url": "https://www.vivo.com.cn/vivo/param/iqoo8",
+          "value": "120 Hz"
+        }
+      ],
+      "item_ids": [
+        "jd:100024540670",
+        "jd:10034531327942"
+      ],
+      "missing": [
+        "battery_test",
+        "gaming_fps",
+        "surface_temperature"
+      ],
+      "model_key": "iqoo-8",
+      "name": "iQOO 8"
+    },
+    {
+      "aliases": [
+        "vivo iQOO 8 Pro"
+      ],
+      "document": "models/iqoo-8-pro.md",
+      "facts": [
+        {
+          "authority": "official_spec",
+          "checked_on": "2026-12-09",
+          "conditions": "型号资料，未鉴定实物",
+          "field": "chip",
+          "source_url": "https://www.vivo.com.cn/vivo/param/iqoo8pro",
+          "value": "骁龙 888 Plus"
+        },
+        {
+          "authority": "official_spec",
+          "checked_on": "2026-12-09",
+          "conditions": "标示容量，双电芯按等效容量记录，不代表实测续航",
+          "field": "battery",
+          "source_url": "https://www.vivo.com.cn/vivo/param/iqoo8pro",
+          "value": "4500 mAh"
+        },
+        {
+          "authority": "official_spec",
+          "checked_on": "2026-12-09",
+          "conditions": "屏幕支持上限，不代表游戏帧率",
+          "field": "refresh_rate",
+          "source_url": "https://www.vivo.com.cn/vivo/param/iqoo8pro",
+          "value": "120 Hz"
+        }
+      ],
+      "item_ids": [
+        "jd:100024540640",
+        "jd:100024540706"
+      ],
+      "missing": [
+        "battery_test",
+        "gaming_fps",
+        "surface_temperature"
+      ],
+      "model_key": "iqoo-8-pro",
+      "name": "iQOO 8 Pro"
+    },
+    {
+      "aliases": [
+        "vivo iQOO Neo5"
+      ],
+      "document": "models/iqoo-neo5.md",
+      "facts": [
+        {
+          "authority": "official_spec",
+          "checked_on": "2026-12-09",
+          "conditions": "型号资料，未鉴定实物",
+          "field": "chip",
+          "source_url": "https://www.vivo.com.cn/vivo/param/iqooneo5",
+          "value": "骁龙 870"
+        },
+        {
+          "authority": "official_spec",
+          "checked_on": "2026-12-09",
+          "conditions": "标示容量，双电芯按等效容量记录，不代表实测续航",
+          "field": "battery",
+          "source_url": "https://www.vivo.com.cn/vivo/param/iqooneo5",
+          "value": "4400 mAh"
+        },
+        {
+          "authority": "official_spec",
+          "checked_on": "2026-12-09",
+          "conditions": "屏幕支持上限，不代表游戏帧率",
+          "field": "refresh_rate",
+          "source_url": "https://www.vivo.com.cn/vivo/param/iqooneo5",
+          "value": "120 Hz"
+        }
+      ],
+      "item_ids": [
+        "jd:100018902008",
+        "jd:100018902024"
+      ],
+      "missing": [
+        "battery_test",
+        "gaming_fps",
+        "surface_temperature"
+      ],
+      "model_key": "iqoo-neo5",
+      "name": "iQOO Neo5"
+    },
+    {
+      "aliases": [
+        "vivo iQOO Neo5 活力版"
+      ],
+      "document": "models/iqoo-neo5-lite.md",
+      "facts": [
+        {
+          "authority": "official_spec",
+          "checked_on": "2026-12-09",
+          "conditions": "型号资料，未鉴定实物",
+          "field": "chip",
+          "source_url": "https://www.vivo.com.cn/vivo/param/iqooneo5lite",
+          "value": "骁龙 870"
+        },
+        {
+          "authority": "official_spec",
+          "checked_on": "2026-12-09",
+          "conditions": "标示容量，双电芯按等效容量记录，不代表实测续航",
+          "field": "battery",
+          "source_url": "https://www.vivo.com.cn/vivo/param/iqooneo5lite",
+          "value": "4500 mAh"
+        },
+        {
+          "authority": "official_spec",
+          "checked_on": "2026-12-09",
+          "conditions": "屏幕支持上限，不代表游戏帧率",
+          "field": "refresh_rate",
+          "source_url": "https://www.vivo.com.cn/vivo/param/iqooneo5lite",
+          "value": "144 Hz"
+        },
+        {
+          "authority": "independent_test",
+          "checked_on": "2026-12-09",
+          "conditions": "《原神》最高特效、60 帧档，30 分钟，室温 25 ℃，资料发表于 2021-05-26",
+          "field": "gaming_fps",
+          "published_on": "2021-05-26",
+          "source_url": "https://www.ithome.com/0/553/639.htm",
+          "value": "平均 52.8 fps"
+        },
+        {
+          "authority": "independent_test",
+          "checked_on": "2026-12-09",
+          "conditions": "《王者荣耀》最高特效、90 帧档，30 分钟，室温 25 ℃，资料发表于 2021-05-26",
+          "field": "gaming_fps",
+          "published_on": "2021-05-26",
+          "source_url": "https://www.ithome.com/0/553/639.htm",
+          "value": "平均 82 fps，曾降至 60 帧"
+        }
+      ],
+      "item_ids": [
+        "jd:100011414185",
+        "jd:100021594704",
+        "jd:100021594672",
+        "jd:100021594694"
+      ],
+      "missing": [
+        "battery_test",
+        "surface_temperature"
+      ],
+      "model_key": "iqoo-neo5-lite",
+      "name": "iQOO Neo5 活力版"
+    },
+    {
+      "aliases": [
+        "vivo iQOO Neo5S"
+      ],
+      "document": "models/iqoo-neo5s.md",
+      "facts": [
+        {
+          "authority": "official_spec",
+          "checked_on": "2026-12-09",
+          "conditions": "型号资料，未鉴定实物",
+          "field": "chip",
+          "source_url": "https://www.vivo.com.cn/vivo/param/iqooneo5s",
+          "value": "骁龙 888"
+        },
+        {
+          "authority": "official_spec",
+          "checked_on": "2026-12-09",
+          "conditions": "标示容量，双电芯按等效容量记录，不代表实测续航",
+          "field": "battery",
+          "source_url": "https://www.vivo.com.cn/vivo/param/iqooneo5s",
+          "value": "4500 mAh"
+        },
+        {
+          "authority": "official_spec",
+          "checked_on": "2026-12-09",
+          "conditions": "屏幕支持上限，不代表游戏帧率",
+          "field": "refresh_rate",
+          "source_url": "https://www.vivo.com.cn/vivo/param/iqooneo5s",
+          "value": "120 Hz"
+        },
+        {
+          "authority": "independent_test",
+          "checked_on": "2026-12-09",
+          "conditions": "《原神》中高档画质，野外闲逛，高帧低功耗模式，早期测试固件，时长未明确，资料发表于 2021-12-20",
+          "field": "gaming_fps",
+          "published_on": "2021-12-20",
+          "source_url": "https://www.ithome.com/0/593/628.htm",
+          "value": "GPU 渲染平均 43.81 fps，不含插帧"
+        },
+        {
+          "authority": "independent_test",
+          "checked_on": "2026-12-09",
+          "conditions": "《原神》高画质，30 分钟，早期测试固件，测温枪，室温未明确，资料发表于 2021-12-20",
+          "field": "surface_temperature",
+          "published_on": "2021-12-20",
+          "source_url": "https://www.ithome.com/0/593/628.htm",
+          "value": "正面最高 41.8 ℃"
+        },
+        {
+          "authority": "manufacturer_claim",
+          "checked_on": "2026-12-09",
+          "conditions": "《原神》厂商口径，IT之家转述。插帧不能视为原生帧率，环境未明确，资料发表于 2021-12-20",
+          "field": "gaming_claim",
+          "published_on": "2021-12-20",
+          "source_url": "https://www.ithome.com/0/593/628.htm",
+          "value": "官方宣称插帧后可运行 90 帧模式 100 分钟"
+        }
+      ],
+      "item_ids": [
+        "jd:10041895859687",
+        "jd:100016864319",
+        "jd:10041276140645"
+      ],
+      "missing": [
+        "battery_test"
+      ],
+      "model_key": "iqoo-neo5s",
+      "name": "iQOO Neo5S"
+    },
+    {
+      "aliases": [
+        "vivo iQOO U5"
+      ],
+      "document": "models/iqoo-u5.md",
+      "facts": [
+        {
+          "authority": "official_spec",
+          "checked_on": "2026-12-09",
+          "conditions": "型号资料，未鉴定实物",
+          "field": "chip",
+          "source_url": "https://www.vivo.com.cn/vivo/param/iqoou5",
+          "value": "骁龙 695"
+        },
+        {
+          "authority": "official_spec",
+          "checked_on": "2026-12-09",
+          "conditions": "标示容量，双电芯按等效容量记录，不代表实测续航",
+          "field": "battery",
+          "source_url": "https://www.vivo.com.cn/vivo/param/iqoou5",
+          "value": "5000 mAh"
+        },
+        {
+          "authority": "official_spec",
+          "checked_on": "2026-12-09",
+          "conditions": "屏幕支持上限，不代表游戏帧率",
+          "field": "refresh_rate",
+          "source_url": "https://www.vivo.com.cn/vivo/param/iqoou5",
+          "value": "120 Hz"
+        }
+      ],
+      "item_ids": [
+        "jd:100030677466"
+      ],
+      "missing": [
+        "battery_test",
+        "gaming_fps",
+        "surface_temperature"
+      ],
+      "model_key": "iqoo-u5",
+      "name": "iQOO U5"
+    },
+    {
+      "aliases": [
+        "vivo iQOO Z3"
+      ],
+      "document": "models/iqoo-z3.md",
+      "facts": [
+        {
+          "authority": "official_spec",
+          "checked_on": "2026-12-09",
+          "conditions": "型号资料，未鉴定实物",
+          "field": "chip",
+          "source_url": "https://www.vivo.com.cn/vivo/param/iqooz3",
+          "value": "骁龙 768G"
+        },
+        {
+          "authority": "official_spec",
+          "checked_on": "2026-12-09",
+          "conditions": "标示容量，双电芯按等效容量记录，不代表实测续航",
+          "field": "battery",
+          "source_url": "https://www.vivo.com.cn/vivo/param/iqooz3",
+          "value": "4400 mAh"
+        },
+        {
+          "authority": "official_spec",
+          "checked_on": "2026-12-09",
+          "conditions": "屏幕支持上限，不代表游戏帧率",
+          "field": "refresh_rate",
+          "source_url": "https://www.vivo.com.cn/vivo/param/iqooz3",
+          "value": "120 Hz"
+        }
+      ],
+      "item_ids": [
+        "jd:100022108766"
+      ],
+      "missing": [
+        "battery_test",
+        "gaming_fps",
+        "surface_temperature"
+      ],
+      "model_key": "iqoo-z3",
+      "name": "iQOO Z3"
+    },
+    {
+      "aliases": [
+        "vivo iQOO Z5"
+      ],
+      "document": "models/iqoo-z5.md",
+      "facts": [
+        {
+          "authority": "official_spec",
+          "checked_on": "2026-12-09",
+          "conditions": "型号资料，未鉴定实物",
+          "field": "chip",
+          "source_url": "https://www.vivo.com.cn/vivo/param/iqooz5",
+          "value": "骁龙 778G"
+        },
+        {
+          "authority": "official_spec",
+          "checked_on": "2026-12-09",
+          "conditions": "标示容量，双电芯按等效容量记录，不代表实测续航",
+          "field": "battery",
+          "source_url": "https://www.vivo.com.cn/vivo/param/iqooz5",
+          "value": "5000 mAh"
+        },
+        {
+          "authority": "official_spec",
+          "checked_on": "2026-12-09",
+          "conditions": "屏幕支持上限，不代表游戏帧率",
+          "field": "refresh_rate",
+          "source_url": "https://www.vivo.com.cn/vivo/param/iqooz5",
+          "value": "120 Hz"
+        },
+        {
+          "authority": "independent_test",
+          "checked_on": "2026-12-09",
+          "conditions": "《原神》中高画质、60 帧档，清籁岛野外，约 20 分钟，室温约 24 ℃，资料发表于 2021-09-23",
+          "field": "gaming_fps",
+          "published_on": "2021-09-23",
+          "source_url": "https://www.ithome.com/0/577/050.htm",
+          "value": "平均 39.58 fps，观察到 40 帧限制"
+        },
+        {
+          "authority": "independent_test",
+          "checked_on": "2026-12-09",
+          "conditions": "《原神》中高画质、60 帧档，实际限帧，约 20 分钟，室温约 24 ℃，资料发表于 2021-09-23",
+          "field": "surface_temperature",
+          "published_on": "2021-09-23",
+          "source_url": "https://www.ithome.com/0/577/050.htm",
+          "value": "背面最高 37.2 ℃"
+        }
+      ],
+      "item_ids": [
+        "jd:100026330682",
+        "jd:100014128449"
+      ],
+      "missing": [
+        "battery_test"
+      ],
+      "model_key": "iqoo-z5",
+      "name": "iQOO Z5"
+    },
+    {
+      "aliases": [
+        "vivo iQOO Z5x"
+      ],
+      "document": "models/iqoo-z5x.md",
+      "facts": [
+        {
+          "authority": "official_spec",
+          "checked_on": "2026-12-09",
+          "conditions": "型号资料，未鉴定实物",
+          "field": "chip",
+          "source_url": "https://www.vivo.com.cn/vivo/param/iqooz5x",
+          "value": "天玑 900"
+        },
+        {
+          "authority": "official_spec",
+          "checked_on": "2026-12-09",
+          "conditions": "标示容量，双电芯按等效容量记录，不代表实测续航",
+          "field": "battery",
+          "source_url": "https://www.vivo.com.cn/vivo/param/iqooz5x",
+          "value": "5000 mAh"
+        },
+        {
+          "authority": "official_spec",
+          "checked_on": "2026-12-09",
+          "conditions": "屏幕支持上限，不代表游戏帧率",
+          "field": "refresh_rate",
+          "source_url": "https://www.vivo.com.cn/vivo/param/iqooz5x",
+          "value": "120 Hz"
+        }
+      ],
+      "item_ids": [
+        "jd:100027638300"
+      ],
+      "missing": [
+        "battery_test",
+        "gaming_fps",
+        "surface_temperature"
+      ],
+      "model_key": "iqoo-z5x",
+      "name": "iQOO Z5x"
+    },
+    {
+      "aliases": [
+        "S12"
+      ],
+      "document": "models/vivo-s12.md",
+      "facts": [
+        {
+          "authority": "official_spec",
+          "checked_on": "2026-12-09",
+          "conditions": "型号资料，未鉴定实物",
+          "field": "chip",
+          "source_url": "https://www.vivo.com.cn/vivo/param/s12",
+          "value": "天玑 1100"
+        },
+        {
+          "authority": "official_spec",
+          "checked_on": "2026-12-09",
+          "conditions": "标示容量，双电芯按等效容量记录，不代表实测续航",
+          "field": "battery",
+          "source_url": "https://www.vivo.com.cn/vivo/param/s12",
+          "value": "4200 mAh"
+        },
+        {
+          "authority": "official_spec",
+          "checked_on": "2026-12-09",
+          "conditions": "屏幕支持上限，不代表游戏帧率",
+          "field": "refresh_rate",
+          "source_url": "https://www.vivo.com.cn/vivo/param/s12",
+          "value": "90 Hz"
+        }
+      ],
+      "item_ids": [
+        "jd:10042160721383",
+        "jd:100029782958"
+      ],
+      "missing": [
+        "battery_test",
+        "gaming_fps",
+        "surface_temperature"
+      ],
+      "model_key": "vivo-s12",
+      "name": "vivo S12"
+    },
+    {
+      "aliases": [
+        "T1"
+      ],
+      "document": "models/vivo-t1.md",
+      "facts": [
+        {
+          "authority": "official_spec",
+          "checked_on": "2026-12-09",
+          "conditions": "型号资料，未鉴定实物",
+          "field": "chip",
+          "source_url": "https://www.vivo.com.cn/vivo/param/t1",
+          "value": "骁龙 778G"
+        },
+        {
+          "authority": "official_spec",
+          "checked_on": "2026-12-09",
+          "conditions": "标示容量，双电芯按等效容量记录，不代表实测续航",
+          "field": "battery",
+          "source_url": "https://www.vivo.com.cn/vivo/param/t1",
+          "value": "5000 mAh"
+        },
+        {
+          "authority": "official_spec",
+          "checked_on": "2026-12-09",
+          "conditions": "屏幕支持上限，不代表游戏帧率",
+          "field": "refresh_rate",
+          "source_url": "https://www.vivo.com.cn/vivo/param/t1",
+          "value": "120 Hz"
+        }
+      ],
+      "item_ids": [
+        "jd:100014581613"
+      ],
+      "missing": [
+        "battery_test",
+        "gaming_fps",
+        "surface_temperature"
+      ],
+      "model_key": "vivo-t1",
+      "name": "vivo T1"
+    },
+    {
+      "aliases": [
+        "K9 Pro"
+      ],
+      "document": "models/oppo-k9-pro.md",
+      "facts": [
+        {
+          "authority": "official_spec",
+          "checked_on": "2026-12-09",
+          "conditions": "型号资料，未鉴定实物",
+          "field": "chip",
+          "source_url": "https://www.oppo.com/cn/smartphones/series-k/k9-pro/specs/",
+          "value": "天玑 1200"
+        },
+        {
+          "authority": "official_spec",
+          "checked_on": "2026-12-09",
+          "conditions": "标示容量，双电芯按等效容量记录，不代表实测续航",
+          "field": "battery",
+          "source_url": "https://www.oppo.com/cn/smartphones/series-k/k9-pro/specs/",
+          "value": "4500 mAh"
+        },
+        {
+          "authority": "official_spec",
+          "checked_on": "2026-12-09",
+          "conditions": "屏幕支持上限，不代表游戏帧率",
+          "field": "refresh_rate",
+          "source_url": "https://www.oppo.com/cn/smartphones/series-k/k9-pro/specs/",
+          "value": "120 Hz"
+        },
+        {
+          "authority": "independent_test",
+          "checked_on": "2026-12-09",
+          "conditions": "《原神》中高画质、60 帧档，关闭动态模糊，野外战斗，约 20 分钟，资料发表于 2021-09-26",
+          "field": "gaming_fps",
+          "published_on": "2021-09-26",
+          "source_url": "https://www.ithome.com/0/577/690.htm",
+          "value": "平均 46.78 fps"
+        },
+        {
+          "authority": "independent_test",
+          "checked_on": "2026-12-09",
+          "conditions": "《原神》中高画质、60 帧档，关闭动态模糊，野外战斗，约 20 分钟，室温未明确，资料发表于 2021-09-26",
+          "field": "surface_temperature",
+          "published_on": "2021-09-26",
+          "source_url": "https://www.ithome.com/0/577/690.htm",
+          "value": "正面最高略高于 40 ℃，背面不足 40 ℃"
+        }
+      ],
+      "item_ids": [
+        "jd:100026379080"
+      ],
+      "missing": [
+        "battery_test"
+      ],
+      "model_key": "oppo-k9-pro",
+      "name": "OPPO K9 Pro"
+    },
+    {
+      "aliases": [
+        "K9s"
+      ],
+      "document": "models/oppo-k9s.md",
+      "facts": [
+        {
+          "authority": "official_spec",
+          "checked_on": "2026-12-09",
+          "conditions": "型号资料，未鉴定实物",
+          "field": "chip",
+          "source_url": "https://www.oppo.com/cn/smartphones/series-k/k9s/specs/",
+          "value": "骁龙 778G"
+        },
+        {
+          "authority": "official_spec",
+          "checked_on": "2026-12-09",
+          "conditions": "标示容量，双电芯按等效容量记录，不代表实测续航",
+          "field": "battery",
+          "source_url": "https://www.oppo.com/cn/smartphones/series-k/k9s/specs/",
+          "value": "5000 mAh"
+        },
+        {
+          "authority": "official_spec",
+          "checked_on": "2026-12-09",
+          "conditions": "屏幕支持上限，不代表游戏帧率",
+          "field": "refresh_rate",
+          "source_url": "https://www.oppo.com/cn/smartphones/series-k/k9s/specs/",
+          "value": "120 Hz"
+        }
+      ],
+      "item_ids": [
+        "jd:100014951045"
+      ],
+      "missing": [
+        "battery_test",
+        "gaming_fps",
+        "surface_temperature"
+      ],
+      "model_key": "oppo-k9s",
+      "name": "OPPO K9s"
+    },
+    {
+      "aliases": [
+        "realme GT Neo2",
+        "GT Neo2"
+      ],
+      "document": "models/realme-gt-neo2.md",
+      "facts": [
+        {
+          "authority": "official_spec",
+          "checked_on": "2026-12-09",
+          "conditions": "型号资料，未鉴定实物",
+          "field": "chip",
+          "source_url": "https://www.realme.com/cn/realme-gt-neo-2/specs",
+          "value": "骁龙 870"
+        },
+        {
+          "authority": "official_spec",
+          "checked_on": "2026-12-09",
+          "conditions": "标示容量，双电芯按等效容量记录，不代表实测续航",
+          "field": "battery",
+          "source_url": "https://www.realme.com/cn/realme-gt-neo-2/specs",
+          "value": "5000 mAh"
+        },
+        {
+          "authority": "official_spec",
+          "checked_on": "2026-12-09",
+          "conditions": "屏幕支持上限，不代表游戏帧率",
+          "field": "refresh_rate",
+          "source_url": "https://www.realme.com/cn/realme-gt-neo-2/specs",
+          "value": "120 Hz"
+        },
+        {
+          "authority": "independent_test",
+          "checked_on": "2026-12-09",
+          "conditions": "《原神》全高画质，GT Mode 2.0，15 分钟，资料发表于 2021-09-23",
+          "field": "gaming_fps",
+          "published_on": "2021-09-23",
+          "source_url": "https://www.ithome.com/0/576/981.htm",
+          "value": "平均 49.06 fps"
+        },
+        {
+          "authority": "independent_test",
+          "checked_on": "2026-12-09",
+          "conditions": "《王者荣耀》最高画质，GT Mode 2.0，约 30 分钟，资料发表于 2021-09-23",
+          "field": "gaming_fps",
+          "published_on": "2021-09-23",
+          "source_url": "https://www.ithome.com/0/576/981.htm",
+          "value": "平均 89.88 fps"
+        },
+        {
+          "authority": "independent_test",
+          "checked_on": "2026-12-09",
+          "conditions": "《王者荣耀》40 分钟，续航段未明确亮度和画质，资料发表于 2021-09-23",
+          "field": "battery_test",
+          "published_on": "2021-09-23",
+          "source_url": "https://www.ithome.com/0/576/981.htm",
+          "value": "电量下降 11%"
+        }
+      ],
+      "item_ids": [
+        "jd:100014445625"
+      ],
+      "missing": [
+        "surface_temperature"
+      ],
+      "model_key": "realme-gt-neo2",
+      "name": "真我 GT Neo2"
+    },
+    {
+      "aliases": [
+        "红米 K40",
+        "K40"
+      ],
+      "document": "models/redmi-k40.md",
+      "facts": [
+        {
+          "authority": "press_spec",
+          "checked_on": "2026-12-09",
+          "conditions": "型号资料，未鉴定实物",
+          "field": "chip",
+          "source_url": "https://www.ithome.com/0/536/830.htm",
+          "value": "骁龙 870"
+        },
+        {
+          "authority": "press_spec",
+          "checked_on": "2026-12-09",
+          "conditions": "标示容量，双电芯按等效容量记录，不代表实测续航",
+          "field": "battery",
+          "source_url": "https://www.ithome.com/0/536/830.htm",
+          "value": "4520 mAh"
+        },
+        {
+          "authority": "press_spec",
+          "checked_on": "2026-12-09",
+          "conditions": "屏幕支持上限，不代表游戏帧率",
+          "field": "refresh_rate",
+          "source_url": "https://www.ithome.com/0/536/830.htm",
+          "value": "120 Hz"
+        }
+      ],
+      "item_ids": [
+        "jd:100018640844",
+        "jd:100011218625",
+        "jd:100018640796",
+        "jd:100018640834",
+        "jd:100018640836"
+      ],
+      "missing": [
+        "battery_test",
+        "gaming_fps",
+        "surface_temperature"
+      ],
+      "model_key": "redmi-k40",
+      "name": "Redmi K40"
+    },
+    {
+      "aliases": [
+        "红米 K40 游戏增强版",
+        "K40 游戏增强版"
+      ],
+      "document": "models/redmi-k40-gaming.md",
+      "facts": [
+        {
+          "authority": "press_spec",
+          "checked_on": "2026-12-09",
+          "conditions": "型号资料，未鉴定实物",
+          "field": "chip",
+          "source_url": "https://www.ithome.com/0/549/215.htm",
+          "value": "天玑 1200"
+        },
+        {
+          "authority": "press_spec",
+          "checked_on": "2026-12-09",
+          "conditions": "标示容量，双电芯按等效容量记录，不代表实测续航",
+          "field": "battery",
+          "source_url": "https://www.ithome.com/0/549/215.htm",
+          "value": "5065 mAh"
+        },
+        {
+          "authority": "press_spec",
+          "checked_on": "2026-12-09",
+          "conditions": "屏幕支持上限，不代表游戏帧率",
+          "field": "refresh_rate",
+          "source_url": "https://www.ithome.com/0/549/215.htm",
+          "value": "120 Hz"
+        },
+        {
+          "authority": "independent_test",
+          "checked_on": "2026-12-09",
+          "conditions": "《原神》极高画质，60 帧档，关闭动态模糊，30 分钟，评测者观察到疑似 50 帧限制，资料发表于 2021-04-28",
+          "field": "gaming_fps",
+          "published_on": "2021-04-28",
+          "source_url": "https://www.ithome.com/0/548/813.htm",
+          "value": "平均 46.4 fps"
+        },
+        {
+          "authority": "independent_test",
+          "checked_on": "2026-12-09",
+          "conditions": "《原神》极高画质，60 帧档，关闭动态模糊，30 分钟，室温未明确，资料发表于 2021-04-28",
+          "field": "surface_temperature",
+          "published_on": "2021-04-28",
+          "source_url": "https://www.ithome.com/0/548/813.htm",
+          "value": "背面最高 44.8 ℃"
+        },
+        {
+          "authority": "independent_test",
+          "checked_on": "2026-12-09",
+          "conditions": "《王者荣耀》90 帧档，30 分钟，室温 20 ℃，资料发表于 2021-04-28",
+          "field": "gaming_fps",
+          "published_on": "2021-04-28",
+          "source_url": "https://www.ithome.com/0/548/813.htm",
+          "value": "平均 90.1 fps"
+        },
+        {
+          "authority": "independent_test",
+          "checked_on": "2026-12-09",
+          "conditions": "《王者荣耀》90 帧档，30 分钟，室温 20 ℃，资料发表于 2021-04-28",
+          "field": "surface_temperature",
+          "published_on": "2021-04-28",
+          "source_url": "https://www.ithome.com/0/548/813.htm",
+          "value": "后盖约 41 ℃"
+        }
+      ],
+      "item_ids": [
+        "jd:100021211862",
+        "jd:100021205488"
+      ],
+      "missing": [
+        "battery_test"
+      ],
+      "model_key": "redmi-k40-gaming",
+      "name": "Redmi K40 游戏增强版"
+    },
+    {
+      "aliases": [
+        "HUAWEI nova 8 SE 4G",
+        "nova 8 SE 4G"
+      ],
+      "document": "models/huawei-nova8-se-4g.md",
+      "facts": [
+        {
+          "authority": "press_spec",
+          "checked_on": "2026-12-09",
+          "conditions": "型号资料，未鉴定实物",
+          "field": "chip",
+          "source_url": "https://www.ithome.com/0/588/844.htm",
+          "value": "麒麟 710A"
+        },
+        {
+          "authority": "press_spec",
+          "checked_on": "2026-12-09",
+          "conditions": "标示容量，双电芯按等效容量记录，不代表实测续航",
+          "field": "battery",
+          "source_url": "https://www.ithome.com/0/588/844.htm",
+          "value": "3800 mAh"
+        }
+      ],
+      "item_ids": [
+        "jd:100016376331",
+        "jd:100029707272"
+      ],
+      "missing": [
+        "battery_test",
+        "gaming_fps",
+        "refresh_rate",
+        "surface_temperature"
+      ],
+      "model_key": "huawei-nova8-se-4g",
+      "name": "华为 nova 8 SE 4G"
+    },
+    {
+      "aliases": [
+        "HUAWEI nova 9 4G",
+        "nova 9 4G"
+      ],
+      "document": "models/huawei-nova9-4g.md",
+      "facts": [
+        {
+          "authority": "press_spec",
+          "checked_on": "2026-12-09",
+          "conditions": "型号资料，未鉴定实物",
+          "field": "chip",
+          "source_url": "https://www.ithome.com/0/577/145.htm",
+          "value": "骁龙 778G 4G"
+        },
+        {
+          "authority": "press_spec",
+          "checked_on": "2026-12-09",
+          "conditions": "标示容量，双电芯按等效容量记录，不代表实测续航",
+          "field": "battery",
+          "source_url": "https://www.ithome.com/0/577/145.htm",
+          "value": "4300 mAh"
+        },
+        {
+          "authority": "press_spec",
+          "checked_on": "2026-12-09",
+          "conditions": "屏幕支持上限，不代表游戏帧率",
+          "field": "refresh_rate",
+          "source_url": "https://www.ithome.com/0/577/145.htm",
+          "value": "120 Hz"
+        }
+      ],
+      "item_ids": [
+        "jd:100026797032",
+        "jd:100026797012",
+        "jd:100026796998",
+        "jd:100014438283"
+      ],
+      "missing": [
+        "battery_test",
+        "gaming_fps",
+        "surface_temperature"
+      ],
+      "model_key": "huawei-nova9-4g",
+      "name": "华为 nova 9 4G"
+    },
+    {
+      "aliases": [
+        "苹果 iPhone 13",
+        "iPhone 13"
+      ],
+      "document": "models/apple-iphone13.md",
+      "facts": [
+        {
+          "authority": "official_spec",
+          "checked_on": "2026-12-09",
+          "conditions": "型号资料，未鉴定实物",
+          "field": "chip",
+          "source_url": "https://support.apple.com/zh-cn/111872",
+          "value": "A15 仿生"
+        }
+      ],
+      "item_ids": [
+        "jd:100026667880",
+        "jd:100026667910",
+        "jd:100026667896",
+        "jd:100014352525",
+        "jd:100014352501",
+        "jd:100014352543",
+        "jd:100026667872",
+        "jd:100026667884",
+        "jd:10035736086423"
+      ],
+      "missing": [
+        "battery",
+        "battery_test",
+        "gaming_fps",
+        "refresh_rate",
+        "surface_temperature"
+      ],
+      "model_key": "apple-iphone13",
+      "name": "Apple iPhone 13"
+    }
+  ],
+  "pending": [
+    "jd:100002092243",
+    "jd:100007300007",
+    "jd:100008116763",
+    "jd:100008348530",
+    "jd:100008348542",
+    "jd:100009077465",
+    "jd:100009077475",
+    "jd:100009255069",
+    "jd:100009576397",
+    "jd:100009576427",
+    "jd:100009586259",
+    "jd:100009586279",
+    "jd:100009588325",
+    "jd:100010058851",
+    "jd:100010395381",
+    "jd:100010562571",
+    "jd:100010562573",
+    "jd:100010562575",
+    "jd:100010594805",
+    "jd:100010663543",
+    "jd:100010812171",
+    "jd:100011093657",
+    "jd:100011186161",
+    "jd:100011203359",
+    "jd:100011207891",
+    "jd:100011460839",
+    "jd:100011473965",
+    "jd:100011473967",
+    "jd:100011493273",
+    "jd:100011650795",
+    "jd:100011650801",
+    "jd:100011762575",
+    "jd:100011863279",
+    "jd:100011920595",
+    "jd:100011920607",
+    "jd:100012248169",
+    "jd:100012462503",
+    "jd:100013102495",
+    "jd:100013102509",
+    "jd:100013223193",
+    "jd:100013225239",
+    "jd:100013539289",
+    "jd:100013902765",
+    "jd:100013937366",
+    "jd:100014348458",
+    "jd:100014348478",
+    "jd:100014438267",
+    "jd:100014589194",
+    "jd:100015195315",
+    "jd:100015195317",
+    "jd:100015195341",
+    "jd:100015195345",
+    "jd:100015195353",
+    "jd:100015330230",
+    "jd:100015394633",
+    "jd:100015911310",
+    "jd:100016034390",
+    "jd:100016034394",
+    "jd:100016034400",
+    "jd:100016216541",
+    "jd:100016333567",
+    "jd:100016415675",
+    "jd:100016415677",
+    "jd:100016415693",
+    "jd:100016592743",
+    "jd:100016773624",
+    "jd:100016784100",
+    "jd:100016784108",
+    "jd:100016799352",
+    "jd:100016799386",
+    "jd:100016813958",
+    "jd:100017020804",
+    "jd:100017174305",
+    "jd:100017179435",
+    "jd:100017354068",
+    "jd:100018642196",
+    "jd:100018642468",
+    "jd:100018927438",
+    "jd:100019031458",
+    "jd:100019044460",
+    "jd:100019677428",
+    "jd:100019791894",
+    "jd:100019791960",
+    "jd:100019888160",
+    "jd:100020269344",
+    "jd:100020693614",
+    "jd:100020693616",
+    "jd:100020693650",
+    "jd:100020837072",
+    "jd:100020882344",
+    "jd:100020909324",
+    "jd:100020974908",
+    "jd:100021624934",
+    "jd:100021677872",
+    "jd:100021830456",
+    "jd:100021830458",
+    "jd:100022298852",
+    "jd:100022298896",
+    "jd:100022299554",
+    "jd:100022447596",
+    "jd:100022591566",
+    "jd:100023014900",
+    "jd:100023014934",
+    "jd:100023054146",
+    "jd:100023397118",
+    "jd:100023397120",
+    "jd:100023828876",
+    "jd:100023828882",
+    "jd:100024016552",
+    "jd:100024399236",
+    "jd:100024533314",
+    "jd:100024533316",
+    "jd:100024791406",
+    "jd:100024841438",
+    "jd:100024972370",
+    "jd:100024972406",
+    "jd:100024979796",
+    "jd:100025046886",
+    "jd:100025992258",
+    "jd:100026667928",
+    "jd:100026667966",
+    "jd:100026761896",
+    "jd:100026823074",
+    "jd:100027685780",
+    "jd:100027703908",
+    "jd:100027703926",
+    "jd:100027934334",
+    "jd:100028087936",
+    "jd:100028177862",
+    "jd:100028177864",
+    "jd:100028235472",
+    "jd:100028235502",
+    "jd:100028310790",
+    "jd:100028313126",
+    "jd:100029276674",
+    "jd:100029371874",
+    "jd:100029467972",
+    "jd:100029666210",
+    "jd:100029666246",
+    "jd:100029666262",
+    "jd:100029766018",
+    "jd:100029782984",
+    "jd:100030541600",
+    "jd:10025076447346",
+    "jd:10027681737875",
+    "jd:10032788941303",
+    "jd:10033127665442",
+    "jd:10037126486405",
+    "jd:10039292053625",
+    "jd:10040770519733",
+    "jd:10040815542419",
+    "jd:10041514161284",
+    "jd:10041715548525",
+    "jd:10042215265615",
+    "jd:69112800331"
+  ],
+  "title_sha256": {
+    "jd:100002092243": "4efe28a892b313c63a5b300027442483d9b5f090f0a0e8211408c151935e7e61",
+    "jd:100007300007": "25d317d2a2d96e72f11d09cca8348f47e71606da59ceda9237639da849fa65c1",
+    "jd:100008116763": "67c1e9826d589cec2c57be6c2757d2d06d0fec3ad2b8546125785befe74ec53d",
+    "jd:100008348530": "77e9d51620c206036860d1ff9664d0c575da5453aa020bd1cc190d367d81158b",
+    "jd:100008348542": "4218add244b8325490e30728e1df0dba8c60c2958a65d2c34585242136ae0670",
+    "jd:100009077465": "4539c5f004aa9204ef81c00002946a2af759f9078137ee0516546378251b0789",
+    "jd:100009077475": "ed28d95d37dc6a80d95c8129d3385cb2a9af5b35e3d49b8671c2bf0c391d814a",
+    "jd:100009255069": "aa100a5869cd04b0ea090e205fb3be331d993f83949025e46ed89d4642efb9ea",
+    "jd:100009576397": "7c6df5ad2ed9e5b42280248ac3f10fb0a42fcdc6d8b50675667a0c2853b1a393",
+    "jd:100009576427": "3a2adf93b111c05e4efa2f8dc41b5b52a66be383dc1b54236e9511f90e6d9e54",
+    "jd:100009586259": "73b7d6c3333ab07205d3d186e8c20c1087291dfab8a705807e803d243825825e",
+    "jd:100009586279": "af74d45d2eaa62e10744d038161967f2c864644a8c9b311bc5fbca9140873764",
+    "jd:100009588325": "7f238db1269a6fa0764c0cd98c889aea8413fb5f8c08dd2a25177f84534cb203",
+    "jd:100009989503": "e8c6c82e10583e4457bfef396bed22c18521f914dce4b5db802e396173ed6f9a",
+    "jd:100010058851": "d0a2511e06cd0e25536156f9527033b4ff0bcb8883974a162428cdcb080720b3",
+    "jd:100010395381": "9dbde2decad710112ffc6d1030aa5c3cff7b9f5c27964d97ec02576df3a9a4d6",
+    "jd:100010562571": "2e7c45f05dbbdb50d15659b653098691dd6f7bceafdffcaad7128125ad8437ee",
+    "jd:100010562573": "18361de53f5d2ccaa75301ff797035cbda291d4cb9c80d710cb4df4842025d80",
+    "jd:100010562575": "5c2bc05a436f4edf35c37caf6baca80b28a7d4ff4e2b62122624d2aeae2a2320",
+    "jd:100010594805": "894e7f9408159b2515b87ef26dc0aaf64aaced24c3b411b3bd14d760ed6c7320",
+    "jd:100010663543": "7cab0664b5f4b409d90e497e104f703e43f4274284bcd6ea45253cac19d2a4fb",
+    "jd:100010812171": "d9c6b83e6efbbb1673752bdb8af13ad24f7616cf07b00f029b1de2e708e6627f",
+    "jd:100011093657": "1c0b4287c898c5f385466e977d0827e5dda466e3d1a316673ffe98652eca5f3f",
+    "jd:100011186161": "ae6c2a6482ff1eaad3f0ad8162635c2ac672c186765d409343591e53b78bc77c",
+    "jd:100011203359": "e3d2c70eccda772a7c0012f13d514f11c7db8bd0f34c26b92d39dd0c455c6595",
+    "jd:100011207891": "4af273b113a672f48a239e830a0a4ef3888561398941720a925a69ce4a01c3cb",
+    "jd:100011218625": "27928447bb3bc2acb3a4d5be5df0822a231a4d532f9204991960722cd53b7211",
+    "jd:100011414185": "e3bd9dcf67f116bde320973051703b31f6735bd9f18f509da26ac8a61c28b862",
+    "jd:100011460839": "97ccad5f3cefb8b4f99545d4f49d6ab35c14ff15f1eb773965abe85f313c9124",
+    "jd:100011473965": "d4e7d1eac5252e7eb7f49875997e8a81da6f87793c5cf3a8e8ca9bff55c2e005",
+    "jd:100011473967": "37b40e2c979725eeae1212434974be544626f9be9d6a6cfc2c699f14e17cbe56",
+    "jd:100011493273": "63de43590004ae3f977089b11e7c3c439cd85c9c3ead77e5fe095146f942418a",
+    "jd:100011650795": "f5755850af4ea264e3b88f85a2e13c14c1bb3170eb2aea7b640a3620d486aea7",
+    "jd:100011650801": "c1a6ca15e4105afbad82c1a9be367d00838b33ed5601209b9e10bba9ebe33990",
+    "jd:100011762575": "3e8d0f57c055bce9e3c0d8998fc262eaf47e705b57b5930c8fb02412f3329efd",
+    "jd:100011863279": "c62dadccaa743fc2b717aba43739fb1cdbd41b287b73acc1335c1c2fb3159fb2",
+    "jd:100011920595": "729541dd21438d8cc87f5ce6f6fd20839a13809b2ab6dcf48dbb8012587fb123",
+    "jd:100011920607": "797d59bfa7ec1ee6ab0764dd9290e68ab4915c762ae3adebe1d369ee62094d85",
+    "jd:100012248169": "9191994abc2adfb55fbf1e53645f32b33a76ff8352eef9f41856ae8fb6d1ab0e",
+    "jd:100012462503": "73ec7a41faa53bf9e339d9b00516711c1938b9ce335d6f9f71acb9c77e872996",
+    "jd:100013102495": "14135c0ea3823fa80d18f3e4bc8b9efb458159a2dbc3b617bbc9f92179c88667",
+    "jd:100013102509": "465afb037c619e8aaa38389a7e99b085b270a53dbabb54b1656837c68bcad649",
+    "jd:100013223193": "1b424be86aa9e1a8fb96326289b8b34b3159d13b973baa946873ad3da26d89f6",
+    "jd:100013225239": "3c517a8a2d3d9fc21b9b014ff2829f505590718e7ae475908837dc39a348486f",
+    "jd:100013539289": "e5cd8cce13d58debd7da6446dc0f84346f6e6ee1fd83d262eaa05590cc6983ba",
+    "jd:100013902765": "3f4a79e166a160e38e924ce9b530e3b074c6754493868c251cf38131c8c9702b",
+    "jd:100013937366": "843aa4d39076b78bc653e1cdc2262646df39fd8b96e8aacb9eefdb8b1be1f208",
+    "jd:100014128449": "9d1b300aebabbd832c4f73ef84de846d6b3114ae693e9f2532b2b5a6ff221fbc",
+    "jd:100014348458": "a85d8765379ce12166662701bfb58f9b3a0104346d350b7619e9800107cd3fbe",
+    "jd:100014348478": "65ffc7acbd7379d6ccf030ef8118b008176354dc7bb870980c089d686dd33b5c",
+    "jd:100014352501": "a6896bb8d8c0cbb56d171b65008d38a35e8c99bc9317ffb0b00da4fe18293ba0",
+    "jd:100014352525": "7d74734367a2686bae0d8f47d6f20a074a5c4f1f4f1f75e87e937a9f5d4cc627",
+    "jd:100014352543": "72a83f03a7a1c4117d6ff8d11c0efc0c825672ec87dfba2fed15724641ebeff2",
+    "jd:100014438267": "0d1dcc8c4288f3952d4925aacfb7f130dee0884f6204c4d61a0a5e09c8afb252",
+    "jd:100014438283": "74ab096a854ffc3270576e0f2c21432b2856cf11be9f3d9d5e62248e0385de11",
+    "jd:100014445625": "1f264f322c3ace490ec9cca06a0873f013924a066dddf9f59ca46c9957a349fd",
+    "jd:100014581613": "70d6a2e949350830fe811bf2b3f16c6d8f3667a2cdd83ad32f9dd93c1a86fe20",
+    "jd:100014589194": "5a7cc953745975846808c09e5bd003b4e95b0434e8ec3c91fa4289968c8fd0ab",
+    "jd:100014951045": "3cf479fbaf244fe2113ae325e568810cf9662e7b4e6f71d0c841d36011773f7d",
+    "jd:100015195315": "af6e98fdedc41d59387faeec44dd5c4bb3d77aefcc3d7d1ac88d0c2491d5b1ef",
+    "jd:100015195317": "2ed311f677647b3d892bf79d2979ff22733425f52af3a258840532e3a011f6a4",
+    "jd:100015195341": "d9d7efa728f9c17d992dd532441f47d78d3e2290f12c0cb66d2ad4ced55fc133",
+    "jd:100015195345": "c465cec5d96a3b6391c0237639fa0a880c384e81dee280dadb14d53d538bdc11",
+    "jd:100015195353": "fe7b7ad6cee1cfb6d82e600bc4bc32fcb7baa46d1b14605da5854b51ead67235",
+    "jd:100015330230": "ee8a3add5c3fb057e1ca4d98c181d3c3c4505ca2ba20764cd093711a19abda3f",
+    "jd:100015394633": "090c8f5c0b37d8e11cf04c8d276b024c6d6cf5716518624eaca2df699237892b",
+    "jd:100015911310": "7ab8b6df1ec638cdb55cebcb05b90544b406065a5a8f3a2b1543b78a55f4574f",
+    "jd:100016034390": "7747b1c40d187be82ff4c4157de89b4796b768a5233797a0439070195960c3c3",
+    "jd:100016034394": "07e891cc202893c78188dbc3bec72632482d76ac1ce2bd55025a165ce1dd4e4b",
+    "jd:100016034400": "9ebd0ea9c353a7a80587a47694ea7c0ce2dc654ac8dfb92561d17f578be8ec69",
+    "jd:100016216541": "215300fc0ba3df5c1c5c255cc2d77767988a2154b4475213faca6de3a9cd9f37",
+    "jd:100016333567": "5fad958b309d26c4e7a93049a6ada8f03508133e2629bbdd105773bbd1616c77",
+    "jd:100016376331": "456b148261ae0d5878dc60f21240d940af8e16ef21f47947cd31fa1070a9a1b9",
+    "jd:100016415675": "6e8c499dd9deadef92383a87199b32e3a4c1dd2d5027766d4717c92891360a15",
+    "jd:100016415677": "cb6ab528aff5c29533d38f9811017284153b51a8457c5173d790cf05f3d7ab4b",
+    "jd:100016415693": "48246c2df59612a35fb8637538e55fe9d44c72c9c390d10a8e104572ea7f724a",
+    "jd:100016592743": "f161735e15b924ba16dd5ce8287bc6f384df95b72b5c55a56484380bb223cdd7",
+    "jd:100016773624": "2b1a45baaa8e8f227f428e8d8d8574c8b4beca121d8ffc6e5c51d47fbd788062",
+    "jd:100016784100": "a1ff6d72bb88e61663bc154a9785134acc2c381e8207dd5e729af8cb04226ffb",
+    "jd:100016784108": "4b8db71505bac15b75e6ecb801303348b8c159c41b6f8971f9215f66058c7dcc",
+    "jd:100016799352": "068d32026aa7e5b166c45e4df17c48f5e1edcb0a0d15e8045aa9bb735e8ff271",
+    "jd:100016799386": "5b671ee6f00c439abebb8d460615e5bcc8275dcc89b563c9fc8c0e39c00a401f",
+    "jd:100016813958": "8d76aaecf3f507f1827b6391c9b8adafbd6338fa7dd2d9d848824d1a68d1e955",
+    "jd:100016864319": "95ce076374ca7de25013903e57abbf87e687a60b4ededd7e53dd6683659b2875",
+    "jd:100017020804": "3efb7ec579143a180288945ec7d01377c647421411f560cf4e8d6ddf3c6d4aa9",
+    "jd:100017174305": "f60c381c7846a995f17ed70190d5cb75da48b3b67d981704e864ad1fbbf014e5",
+    "jd:100017179435": "6587e2591ae7d97cc85f3f279031de99c983c9f7a4b7f7bb401350ad89e4073e",
+    "jd:100017354068": "aea8274e50a394e1d59584c9171589cd1c7a56a1c39ec02be90a50d8c6be5cc5",
+    "jd:100017405448": "99cadf8e63807dda30b3c93c46008e5a5a59a8130886bf1ba927e1fdd6464240",
+    "jd:100018640796": "23e3be899325f64413e9d37c7855c558a43d294f97b1b63ba9916b9a396e8261",
+    "jd:100018640834": "6878f715a9e4319ea3e33c7087af4b7ff1677ea1c262d7536fee07f289031077",
+    "jd:100018640836": "8906c1561504c51cd3052b72619eb83d8ec01b9175096dab3339c7d4b4a1f52f",
+    "jd:100018640844": "688c51b2804c88e8787e8fbc7cc2ed0dba28b790403010c9c720f3abc3d28f35",
+    "jd:100018642196": "b03944435295c94e470d46b93acd240e28a57c1a38d9d8325b9b03d0ad5680d4",
+    "jd:100018642468": "4b58917cd551378b30978785e3fd1c8f7daf4b20cb35d800ca9ca708a11e8d76",
+    "jd:100018902008": "4b6efa9c8670b0b4033f8f3e7de304c59953f2e57158664b737dc0181af77cf7",
+    "jd:100018902024": "6e9b1e948f420fbf5e9836681ec1a380dda4492539cf5e9b8dd01de15ce3846a",
+    "jd:100018927438": "b654a593a93d60e82d981c9d3d194902dde9e21b02f104a16d4be1357d735703",
+    "jd:100019031458": "b21700b3f932d6c7396164560abd00f76062d11b1bf0ed0beddf6d373ef992b5",
+    "jd:100019044460": "05417cb8a06820aae85d5580dbceb16b0f2436b5b63b132e3a0757363ad6c9e1",
+    "jd:100019677428": "690a9116b04ac177b623ad527bb67eb032f10f41573623c8c1797625f42c80ca",
+    "jd:100019791894": "ec516d18f97d302427866ea1db6af7b417612cd61d46bc742924df0abe2c47e9",
+    "jd:100019791960": "b79ef2ae2abd17659b263d288f9838a6db5b77c93ae4c91e5528389fa058496c",
+    "jd:100019888160": "302df3193cff53fc7bb128fe8dc7e5cf6f19b7aa89bdd9ac45aac1024749b56d",
+    "jd:100020269344": "06a2b7617ce1ac364cf287f20611e69fe7e978ef6dbd73267295888519b05d69",
+    "jd:100020693614": "45788d4b8c37ad352521c6431d77156cdc398cb27fc46ab9b4223505c18b6dd2",
+    "jd:100020693616": "1d9c7a8a7a09015b8fd49ad4f278895b3b09108e9bf257b6a35412ef4a388646",
+    "jd:100020693650": "a925fd32fb4c17957e7cb113c241c177771f263d8c88271d6bcd7459f3c45489",
+    "jd:100020837072": "b913fe6ced76946cc661d1663b882e98e5c720b8e29163a2e08de099377d44a6",
+    "jd:100020882344": "7dee25bccb8104add296a9d7ba677f8e02b122ef7808ffadb7e149feb7f596c7",
+    "jd:100020909324": "cdbadaed6f96fa691e27fea74569fb90066feafc46b71d46f4b0198c6d0592b2",
+    "jd:100020974908": "a97fe14b6a63b49c4ba47fe7d5fb827867edd551b3bf664dbee0e3ba83833281",
+    "jd:100021205488": "79fcd5b9e2312d7abe2323a1c14afc813ac09107a092f6309c166553d5f36341",
+    "jd:100021211862": "3b5ea6579a8cf40d6e2b645cfe49352a5901e019daa9c9c241a81758523ccc66",
+    "jd:100021594672": "37125ad93d9420beddec90eccb4ddf48cc7ee796dc865f00337da4343bce0269",
+    "jd:100021594694": "de6a2f38465d9def32f69f33fc8c5de347ef1804e25f8a4ca03d8fa00f0e872f",
+    "jd:100021594704": "ad637a8cab242d9df3b2ed930ecee3afb5c293bc01fab3aec827b80f5e34189f",
+    "jd:100021624934": "1bae591619b24d8ccf6fbb629d8aa60e329a32add581a0896b76027752d09228",
+    "jd:100021677872": "d312cda78141672e67e50ffb9dc313367e859d3d9f7eaefa32af666299ca63a3",
+    "jd:100021830456": "7f4d1e19d89294a4987980898485ea3704cb69e46426db586d4301712d1b42ba",
+    "jd:100021830458": "e0adac67e299803fffa057e6b370f7b49f21d644d2baba9ae16f6598671d0458",
+    "jd:100022108766": "63533d700c5d50d9e8df25f217be6b37640b86ad0a32487cbfcb3ee56fac254d",
+    "jd:100022298852": "88fc98842cf4c6c70af7ed03a8b134d1e3dbf7e8d2ee358efa9c6fe80e15b5d6",
+    "jd:100022298896": "7218c01d786a17e043ef8e53934a77237d40365c696901c0243dd791a1a77b3c",
+    "jd:100022299554": "7204413a6ccb80d9976dd7053c9268e0ae9a78cd9cce8a2b133ff0a2b0872f1f",
+    "jd:100022447596": "997f88a2850b598eaca2a737cd5ee2800a247deb29745083d7d01337015e8125",
+    "jd:100022591566": "f66fa4ac89e18c78bde1259f9b582739d32cdaa10f8ac6817d7e9263da64622a",
+    "jd:100023014900": "3ca39b8a7d94c7983bb541ee74452f904fa54765b5ca6fd8b691487fe21435d8",
+    "jd:100023014934": "2e875aa17992a6b0495f8084711d9d1553cb26a3ab1ab0835b2ca1897ee63ab3",
+    "jd:100023054146": "2c1d64d5a49f4819b5165111dbe7ebdbfa43b0c549a3faf5fce3d042400d8bec",
+    "jd:100023397118": "9c00c3f5347baf262659ee653016ba3d4d73353c731535b9d0352f7f90525a25",
+    "jd:100023397120": "54b4a2d267a1d9b7b249dad02d96616cfcd5849a3dcf0dd2482fdf2261f7786e",
+    "jd:100023828876": "d124865c7f166853227cfb5ac4709db3a943e411006f5810afaf2b878d054db2",
+    "jd:100023828882": "9fee0ab6359b87d419b88dbadbae95c57b49bc9a854284257ca45c3f0d0be5c4",
+    "jd:100024016552": "9a57284456f7075fb29a000070a6bf005611407b0bb8093808ef9701dec2e326",
+    "jd:100024399236": "3413abc26e2e230505c956971905faf833780a65edccfbb86839041313aceb0d",
+    "jd:100024533314": "cc117c02bb40848802720f2394f5e10748e023df4f29861b654f4ddab14207a2",
+    "jd:100024533316": "7039885ac907bf33f236cebc941910962fd298d63ad3e489f51a38fadf55277c",
+    "jd:100024540640": "4c08551b9bf3a134c2bf5b29145520f6688f8c5bad7473e4325c21fff381e5f5",
+    "jd:100024540670": "00a34836b36be430dadc9fabf871e2c2f09d9355a1824a5152f350295ee6498d",
+    "jd:100024540706": "da37183e336eba3c1cc7a1c79ec28774177ac3f3cfebd9b74a06f9f46a4b64f2",
+    "jd:100024791406": "6c3b309cfd8d6e833a72219d0ee4a7aca8ac103d685c6f3e4cf210f1993eff61",
+    "jd:100024841438": "11fad9011a720c21101c6b0c8a15f3cacf98a5183dca3f29b87df58b908b7c63",
+    "jd:100024972370": "3b57342871f43553ec510411dcabbdbe01dbc208442d5d459e3a6b5f2794bf89",
+    "jd:100024972406": "d3ef09251e2be70f4e0e173d2f3e15b47d810173f45e7f76f0ddd1a245cb4c9f",
+    "jd:100024979796": "306e093f12e1933f4613a4081edafc5a3f31b4bf9f2d65810a0416ce769bb42c",
+    "jd:100025046886": "4cd15bf39d11ea76c6f1631a667a66ed108877949002b7b5e36961a307e68d3b",
+    "jd:100025992258": "23f0f08eedd42d3b3a8dd1c3ad4256d58a6917ad8529cec0958bd65b58aad111",
+    "jd:100026330682": "4f705ced8da8fe418a00537fb496b7158f805c719b6d2b301448b13e8f1c7093",
+    "jd:100026379080": "bb7b8f11a51a6d180f9a14babf63399b9cc6f520777beacfaf2048cbbc513d98",
+    "jd:100026667872": "079d68cf259278c4900af2029b31bd131480619c3b98ef0faa7af1719a7fd258",
+    "jd:100026667880": "f70144b05c852904996f59f1121fcca65ba77c7fd066bc21a2d4652dcb297dac",
+    "jd:100026667884": "5178a7944284a35064470dbcf405fd6832dd951e56fba416b81963a5aa9e2901",
+    "jd:100026667896": "5cf25e359d273a6ab79c11f8253e1eec3605042fd7c09d30dbc6f63107d09423",
+    "jd:100026667910": "e61192c2da9f80238a41389da0c514c2c881b36d82581338c49206816e817abe",
+    "jd:100026667928": "77680bc1b6cbdbbb0511d3478a2c05493b35a30572c1c33c4e68b03b8236b4f5",
+    "jd:100026667966": "2628beaa73e755353299088e0da495a25c0e9763d85360b78f68be4e19678499",
+    "jd:100026761896": "6afd5125047a8de15d3fdff51e6f90367a9b69d1e0ef1d4d973a14eae7e62554",
+    "jd:100026796998": "ad361b0f82fc5b0ba4aecfcd85133ef4446646d69d0e1d15abb71d13af9434b1",
+    "jd:100026797012": "aa5d2e0447be5f4427900daf4f062bd29f88403e72dceee948e308225d26b246",
+    "jd:100026797032": "1da0e058d6005c6eef582911d5d84c7955fd2767189224e8f2d0ab1676f0755b",
+    "jd:100026823074": "e8ac6b4cc4dec008ffa07ff18be4da86de485c54a755c6adbc4a522f1974f083",
+    "jd:100027638300": "06adbb83f1cf27f23db9b567ba1da167273261a5035a0186b5e24193a2079758",
+    "jd:100027685780": "86666717092743262236d97682e6871814b56ab5e23056fdce6fef3fab288d45",
+    "jd:100027703908": "8bdb72d5bf3220fce544dfe94d307ab550c5c3775f06662d4ec46c5f87b57b8e",
+    "jd:100027703926": "8862f9b797df7b6ea8ed2ea67c5a2b44ee424ae98b5487a0b36f3aad43ea0f6d",
+    "jd:100027934334": "f9dac4035999b42c9d3e0d879c4047fc393c731f9fda37e73f69928d5e36343e",
+    "jd:100028087936": "2ab7b9781d300a7825fa9b80587517378d8a89fd2f75fd8d984568b3d053fcf9",
+    "jd:100028177862": "6b2dbc9473696b3e1ce70608a88f659f0715e06e612e3f3b11a59d2dfaa887cd",
+    "jd:100028177864": "2041b4294add3d60cff7443b20b4ebf1077f660950f1a9280e025d7cbd9674b9",
+    "jd:100028235472": "f5dec94300ac99e6ac9b78fde4ece74aeff409404fb70193c7317f35152eb93c",
+    "jd:100028235502": "f6ae53b92838f6ae78bd16e16cdff4a93352ff98c5fa44dedb4f5512836a239c",
+    "jd:100028310790": "b44c0e8173320e5a53a60dd25fc1af1a5f167ee64e5798c55da99d310c958f79",
+    "jd:100028313126": "fb6046eff1531050557d58a99aab1e992c81b47fdc5c214cc3eaaaab92cd7fd4",
+    "jd:100029276674": "e6c5b830f9b70be1864c7cb0d0fd55c642e205f5bddef9c18fd8f7798f49174e",
+    "jd:100029371874": "3a14b222e596cea3e89e99066cb05ca0a1aa6f481b4b928d37c896fd7a7f08a3",
+    "jd:100029467972": "34a65bb34fde33e043e3b685229ceef4b6662382dbd886580a14d0d92e0e45d4",
+    "jd:100029666210": "469f5688f87d45217384af1ba3f68947659bf754d77c8a69e7c9dc6b04346510",
+    "jd:100029666246": "ecd31d4897413fdb4cb1242283e5df80c3788632b346d43f26a915a9fe9ad5c9",
+    "jd:100029666262": "1624c24725f2f15e2f7886d6293e79b460c1bd45ca2686a74bc884dcdf76165f",
+    "jd:100029707272": "a093038d7c008572667b177015a705ee32bb40e4d8ac9d0f85be90f0436480ef",
+    "jd:100029766018": "f506a0a95d56afa9c159a640385beb1e5fc59912327368bf1645ba58a508f16d",
+    "jd:100029782958": "7c6f2e1ecd48c6539475a3ebf53c35c8e9d4a50d407dcc684141a2cabe94775a",
+    "jd:100029782984": "09d054c8a37dbd34a75a29f30a05341b029eb7f547d8485bf11bda9258a7401b",
+    "jd:100030541600": "7ab5a37a1d255d1ba671627629d2acc7774c726d6b0a300c637d9d44f8dfe709",
+    "jd:100030677466": "1f5fdec20d3303a2d276abe903ec398422ae1a8d8ff72395ddc774be2f0d56af",
+    "jd:10025076447346": "7ac7dd667ac5fe9e77ce805b689d1371e8153584c3c3e574e939f501eeabff10",
+    "jd:10027681737875": "dfdc71bcb3ed7739e8eb96966ebc350a0245929f5441d5e7cb833799ed843c2d",
+    "jd:10032788941303": "b8a97d2035e6d475c4ce179ea5cea5553bd81d0ae90f66e152b1312496b9b532",
+    "jd:10033127665442": "f0ec83bfc463998607bb98ac9aab6da07abd4c903b30618b63d2d6e3c7580d17",
+    "jd:10034531327942": "a89e3801ac645f34fedaa4f6ca9c0495b1296f2bb2a48b0efa1b3eec15a5a450",
+    "jd:10035736086423": "a20ecc48c131bd562fe8a71a5a606f00d3ec618d94d17bdf07ccdf40d6adc0c5",
+    "jd:10037126486405": "807847f73f6233a6a1e59a0ec73e942a09110b248a2b4504abdef7fd4d6b1136",
+    "jd:10039292053625": "bf4a8673d5c74a2a28231486e5a142a450752ea4546492206a5e114c3407f237",
+    "jd:10040770519733": "45acd3b06b8a4c3893cbe6c80daab5bfd65eea48680381e8e6648614db916e3f",
+    "jd:10040815542419": "076ccf2b383bc27da1e14f199046194a99a65cd4f9876de0b1655898c9d63576",
+    "jd:10041276140645": "5bba98cfef8d4d36c1fe1f5102b9929a07e980159b9e9fe33ee265d45e50f193",
+    "jd:10041514161284": "1e127f0ad9f812195a8f3df5cd196c257d9ec8dfdc5085022fab3ca8a9bd9d54",
+    "jd:10041715548525": "c240beade7d48cd7c1aebd78d13ecf658d8ce528171eb2c24bab024f484ce955",
+    "jd:10041895859687": "1f8cbcd6fe3476bb052158a0c62b8e09883adf0de4829164038daa573fc25a57",
+    "jd:10042160721383": "1b5179f794ca06569484d62571753b99b4e342c28340d816580386005cf4a979",
+    "jd:10042215265615": "0d499e4974cd2fe843457aaebddd94f24c6ada53e89667ea87579b03d661197e",
+    "jd:69112800331": "03d048b79d0b95dc0c22ace00549a2beda4df8574447e9fb8cc55a76142e4f8d"
+  }
+}

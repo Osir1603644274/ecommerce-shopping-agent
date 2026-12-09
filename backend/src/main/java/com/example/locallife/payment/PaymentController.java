@@ -14,12 +14,15 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
 @RestController
+@org.springframework.boot.autoconfigure.condition.ConditionalOnExpression("'${ordinary-payment.role:local}' != 'trade'")
 @RequestMapping("/api/payments")
 public class PaymentController {
     private final PaymentService service;
+    private final PaymentCheckout checkout;
 
-    public PaymentController(PaymentService service) {
+    public PaymentController(PaymentService service, PaymentCheckout checkout) {
         this.service = service;
+        this.checkout = checkout;
     }
 
     @PostMapping("/orders/{orderId}")
@@ -48,12 +51,18 @@ public class PaymentController {
         return ApiResponse.ok(service.processCallback(provider, request, signature));
     }
 
+    @PostMapping("/callbacks/INDEPENDENT_SIM/refunds")
+    public ApiResponse<RefundRecord> refundCallback(@Valid @RequestBody RefundChannelReceipt receipt,
+            @RequestHeader(name="X-Payment-Signature",required=false) String signature) {
+        return ApiResponse.ok(service.reconcileRefund(receipt,signature));
+    }
+
     @PostMapping("/{paymentId}/simulate-success")
     public ApiResponse<PaymentRecord> simulateSuccess(
             @PathVariable String paymentId,
             Authentication authentication
     ) {
-        return ApiResponse.ok(service.simulateSuccess(paymentId, authentication.getName()));
+        return ApiResponse.ok(checkout.pay(paymentId, authentication.getName()));
     }
 
     @PostMapping("/orders/{orderId}/refunds")

@@ -22,6 +22,7 @@ import java.util.UUID;
 import java.util.concurrent.ThreadLocalRandom;
 import java.util.concurrent.TimeUnit;
 
+@org.springframework.context.annotation.Profile("legacy-local-life")
 @Component
 @ConditionalOnProperty(prefix = "local-life.cache.shop", name = "enabled", havingValue = "true", matchIfMissing = true)
 public class ShopCache {

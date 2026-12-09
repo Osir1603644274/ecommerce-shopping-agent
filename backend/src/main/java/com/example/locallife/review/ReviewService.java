@@ -20,6 +20,7 @@ import java.util.LinkedHashMap;
 import java.util.function.Function;
 import java.util.stream.Collectors;
 
+@org.springframework.context.annotation.Profile("legacy-local-life")
 @Service
 public class ReviewService {
 

@@ -54,147 +54,102 @@ def app_and_redis(monkeypatch):
     return app, fake
 
 
-@async_test
-async def test_register_keeps_bearer_server_side_and_sets_httponly_cookie(
-    app_and_redis, monkeypatch
-):
-    app, fake = app_and_redis
+from contextlib import asynccontextmanager
 
-    async def java(method, path, **kwargs):
-        assert (method, path) == ("POST", "/api/auth/register")
-        assert kwargs["body"]["username"] == "demo-user"
-        return {
-            "accessToken": "access-secret",
-            "refreshToken": "refresh-secret",
-            "tokenType": "Bearer",
-            "accessExpiresInSeconds": 900,
-            "refreshExpiresInSeconds": 2592000,
-            "user": {"id": "owner-id", "username": "demo-user", "roles": ["USER"]},
-        }
 
-    monkeypatch.setattr(commerce_demo, "_java", java)
-    async with httpx.AsyncClient(
-        transport=httpx.ASGITransport(app=app), base_url="http://testserver"
-    ) as client:
-        response = await client.post(
-            "/api/commerce-demo/register",
-            headers={"Origin": "http://testserver"},
-            json={"username": "demo-user", "password": "StrongPassword123!"},
-        )
-
-    assert response.status_code == 200
-    assert set(response.json()) == {"authenticated", "username", "csrfToken"}
-    assert "access-secret" not in response.text and "refresh-secret" not in response.text
-    assert "HttpOnly" in response.headers["set-cookie"]
-    stored = json.loads(next(iter(fake.values.values())))
-    assert stored["accessToken"] == "access-secret"
+def install_transport(monkeypatch, handler):
+    from app.api import browser_proxy
+    @asynccontextmanager
+    async def connection(**kwargs):
+        async with httpx.AsyncClient(transport=httpx.MockTransport(handler)) as client:
+            yield client
+    monkeypatch.setattr(commerce_demo, "java_connection", connection)
+    monkeypatch.setattr(browser_proxy, "java_connection", connection)
 
 
 @async_test
-async def test_cookie_authorization_requires_same_origin_and_csrf(app_and_redis):
+async def test_register_is_thin_proxy_and_preserves_httponly_cookie(app_and_redis, monkeypatch):
     app, fake = app_and_redis
-    session_id = "opaque-session"
-    csrf = "csrf-token"
-    fake.values[commerce_demo._session_key(session_id)] = json.dumps({
-        "accessToken": "server-only-token",
-        "refreshToken": "refresh",
-        "username": "demo-user",
-        "csrfDigest": _digest(csrf),
-        "sessionBinding": _digest(session_id),
-        "accessExpiresAtEpoch": 4102444800,
-    })
+    calls=[]
+    def handle(request):
+        calls.append(request)
+        assert request.url.path == '/api/browser/register'
+        assert request.headers['origin'] == 'http://testserver'
+        assert request.headers['host'] == 'testserver'
+        return httpx.Response(200, json={'authenticated': True, 'username': 'demo-user', 'csrfToken': 'csrf'},
+            headers={'Set-Cookie':'commerce_demo_session=opaque; Path=/; HttpOnly; SameSite=Lax'})
+    install_transport(monkeypatch,handle)
+    async with httpx.AsyncClient(transport=httpx.ASGITransport(app=app),base_url='http://testserver') as client:
+        response=await client.post('/api/commerce-demo/register',headers={'Origin':'http://testserver'},
+                                  json={'username':'demo-user','password':'StrongPassword123!'})
+    assert response.status_code == 200 and len(calls) == 1
+    assert 'HttpOnly' in response.headers['set-cookie']
+    assert set(response.json()) == {'authenticated','username','csrfToken'}
+    assert fake.values == {}  # Python never creates or refreshes a browser session.
+
+
+@async_test
+async def test_cookie_authorization_uses_internal_java_identity_and_csrf(app_and_redis, monkeypatch):
+    app,_=app_and_redis
+    sid='opaque-session'; csrf='csrf-token'
+    monkeypatch.setattr(commerce_demo.settings,'browser_authority_base_url','http://trade.internal')
+    monkeypatch.setattr(commerce_demo.settings,'browser_service_token','s'*40)
+    def handle(request):
+        assert request.url.path == '/internal/browser-session/resolve'
+        assert request.headers['X-Browser-Service-Token'] == 's'*40
+        body = json.loads(request.content)
+        assert body['sessionId'] == sid
+        if body['csrfToken'] != csrf:
+            return httpx.Response(403,json={'detail':'csrf validation failed'})
+        return httpx.Response(200,json={'accessToken':'server-only-token','userId':'u1','username':'demo-user',
+            'sessionBinding':_digest(sid)})
+    install_transport(monkeypatch,handle)
     from fastapi import Request
-
     async def echo(request: Request):
-        return {
-            "authorization": await commerce_demo.optional_browser_authorization(
-                request, request.headers.get(commerce_demo.CSRF_HEADER)
-            )
-        }
-
-    app.add_api_route("/echo", echo, methods=["POST"])
-    async with httpx.AsyncClient(
-        transport=httpx.ASGITransport(app=app), base_url="http://testserver"
-    ) as client:
-        client.cookies.set(commerce_demo.COOKIE_NAME, session_id)
-        ok = await client.post(
-            "/echo",
-            headers={"Origin": "http://testserver", commerce_demo.CSRF_HEADER: csrf},
-        )
-        rejected = await client.post(
-            "/echo",
-            headers={"Origin": "http://testserver", commerce_demo.CSRF_HEADER: "wrong"},
-        )
-
-    assert ok.status_code == 200
-    assert ok.json()["authorization"] == "Bearer server-only-token"
-    assert rejected.status_code == 403
+        token=await commerce_demo.optional_browser_authorization(request,request.headers.get(commerce_demo.CSRF_HEADER))
+        return {'resolved':token=='Bearer server-only-token'}
+    app.add_api_route('/echo',echo,methods=['POST'])
+    async with httpx.AsyncClient(transport=httpx.ASGITransport(app=app),base_url='http://testserver') as client:
+        client.cookies.set(commerce_demo.COOKIE_NAME,sid)
+        ok=await client.post('/echo',headers={'Origin':'http://testserver',commerce_demo.CSRF_HEADER:csrf})
+        denied=await client.post('/echo',headers={'Origin':'http://testserver',commerce_demo.CSRF_HEADER:'wrong'})
+        foreign=await client.post('/echo',headers={'Origin':'https://attacker.invalid',commerce_demo.CSRF_HEADER:csrf})
+    assert ok.status_code == 200 and ok.json()=={'resolved':True}
+    assert denied.status_code == foreign.status_code == 403
+    assert 'server-only-token' not in ok.text
 
 
 @async_test
-async def test_session_restore_rejects_cross_site_csrf_rotation(app_and_redis):
-    app, fake = app_and_redis
-    session_id = "restore-session"
-    csrf = "restore-csrf"
-    fake.values[commerce_demo._session_key(session_id)] = json.dumps({
-        "accessToken": "server-only-token",
-        "refreshToken": "refresh",
-        "username": "demo-user",
-        "csrfDigest": _digest(csrf),
-        "sessionBinding": _digest(session_id),
-        "accessExpiresAtEpoch": 4102444800,
-    })
-    async with httpx.AsyncClient(
-        transport=httpx.ASGITransport(app=app), base_url="http://testserver"
-    ) as client:
-        client.cookies.set(commerce_demo.COOKIE_NAME, session_id)
-        rejected = await client.get(
-            "/api/commerce-demo/me",
-            headers={"Origin": "https://attacker.example", "Sec-Fetch-Site": "cross-site"},
-        )
-        accepted = await client.get(
-            "/api/commerce-demo/me",
-            headers={"Sec-Fetch-Site": "same-origin"},
-        )
-
-    assert rejected.status_code == 403
-    assert accepted.status_code == 200
-    assert accepted.json()["username"] == "demo-user"
+async def test_me_propagates_java_rejection_without_local_rotation(app_and_redis, monkeypatch):
+    app,fake=app_and_redis
+    install_transport(monkeypatch,lambda request:httpx.Response(403,json={'detail':'same-origin request required'}))
+    async with httpx.AsyncClient(transport=httpx.ASGITransport(app=app),base_url='http://testserver') as client:
+        response=await client.get('/api/commerce-demo/me',headers={'Origin':'https://attacker.invalid'})
+    assert response.status_code == 403 and fake.values == {}
 
 
 @async_test
-async def test_payment_simulator_bridge_is_double_gated_and_returns_server_path(
-    app_and_redis, monkeypatch
-):
-    app, fake = app_and_redis
-    session_id = "payment-session"
-    csrf = "payment-csrf"
-    fake.values[commerce_demo._session_key(session_id)] = json.dumps({
-        "accessToken": "access-token",
-        "refreshToken": "refresh-token",
-        "username": "demo-user",
-        "csrfDigest": _digest(csrf),
-        "sessionBinding": _digest(session_id),
-        "accessExpiresAtEpoch": 4102444800,
-    })
+async def test_auth_proxy_never_exposes_unexpected_token_fields(app_and_redis, monkeypatch):
+    app,_=app_and_redis
+    install_transport(monkeypatch,lambda request:httpx.Response(200,json={
+        'authenticated':True,'username':'alice','csrfToken':'csrf','accessToken':'secret'}))
+    async with httpx.AsyncClient(transport=httpx.ASGITransport(app=app),base_url='http://testserver') as client:
+        response=await client.get('/api/commerce-demo/me',headers={'Origin':'http://testserver'})
+    assert response.status_code == 502 and 'secret' not in response.text
 
-    async def java(method, path, **kwargs):
-        assert (method, path) == ("POST", "/api/payments/payment-1/simulate-success")
-        assert kwargs["access_token"] == "access-token"
-        return {"id": "payment-1", "status": "PAID", "orderId": "order-1"}
 
-    monkeypatch.setattr(commerce_demo, "_java", java)
-    async with httpx.AsyncClient(
-        transport=httpx.ASGITransport(app=app), base_url="http://testserver"
-    ) as client:
-        client.cookies.set(commerce_demo.COOKIE_NAME, session_id)
-        response = await client.post(
-            "/api/commerce-demo/payments/payment-1/simulate-success",
-            headers={"Origin": "http://testserver", commerce_demo.CSRF_HEADER: csrf},
-        )
-
-    assert response.status_code == 200
-    assert response.json()["data"]["status"] == "PAID"
-    assert [item["stage"] for item in response.json()["executionPath"]] == [
-        "Browser", "Commerce Demo BFF", "Java PaymentController", "MySQL payment/order authority"
-    ]
+@async_test
+async def test_simulator_compatibility_forwards_opaque_session_to_java(app_and_redis, monkeypatch):
+    app,_=app_and_redis; csrf='csrf'
+    def handle(request):
+        assert (request.method,request.url.path)==('POST','/api/browser/payments/payment-1/simulate-success')
+        assert request.headers.get('Cookie') == 'commerce_demo_session=opaque'
+        assert request.headers.get(commerce_demo.CSRF_HEADER) == csrf
+        assert 'Authorization' not in request.headers
+        return httpx.Response(200, json={'data': {'id':'payment-1','status':'PAID','orderId':'order-1'}})
+    install_transport(monkeypatch,handle)
+    async with httpx.AsyncClient(transport=httpx.ASGITransport(app=app),base_url='http://testserver') as client:
+        client.cookies.set(commerce_demo.COOKIE_NAME,'opaque')
+        response=await client.post('/api/commerce-demo/payments/payment-1/simulate-success',
+                                  headers={'Origin':'http://testserver',commerce_demo.CSRF_HEADER:csrf})
+    assert response.status_code == 200 and response.json()['data']['status']=='PAID'

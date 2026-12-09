@@ -5,7 +5,6 @@ import org.springframework.core.Ordered;
 import org.springframework.http.HttpMethod;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
-import org.springframework.security.config.web.server.SecurityWebFiltersOrder;
 import org.springframework.stereotype.Component;
 import org.springframework.web.server.ServerWebExchange;
 import org.springframework.web.server.WebFilter;
@@ -40,7 +39,8 @@ class GatewayRateLimitFilter implements WebFilter, Ordered {
                 || method == HttpMethod.OPTIONS || !path.startsWith("/api/")) {
             return chain.filter(exchange);
         }
-        boolean auth = path.startsWith("/api/auth/");
+        boolean auth = path.startsWith("/api/auth/")
+                || Set.of("/api/browser/login", "/api/browser/register", "/api/browser/logout").contains(path);
         int limit = auth ? properties.authLimit() : properties.writeLimit();
         return exchange.getPrincipal()
                 .map(Principal::getName)
@@ -98,6 +98,7 @@ class GatewayRateLimitFilter implements WebFilter, Ordered {
 
     @Override
     public int getOrder() {
-        return SecurityWebFiltersOrder.LAST.getOrder() + 1;
+        // Spring Security must establish the principal before selecting the user's quota.
+        return Ordered.LOWEST_PRECEDENCE - 1;
     }
 }

@@ -24,11 +24,13 @@ public class CartOrderService {
     private final OutboxService outbox;
     private final FulfillmentLifecycle fulfillment;
     private final JdbcTemplate jdbc;
+    private final OrderExpirySchedule expirySchedule;
     public CartOrderService(OrderMapper orders, OrderService views, CommerceCatalogPort catalog,
             InventoryService inventory, CouponService coupons, OutboxService outbox,
-            FulfillmentLifecycle fulfillment, JdbcTemplate jdbc) {
+            FulfillmentLifecycle fulfillment, JdbcTemplate jdbc, OrderExpirySchedule expirySchedule) {
         this.orders=orders; this.views=views; this.catalog=catalog; this.inventory=inventory;
         this.coupons=coupons; this.outbox=outbox; this.fulfillment=fulfillment; this.jdbc=jdbc;
+        this.expirySchedule=expirySchedule;
     }
 
     @Transactional
@@ -82,8 +84,8 @@ public class CartOrderService {
         catch(DuplicateKeyException raced) { throw new BusinessConflictException("相同幂等键的订单正在创建，请重试查询"); }
         // Acquire stock X locks before allocation foreign keys can take shared stock locks.
         // Preserve item-id order: allocations[i] belongs to resolved[i], not to stock-id order.
-        for(var r:resolved.stream().sorted(Comparator.comparing(Resolved::stockId)).toList())
-            inventory.reserve(id,r.line.itemType(),r.line.itemId(),r.line.quantity(),expires);
+        inventory.reserveAll(id,resolved.stream().sorted(Comparator.comparing(Resolved::stockId))
+                .map(r->new InventoryService.ReserveItem(r.line.itemType(),r.line.itemId(),r.line.quantity())).toList(),expires);
         for(int i=0;i<resolved.size();i++) {
             var r=resolved.get(i);
             orders.insertItem(new OrderItem(null,id,r.line.itemType(),r.line.itemId(),r.item.title(),r.item.unitPriceMinor(),
@@ -95,7 +97,9 @@ public class CartOrderService {
         }
         fulfillment.enrollCart(id,lines.stream().map(l->new WarehouseCartCommand.Item(l.itemType(),l.itemId(),l.quantity())).toList());
         outbox.append("ORDER",id,DomainEventTypes.ORDER_CREATED_V1,Map.of("orderId",id,"userId",user,"status","PENDING_PAYMENT","payableMinor",total-discount,"currency","CNY"));
-        return views.get(id,user,false);
+        OrderResponse persisted=views.get(id,user,false);
+        expirySchedule.schedule(id,persisted.expiresAt());
+        return persisted;
     }
     private static String hash(String canonical) {
         try { return HexFormat.of().formatHex(MessageDigest.getInstance("SHA-256").digest(canonical.getBytes(StandardCharsets.UTF_8))); }

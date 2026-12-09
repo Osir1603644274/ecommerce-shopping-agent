@@ -30,7 +30,10 @@ public class BackendTraceFilter extends OncePerRequestFilter {
         }
         // No query string or arbitrary path identifier is exposed.
         String path=req.getRequestURI().replaceAll("/[0-9a-fA-F-]{8,}(?=/|$)","/:id").replaceAll("/\\d+(?=/|$)","/:id");
-        var context=BackendTrace.begin(req.getMethod(),path);
+        String batch=req.getHeader("X-Quote-Batch-Id");
+        var context="/api/products/resolve-sources".equals(path) && batch!=null
+                && batch.matches("[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}")
+                ? BackendTrace.begin(req.getMethod(),path,batch) : BackendTrace.begin(req.getMethod(),path);
         res.setHeader("X-Java-Trace-Id",context.id);
         var event=BackendTrace.start("http",req.getMethod()+" "+path);
         boolean failed=false;

@@ -102,7 +102,7 @@ async def read_facts(plan):
         raise ValueError('product_question_identity_mismatch')
     facts={k:str(product[k])[:3000] for k in ('title','brand','description') if product.get(k)}
     offer=data.get('offer',{}) if local else {}
-    price=offer.get('priceMinor') if local else product.get('snapshotPriceMinor') if product.get('priceStatus')=='verified' else None
+    price=offer.get('priceMinor') if local else product.get('priceMinor')
     if type(price) is int:
         simulated=offer.get('kind') in {'local_simulated','synthetic'}
         facts['price']=f"{'模拟参考价' if simulated else '目录报价'}：{price/100:.2f}元"+('（本地模拟，非真实报价）' if simulated else '')

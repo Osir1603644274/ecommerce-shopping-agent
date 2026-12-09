@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { api, errorMessage } from './lib/api'
-import { MessageBody } from './MessageBody'
+import { MessageBody } from './DeferredMessageBody'
 import { Flow } from './RunPanel'
 import type { Message } from './lib/workspace'
 
